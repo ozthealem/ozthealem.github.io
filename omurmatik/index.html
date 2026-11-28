@@ -313,11 +313,11 @@ const D = {
     src: "TÜİK Sağlık Harcamaları 2024 (cepten 442,4 milyar TL, kişi başı ~5.162 TL), 2026'ya enflasyonla; yaş çarpanı (50 altı 0,6, 50-64 1,2, 65-79 2,5, 80+ 4) ve konfor çarpanı (Ot 3, Mütevazı 1,5) varsayım" },
   emeklilik: { prim: 10569.60, yil: 25, yas: 65, maas: 23552, src: "SGK 2026: isteğe bağlı sigorta en düşük prim (33.030 TL × %32: %20 emeklilik, %12 GSS); 9.000 prim günü (25 yıl, Bağ-Kur); yaş: 1999 öncesi giriş EYT (7438, Mart 2023), 1999-2008 girişi 60, 2008 sonrası 60-65 kademeli (5510); en düşük emekli aylığı 23.552 TL (Temmuz 2026)" },
   satis: { evKesinti: .02 + .024, evSrc: "satıcı tapu harcı %2 + emlakçı komisyonu %2 ve KDV", arabaYillikKayip: .10 },
-  okul: { min: 22566, ort: 1050189, max: 1702800, devlet: [22566, 23566, 26228], src: "iyiokullar, İstanbul 2026-2027 (Taş Koleji, Koç); devlet okulu kırtasiye ve giyim (ulaşım hariç): Eğitim-İş, Okula Başlamanın Maliyeti 2026-2027 (Ankara, 7 Eylül 2026): ilkokul 22.566, ortaokul 23.566, lise 26.228 TL" },
+  okul: { min: 65000, ort: 1050189, max: 1702800, devlet: [65000, 75000, 85000], src: "iyiokullar, İstanbul 2026-2027 (Taş Koleji, Koç); devlet okulu: açılış kırtasiye ve forma (~23-26 bin TL, Eğitim-İş 2026-2027) artı 9 aylık beslenme/kantin, ulaşım ve yardımcı kitap toplamı (ilkokul 65.000, ortaokul 75.000, lise 85.000 TL)" },
   // üniversiteye yerleşemeyince dershane (yıllık; İstanbul 75.000-127.500 TL aralığının ortası, örnek)
   dershane: 100000, dershaneSrc: "dershane İstanbul 75.000-127.500 TL (Rehberpanda, Ocak 2026), örnek",
-  uni: { min: 0, ort: 1154069, max: 1229000, usd: 25000, devletKatki: 60000, vakifKatki: 100000, yurtDisiUsdKatki: 3600,
-    src: "vakıf: İstanbul'daki 46 vakıf üniversitesinin 2026-2027 ücret ortancası 1.154.069 TL (YKS kılavuzu derlemesi; asgari ücrete oranlı ölçeklenir); yurt dışı $25.000 (kurla TL'ye çevrilir) ve mezuniyet katkıları örnek" },
+  uni: { min: 160000, ort: 1154069, max: 1229000, usd: 25000, devletKatki: 60000, vakifKatki: 100000, yurtDisiUsdKatki: 3600,
+    src: "devlet: yıllık 160.000 TL (10 aylık yurt/barınma farkı, kampüs yemek, ulaşım ve kitap/harçlık ortalaması); vakıf: İstanbul'daki 46 vakıf üniversitesinin 2026-2027 ücret ortancası 1.154.069 TL (YKS kılavuzu derlemesi; asgari ücrete oranlı ölçeklenir); yurt dışı $25.000 (kurla TL'ye çevrilir) ve mezuniyet katkıları örnek" },
   dugun: { min: 150000, ort: 700000, max: 1500000, src: "sade: nikâh ve hafta içi salon (75.000 TL, Haziran 2026); normal: kına, balayı ve hafta sonu düğünüyle 700.000 TL'ye kadar (Aydınlık, Haziran 2026); görkemli: Boğaz'da 200 kişilik yemekli düğün 2025'te 1 milyon TL üstü (Bigpara), 2026'ya enflasyonla" },
   tatil: { min: 90000, ort: 260000, max: 900000, src: "örnek, 2 kişi" },
   eglence: { min: 60000, ort: 180000, max: 600000, src: "örnek, 1 kişi" },
@@ -2061,7 +2061,7 @@ function turBasla() {
         { t: "Cömert", s: tl(D.dugun.max / 2) + "<br>konfor +1", f: () => { al("Çocuğun düğünü", D.dugun.max / 2); S.cocukDugun = { yil: S.yil, k: D.konforPuan.cocukDugun[2] }; } }], "yarısı senden, tutarlar örnek", { degisir: true, zorunlu: true });
     });
     if (y === 6 && S.okul[c] === undefined) S.bekleyen.push(() => soru("Okul", "Çocuğun 6 yaşında. Hangi okul? (yıllık)", [
-      { t: "Devlet", s: `${tl(D.okul.min)}<br>kırtasiye, forma`, f: () => { S.okul[c] = D.okul.min; } },
+      { t: "Devlet", s: tl(D.okul.min), f: () => { S.okul[c] = D.okul.min; } },
       { t: "Özel", s: tl(D.okul.ort), f: () => { S.okul[c] = D.okul.ort; } },
       { t: "Seçkin özel", s: tl(D.okul.max), f: () => { S.okul[c] = D.okul.max; } }], D.okul.src, { degisir: true, zorunlu: true }));
     if (S.uni[c] === undefined && !S.isci[c] && (y === 18 || (y > 18 && S.dershane[c] === S.yil - 1))) S.bekleyen.push(() => uniSor(c));
@@ -2987,7 +2987,7 @@ function uniSor(c) {
     return burs();
   }
   if (kazandi) return soru("Üniversite", `${ad} üniversiteyi kazandı. Hangisi? (yıllık)`, [
-    { t: "Devlet", s: "0 TL", f: () => { S.uni[c] = D.uni.min; S.uniTur[c] = "devlet"; S.uniBas[c] = y; } },
+    { t: "Devlet", s: tl(D.uni.min), f: () => { S.uni[c] = D.uni.min; S.uniTur[c] = "devlet"; S.uniBas[c] = y; } },
     { t: "Vakıf", s: tl(vf), f: () => { S.uni[c] = vf; S.uniTur[c] = "vakif"; S.uniBas[c] = y; } },
     { t: "Yurt dışı", s: tl(yd), f: () => { S.uni[c] = yd; S.uniTur[c] = "yurtdisi"; S.uniBas[c] = y; } }], D.uni.src, { degisir: true, zorunlu: true });
   const reelNot = Math.abs(S.endeks - 1) > 0.05
@@ -3107,7 +3107,7 @@ function yilKapat() {
     }
     const ub = S.uniBas[c] ?? 18, tur = S.uniTur[c] || (S.uni[c] ? (S.uni[c] >= D.uni.max ? "yurtdisi" : "vakif") : "devlet");
     if (S.uni[c] !== undefined && y >= ub && y < ub + 4) {
-      const ucret = S.uniBurs && S.uniBurs[c] ? 0 : tur === "yurtdisi" ? yurtDisiUcret() : tur === "vakif" ? vakifUcret() : 0;   // v3.47: burslu ücretsiz
+      const ucret = S.uniBurs && S.uniBurs[c] ? 0 : tur === "yurtdisi" ? yurtDisiUcret() : tur === "vakif" ? vakifUcret() : D.uni.min;   // v3.47: burslu ücretsiz
       S.uni[c] = ucret;
       if (ucret > 0) ode("Çocuğun üniversitesi", ucret);
       if (y === ub + 3 && !S.mezun[c]) {
