@@ -96,7 +96,7 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 </style>
-<link rel="stylesheet" href="sahne/stil.css?v=3.53">
+<link rel="stylesheet" href="sahne/stil.css?v=3.54">
 </head>
 <body>
 <button id="sesBtn" type="button" aria-pressed="false" aria-label="Ses" title="Ses kapalı (M)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="dalga" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/><path class="carpi" d="M16 9l5 6M21 9l-5 6"/></svg></button>
@@ -323,7 +323,7 @@ const D = {
   eglence: { min: 60000, ort: 180000, max: 600000, src: "örnek, 1 kişi" },
   // ---- Tasarım konsolu (GDD 5): ayar düğmeleri; değerler GDD tablolarından aktarılır, `Test/konsol.mjs` ikisini karşılaştırır ----
   konforPuan: { ev: { kira: 0, ucuz: 1, orta: 2, luks: 3 }, araba: { yok: 0, ucuz: 1, orta: 2, luks: 3 }, tur: 2, estetik: 1, hayvan: 1, esAraba: .5,
-    cocukluRahat: 1, sikisik: -.5, kalabalik: -1, sanayi: -1, mezun: .5, yurtDisiMezun: 1, cocukDugun: [0, .5, 1] },
+    cocukluRahat: 1, sikisik: -.5, kalabalik: -1, sanayi: -2, mezun: .5, vakifMezun: 1, yurtDisiMezun: 2, cocukDugun: [0, .5, 1] },
   konforAd: [[1, "Ot"], [2, "Tutumlu"], [3.5, "Mütevazı"], [6.5, "Orta Direk"], [9.5, "Rahat"], [Infinity, "Şatafatlı"]],
   puan: { yas: 1000, konfor: 2000, evlilik: 5000, cocuk: 3000, ortadaEs: -5000, ortadaCocuk: -3000, ot: -2000, tutumlu: -500, borcAsg: -100,
     emlakEv: 5, emlakKonfor: 2, isabet: 50000, isabetTamYil: 2, isabetSifirYil: 12, algiTam: 100, algiSifirKat: 1000 },
@@ -613,7 +613,7 @@ const bilancoPara = n => S.bilancoBirim === "usd" ? usdK(n) : tlTL(n);
 function kademe(m, dilim) { let t = 0, alt = 0; for (const [ust, o] of dilim) { if (m <= alt) break; t += (Math.min(m, ust) - alt) * o; alt = ust; } return t; }
 const pick = a => a[Math.floor(Math.random() * a.length)];
 
-const S = { bilancoBirim: "tl", devamUyar: (() => { try { const v = localStorage.getItem("omur_devam_uyar"); return v === null ? true : v === "1"; } catch (e) { return true; } })(), sonSayiAc: null, puanVeri: null, yilPuan: null, olcekPuan: null, sonKayitTarih: null, sonKayitId: null, sonKayitP: null, cocukAd: {}, esAd: null, konut: 1, evSurum: 0, oturulanEv: -1, evKat: [], evYas: [], evBilgi: [], krizSay: 0, tarihKrizde: false, secimler: [], gez: {}, tur: -9, basYas: 18, hedef: 100, bas: 2026, kur2026: 0, altin2026: 0, endeks: 1, dolar: 0, altin: 0, kur0: 0, kurArtis: 0, altinArtis: 0, kararMenu: null, eko: { enf: D.enflasyon, faiz: D.faizNet, kriz: 0 }, anaKutu: null, gezdi: false, esFark: 0, gelirHesap: "dolar", acikGrup: {}, acikVarlik: {}, emekliYas: null, postaFiltre: "hepsi", gecmis: [], sigortali: false, primYil: 0, emekli: false, ayrilan: {}, arabaYil: 0, acil: false, secili: null, ad: "", yas: 18, yil: 2026, vadesiz: 0, vadeli: 0, gosterilen: 0, evler: [], araba: null, hayvan: null, es: false, yasEvlilik: null,
+const S = { bilancoBirim: "tl", devamUyar: (() => { try { const v = localStorage.getItem("omur_devam_uyar"); return v === null ? true : v === "1"; } catch (e) { return true; } })(), sonSayiAc: null, puanVeri: null, yilPuan: null, olcekPuan: null, sonOzet: null, sonKayitTarih: null, sonKayitId: null, sonKayitP: null, cocukAd: {}, esAd: null, konut: 1, evSurum: 0, oturulanEv: -1, evKat: [], evYas: [], evBilgi: [], krizSay: 0, tarihKrizde: false, secimler: [], gez: {}, tur: -9, basYas: 18, hedef: 100, bas: 2026, kur2026: 0, altin2026: 0, endeks: 1, dolar: 0, altin: 0, kur0: 0, kurArtis: 0, altinArtis: 0, kararMenu: null, eko: { enf: D.enflasyon, faiz: D.faizNet, kriz: 0 }, anaKutu: null, gezdi: false, esFark: 0, gelirHesap: "dolar", acikGrup: {}, acikVarlik: {}, emekliYas: null, postaFiltre: "hepsi", gecmis: [], sigortali: false, primYil: 0, emekli: false, ayrilan: {}, arabaYil: 0, acil: false, secili: null, ad: "", yas: 18, yil: 2026, vadesiz: 0, vadeli: 0, gosterilen: 0, evler: [], araba: null, hayvan: null, es: false, yasEvlilik: null, alAraba: 0, alEv: 0, alTatil: 0, alHayvan: 0,
   cocuklar: [], okul: {}, uni: {}, uniBas: {}, uniTur: {}, mezun: {}, isci: {}, dershane: {}, buYil: {}, sonYil: {}, kayit: {}, bekleyen: [], bitti: false };
 const nakit = () => S.vadesiz + S.vadeli + S.dolar * D.kur + S.altin * D.altinGr;
 // DEVAM'da uygulanacak seçimlerin toplamı düşülmüş nakit (ev, araba, düğün aynı yıl seçilince toplamda aşmasın)
@@ -951,7 +951,7 @@ document.addEventListener("keydown", e => { if ((e.key === "f" || e.key === "F")
 window.addEventListener("beforeunload", e => { if (S.ad && !S.bitti && !$("start")) { e.preventDefault(); e.returnValue = ""; } });
 let popGeri = null;   // pencere açılmadan önce odaktaki öğe: KAPAT ile odak oraya döner
 function popup(baslik, metin, dugme = "TAMAM", is = null) { const alt = document.querySelector("#popup .mkAlt"); if (alt) { alt.before($("popOk")); alt.remove(); }   // v3.51: önceki pencerenin alt sırası
-  const fl = document.querySelector("#popup .film"); if (fl) { fl.before($("popOk")); fl.remove(); } document.querySelectorAll("#popup .card > .opt.ikinci").forEach(x => x.remove()); if ($("app").contains(document.activeElement)) popGeri = document.activeElement; const pi = $("popIptal"); if (pi) pi.remove(); delete $("popup").dataset.disKapat; const kart_ = document.querySelector("#popup .card"); kart_.classList.remove("ozel", "v5", "gzt", "son", "mirasKart", "mirasVeraset", "karar1c", "varlik-kasa", "genis-bilgi", "v6-genis", "v6-orta"); kart_.classList.add("v5"); delete kart_.dataset.donem; $("popT").textContent = baslikYap(baslik); $("popM").innerHTML = metin; $("popM").classList.toggle("uzun", metin.replace(/<[^>]+>/g, "").length > 140); $("popOk").textContent = dugme; $("popOk").disabled = false; popIs = is; $("popup").classList.add("open"); $("popOk").focus(); sesCal("pencere"); }
+  const fl = document.querySelector("#popup .film"); if (fl) { fl.before($("popOk")); fl.remove(); } document.querySelectorAll("#popup .card > .opt.ikinci").forEach(x => x.remove()); if ($("app").contains(document.activeElement)) popGeri = document.activeElement; const pi = $("popIptal"); if (pi) pi.remove(); delete $("popup").dataset.disKapat; const kart_ = document.querySelector("#popup .card"); kart_.classList.remove("ozel", "v5", "gzt", "acil-gzt", "son", "mirasKart", "mirasVeraset", "karar1c", "varlik-kasa", "genis-bilgi", "v6-genis", "v6-orta"); kart_.classList.add("v5"); delete kart_.dataset.donem; $("popT").textContent = baslikYap(baslik); $("popM").innerHTML = metin; $("popM").classList.toggle("uzun", metin.replace(/<[^>]+>/g, "").length > 140); $("popOk").textContent = dugme; $("popOk").disabled = false; $("popOk").hidden = false; popIs = is; $("popup").classList.add("open"); $("popOk").focus(); sesCal("pencere"); }
 $("popOk").onclick = () => { if (popIs) return popIs(); $("popup").classList.remove("open"); if (popSonra) { const f = popSonra; popSonra = null; return f(); } setTimeout(() => $("go").focus()); };
 $("mailClose").onclick = () => { sesCal("arsiv_kapa"); $("mailBox").classList.remove("open"); };
 $("popup").addEventListener("click", e => { if (e.target.id === "yeniHayvan") { $("popOk").click(); yeniHayvanAc(); } });   // hayvan öldü: sahiplen penceresi hemen açılır
@@ -970,7 +970,7 @@ new MutationObserver(() => { const pop = $("popup").classList.contains("open"), 
   $("app").inert = pop || ars; $("mailBox").inert = pop; }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ["class"] });
 $("mailBox").onclick = e => { if (e.target.id === "mailBox") { sesCal("arsiv_kapa"); $("mailBox").classList.remove("open"); } };
 // pencere dışına tıklamak KAPAT (ya da VAZGEÇ) gibidir; KAPAT'ı olmayan pencereler (zorunlu seçim, duyuru) böyle kapanmaz
-$("popup").addEventListener("click", e => { if (e.target.id !== "popup") return; if ($("popIptal")) $("popIptal").click(); else if ($("popup").dataset.disKapat) $("popOk").click(); });
+$("popup").addEventListener("click", e => { if (e.target.id !== "popup") return; if ($("popIptal")) $("popIptal").click(); else if ($("popup").dataset.disKapat && $("popup").dataset.disKapat !== "0") $("popOk").click(); });
 // Zorunlu soru (düğün, okul, üniversite) açılır pencerede sorulur; ana ekrandaki düğmeler kaymaz.
 // Seçim yapılmadan TAMAM çalışmaz; seçim, öteki değiştirilebilir seçimler gibi DEVAM'a basınca uygulanır.
 let popSonra = null;   // açık pencere varken (ör. 6 sıfır duyurusu) zorunlu soru onun kapanmasını bekler
@@ -1131,8 +1131,8 @@ function sat(id) {
     note("Emlakçı", `${ad} evi satıldı: <b class="plus">+${tl(d)}</b>.${oturuyordu ? " Yeniden kiradasın." : ""}`, { src: D.satis.evSrc });
   }
   S.secili = null;
-  if (S.acil && nakit() < 0 && !varlikVar()) acilGoster("Sattın ama yetmedi");
-  if (S.acil && nakit() >= 0) { S.acil = false; $("go").disabled = false; feed.innerHTML = ""; note("Banka", "Açık kapandı, hesap yeniden artıda."); acilBitti(); }
+  if (S.acil && nakit() < 0) acilGoster(varlikVar() ? "Bir varlık sattın ama açık kapanmadı" : "Sattın ama yetmedi");
+  if (S.acil && nakit() >= 0) { S.acil = false; $("go").disabled = false; feed.innerHTML = ""; $("popup").classList.remove("open"); note("Banka", "Açık kapandı, hesap yeniden artıda."); acilBitti(); }
   ciz();
 }
 const GELIR_NOT = { vadesiz: "Gelirlerin (kira, emekli maaşı) vadesiz hesapta kalacak.", vadeli: "Gelirlerin (kira, emekli maaşı) her yıl doğrudan vadeliye geçecek.", dolar: "Gelirlerin (kira, emekli maaşı) her yıl o günün kuruyla dolara çevrilecek.", altin: "Gelirlerin (kira, emekli maaşı) her yıl o günün alış fiyatıyla gram altına çevrilecek." };
@@ -1144,7 +1144,7 @@ $("banka").addEventListener("click", () => {   // banka hesabına dokun: paranı
 });
 $("aile").addEventListener("click", e => {
   if (S.bitti) return;
-  if (e.target.closest("#konforKutu")) return bilgiPenceresi("Konfor: " + konfor().toLocaleString("tr-TR") + "/10 · " + konforAd(konfor()), "Oturduğun ev: kira 0, ucuz 1, orta 2, lüks 3<br>Araba: yok 0, ucuz 1, orta 2, lüks 3<br>Eşinin arabası: 0,5<br>Bu yıl ya da geçen yıl gezme ve tatil: yok 0, ekonomik 1, normal 2, lüks 3<br>Son iki yılda dünya turu: 2<br>Saç ektirdiysen ya da göğüs diktirdiysen: kalıcı 1<br>Evcil hayvan: 1<br>Çocuğunun düğünü (o yıl): normal 0,5, cömert 1<br>Üniversite mezunu çocuk: yurt içi +0,5, yurt dışı +1<br>Ev: çocuklu aile rahat sığıyorsa +1, sıkışık −0,5, kalabalık −1<br>Sanayide çalışan çocuk evdeyken: −1<br><br>0-1 Ot · 1,5-2 Tutumlu · 2,5-3,5 Mütevazı · 4-6,5 Orta Direk · 7-9,5 Rahat · 10 Şatafatlı<br>Konfor eş bulmayı kolaylaştırır, yaşam giderini artırır; ömür boyu ortalaması × 2.000 puana eklenir.");
+  if (e.target.closest("#konforKutu")) return bilgiPenceresi("Konfor: " + konfor().toLocaleString("tr-TR") + "/10 · " + konforAd(konfor()), "Oturduğun ev: kira 0, ucuz 1, orta 2, lüks 3<br>Araba: yok 0, ucuz 1, orta 2, lüks 3<br>Eşinin arabası: 0,5<br>Bu yıl ya da geçen yıl gezme ve tatil: yok 0, ekonomik 1, normal 2, lüks 3<br>Son iki yılda dünya turu: 2<br>Saç ektirdiysen ya da göğüs diktirdiysen: kalıcı 1<br>Evcil hayvan: 1<br>Çocuğunun düğünü (o yıl): normal 0,5, cömert 1<br>Üniversite mezunu çocuk: devlet +0,5, vakıf +1, yurt dışı +2<br>Ev: çocuklu aile rahat sığıyorsa +1, sıkışık −0,5, kalabalık −1<br>Sanayide çalışan çocuk evdeyken: −2<br><br>0-1 Ot · 1,5-2 Tutumlu · 2,5-3,5 Mütevazı · 4-6,5 Orta Direk · 7-9,5 Rahat · 10 Şatafatlı<br>Konfor eş bulmayı kolaylaştırır, yaşam giderini artırır; ömür boyu ortalaması × 2.000 puana eklenir.");
   if (e.target.closest(".hayvan") && S.hayvan && !S.bitti) return hayvanPencere();
   const k = e.target.closest(".kisi"); if (k) return kisiPencere(k.dataset.k);
 });
@@ -1747,6 +1747,7 @@ function serefKaydet(k) {
   const meta = { bas: k.bas, baslik: k.baslik, tahmin: S.hedef - 18 };
   if (k.yilPuan != null) meta.yilPuan = k.yilPuan;
   if (k.olcekPuan != null) meta.olcekPuan = k.olcekPuan;
+  if (k.ozet) meta.ozet = k.ozet;
   return fetch(SEREF_API, { method: "POST", headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ oyun: SEREF_OYUN, isim: k.isim, puan: k.puan, yas: k.yas, oturum: S.oturum || "", meta }) })
     .then(r => r.ok ? r.json() : null).catch(() => null);
@@ -1766,32 +1767,81 @@ function serefGuncelle(olcekPuan, yilPuan) {
     if (!S.sonKayitId) return;
     const meta = { bas: S.bas, baslik: S.sonuc, tahmin: S.hedef - 18, olcekPuan };
     if (yilPuan != null) meta.yilPuan = yilPuan;
+    if (S.sonOzet) meta.ozet = S.sonOzet;
     fetch(`${SEREF_API}/${S.sonKayitId}`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ meta }) }).catch(() => {});
   };
   if (S.sonKayitP) S.sonKayitP.then(gonder); else gonder();
 }
-function serefTablo(L, baslik, benId, benTarih) {
+function serefTablo(L, baslik, benId, benTarih, grup = "ortak") {
   // başlangıç yılı ek bilgi: geçmiş yıllar gerçek veriyle oynanır, puanlar yıla göre tam kıyaslanmaz
   const bas = x => x.bas || (x.meta && x.meta.bas) || "";
-  const tahmin = x => {
-    const o = x.olcekPuan ?? (x.meta && x.meta.olcekPuan), y = x.yilPuan ?? (x.meta && x.meta.yilPuan);
-    return o == null && y == null ? "-" : `${o == null ? "-" : o} · ${y == null ? "-" : y}`;
-  };
-  const satir = (x, i) => `<tr class="${(benId && x.id === benId) || (benTarih && x.tarih === benTarih) ? "ben" : ""}"><td>${i + 1}.</td><td>${kacis(x.isim)}</td><td>${x.yas ? x.yas + " yaş" : ""}</td><td class="bas">${bas(x)}</td><td class="tah">${tahmin(x)}</td><td>${Number(x.puan).toLocaleString("tr-TR")}</td></tr>`;
-  const ust = `<tr class="ust"><td>Sıra</td><td>İsim</td><td>Yaş</td><td class="bas">Başladı</td><td class="tah">Tahmin (Ölçek · Yıl)</td><td>Puan</td></tr>`;
+  const satir = (x, i) => `<tr class="${(benId && x.id === benId) || (benTarih && x.tarih === benTarih) ? "ben" : ""}"><td>${i + 1}.</td><td><button type="button" class="seref-ad" data-grup="${grup}" data-i="${i}">${kacis(x.isim)}</button></td><td>${x.yas ? x.yas + " yaş" : ""}</td><td class="bas">${bas(x)}</td><td>${Number(x.puan).toLocaleString("tr-TR")}</td></tr>`;
+  const ust = `<tr class="ust"><td>Sıra</td><td>İsim</td><td>Yaş</td><td class="bas">Başladı</td><td>Puan</td></tr>`;
   return `${baslik ? `<b>${baslik}</b>` : ""}<table class="puan seref">${L.length ? ust + L.map(satir).join("") : `<tr><td></td><td>Henüz kimse yok</td></tr>`}</table>`;
+}
+function serefDetayHtml(x) {
+  const m = x.meta || {}, oz = x.ozet || m.ozet || null, bas = x.bas || m.bas || "-", sonuc = x.baslik || m.baslik || "";
+  let grafikHtml = `<div class="seref-grafik-yok">Bu kayıtta yıllık konfor grafiği bulunmuyor.</div>`;
+  if (oz && Array.isArray(oz.konfor) && oz.konfor.length) {
+    const K = oz.konfor, n = K.length, L = 24, R = 334, T = 10, B = 98, W = R - L;
+    const xp = i => n === 1 ? L + W / 2 : L + i * W / (n - 1), yp = v => T + (1 - Math.max(0, Math.min(10, v)) / 10) * (B - T);
+    const ort = oz.ortKonfor != null ? Number(oz.ortKonfor) : K.reduce((a, b) => a + b, 0) / n;
+    const pts = K.map((v, i) => `${i ? "L" : "M"}${xp(i).toFixed(1)} ${yp(v).toFixed(1)}`).join(" ");
+    const alan = n > 1 ? `<path d="${pts} L${xp(n - 1).toFixed(1)} ${B} L${xp(0).toFixed(1)} ${B} Z" fill="#2a6fd1" opacity=".12"/>` : "";
+    const izgara = [0, 5, 10].map(v => `<line x1="${L}" x2="${R}" y1="${yp(v).toFixed(1)}" y2="${yp(v).toFixed(1)}" stroke="#b9a37c" stroke-width=".7" stroke-dasharray="${v === 0 ? "" : "2 3"}"/><text x="${L - 4}" y="${(yp(v) + 3).toFixed(1)}" text-anchor="end">${v}</text>`).join("");
+    const ortY = yp(ort).toFixed(1);
+    const sonX = xp(n - 1).toFixed(1), sonY = yp(K[n - 1]).toFixed(1);
+    grafikHtml = `<div class="seref-grafik-kutu"><div class="seref-alt-bas">Yıllık Konfor</div><svg class="seref-konfor-svg" viewBox="0 0 350 116" role="img" aria-label="Yıllık konfor grafiği">${izgara}<line x1="${L}" x2="${R}" y1="${ortY}" y2="${ortY}" stroke="#b3261e" stroke-width="1" stroke-dasharray="4 3"/><text x="${R}" y="${Math.max(T + 8, +ortY - 3).toFixed(1)}" text-anchor="end" fill="#b3261e">Ort. ${ort.toLocaleString("tr-TR", { maximumFractionDigits: 1 })}</text>${alan}${n > 1 ? `<path d="${pts}" fill="none" stroke="#2a6fd1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>` : ""}<circle cx="${sonX}" cy="${sonY}" r="3" fill="#2a6fd1"/><text x="${L}" y="112" text-anchor="start">18 yaş</text><text x="${R}" y="112" text-anchor="end">${x.yas || 18 + n} yaş</text></svg></div>`;
+  }
+  const satirlar = oz ? [
+    ["Evlilik", oz.evli ? (oz.evYas ? `${oz.evYas} yaşında` : "Evli") : "Evlenmedi"],
+    ["Çocuk sayısı", oz.cocuk ?? 0],
+    ["Alınan araba", oz.araba ?? 0],
+    ["Ev (alınan / elde kalan)", `${oz.ev ?? 0} / ${oz.sonEv ?? 0}`],
+    ["Emeklilik", oz.emekli ? (oz.emekliYas ? `${oz.emekliYas} yaşında emekli` : "Emekli") : "Emekli olmadı"],
+    ["Ort. konfor", oz.ortKonfor != null ? `${Number(oz.ortKonfor).toLocaleString("tr-TR", { maximumFractionDigits: 1 })}/10 · ${konforAd(oz.ortKonfor)}` : "-"],
+    ["Kalan servet", oz.kalanUsd != null ? `$${Number(oz.kalanUsd).toLocaleString("tr-TR")}` : "-"],
+    ["Tatil / Evcil hayvan", `${oz.tatil ?? 0} tatil · ${oz.hayvan ?? 0} hayvan`],
+    ["En büyük gider", oz.enGider ? kacis(oz.enGider) : "-"],
+  ] : [];
+  const ozetHtml = oz
+    ? `<table class="seref-ozet-tablo">${satirlar.map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`).join("")}</table>`
+    : `<div class="seref-ozet-yok">Bu kayıt eski sürümden; detaylı oyun özeti bulunmuyor.</div>`;
+  return `<div class="seref-detay">`
+    + `<button type="button" class="seref-geri">← Listeye Dön</button>`
+    + `<div class="seref-detay-bas"><div><h3>${kacis(x.isim)}</h3><div class="seref-detay-meta">Başlangıç: ${bas} · Bitiş: ${x.yas ? x.yas + " yaş" : "-"}</div>${sonuc ? `<div class="seref-detay-sonuc">${kacis(sonuc)}</div>` : ""}</div><div class="seref-detay-puan"><small>Toplam Puan</small><b>${Number(x.puan).toLocaleString("tr-TR")}</b></div></div>`
+    + `${grafikHtml}${ozetHtml}</div>`;
 }
 // giris: giriş ekranındaki En İyi Oyuncular (tek başlık, yalnız ortak liste, ilk 20); oyun sonunda ortak ilk 10 ve bu cihazın listesi
 async function serefGoster(hedef, benId, benTarih, giris) {
   const el = $(hedef); if (!el) return;
-  const yerel = n => giris ? "" : serefTablo(yerelListe().slice(0, n), "Bu cihazda", null, benTarih);
-  el.innerHTML = yerel(10) + `<div class="not2">Ortak liste yükleniyor…</div>`;
+  let ortakL = [], yerelL = giris ? [] : yerelListe().slice(0, 10), listeHtml = "";
+  const yerel = n => giris ? "" : serefTablo(yerelL.slice(0, n), "Bu cihazda", null, benTarih, "yerel");
+  const bagla = () => {
+    el.onclick = e => {
+      const geri = e.target.closest(".seref-geri");
+      if (geri) { el.innerHTML = listeHtml; return; }
+      const btn = e.target.closest(".seref-ad");
+      if (!btn) return;
+      const src = btn.dataset.grup === "yerel" ? yerelL : ortakL, kayit = src[+btn.dataset.i];
+      if (kayit) el.innerHTML = serefDetayHtml(kayit);
+    };
+  };
+  bagla();
+  listeHtml = yerel(10) + `<div class="not2">Ortak liste yükleniyor…</div>`;
+  el.innerHTML = listeHtml;
   try {
     const r = await fetch(`${SEREF_API}?filter=${encodeURIComponent(`oyun='${SEREF_OYUN}'`)}&sort=-puan&perPage=${giris ? 20 : 10}`);
     if (!r.ok) throw 0;
     const j = await r.json();
-    el.innerHTML = serefTablo(j.items, giris ? "" : "En İyi Oyuncular (herkes)", benId) + yerel(5);
-  } catch (e) { el.innerHTML = yerel(10) + `<div class="not2">Ortak listeye şu an ulaşılamadı. Oyun ozthealem.com/omurmatik adresinden açılınca görünür.</div>`; }
+    ortakL = j.items || [];
+    yerelL = giris ? [] : yerelListe().slice(0, 5);
+    listeHtml = serefTablo(ortakL, giris ? "" : "En İyi Oyuncular (herkes)", benId, null, "ortak") + yerel(5);
+    if (!el.querySelector(".seref-detay")) el.innerHTML = listeHtml;
+  } catch (e) {
+    listeHtml = yerel(10) + `<div class="not2">Ortak listeye şu an ulaşılamadı. Oyun ozthealem.com/omurmatik adresinden açılınca görünür.</div>`;
+    if (!el.querySelector(".seref-detay")) el.innerHTML = listeHtml;
+  }
 }
 // Giriş akışı (v2.5): Senaryo Seçimi, Karakter, Miras, Algı Testi, test sonrası. Ekranlar SVG (VectorCraft şablonu, maket
 // Gorseller/giris_akisi.html); düğmeler SVG grupları. Kutu 318 × 489 tasarım ölçüsünde, ekrana göre büyütülür (girisOlcekle).
@@ -1993,6 +2043,7 @@ function tahminGonder(asama, oran, genislik, meta) {
 
 function basla(miras) {
   $("start").remove(); if (!S.oturumP) oturumAc(); S.t0 = Date.now(); olay("oyun-basladi", { baslangic: S.bas, tahmin: S.hedef - 18 });
+  S.alAraba = 0; S.alEv = 0; S.alTatil = 0; S.alHayvan = 0; S.sonOzet = null;
   S.kur0 = S.kur2026 = D.kur; S.altin2026 = D.altinGr = Math.round(ALTIN_ONS[2026] * D.kur / ONS_GR);
   if (S.bas < 2026) {                        // geçmiş yıl: fiyat endeksi o yılın başına, kur o yılın kuruna, altın o yılın ons ve kuruna
     S.yil = S.bas; S.endeks = 1 / (1 + ENF_2026_9AY);   // Eylül 2026 = 1
@@ -2742,7 +2793,7 @@ function degistir(id) {
       if (S.evSurum !== surum || S.evler[i] === undefined) return note("Emlakçı", `Ev listen değişti, ${eskiAd} evini değiştirme iptal edildi.`);
       if (nakit() + satisDegeri("ev" + i) < f) return note("Emlakçı", `Paran yetmedi, ${eskiAd} evini değiştiremedin.`);
       S.evSurum++;
-      gelir("Ev satışı", satisDegeri("ev" + i)); S.evler[i] = k; S.evKat[i] = 1; S.evYas[i] = 0; S.evBilgi[i] = yeni; al("Ev alımı", f);
+      gelir("Ev satışı", satisDegeri("ev" + i)); S.evler[i] = k; S.evKat[i] = 1; S.evYas[i] = 0; S.evBilgi[i] = yeni; S.alEv++; al("Ev alımı", f);
       note("Emlakçı", `${eskiAd} evini sattın, ${yeni.ad} ${yeni.tip} evine ${i === S.oturulanEv ? "taşındın" : "geçtin, kiraya verdin"}: <b class="minus">−${tl(f)}</b>${yeni.gk ? " Gecekondu: bir gün kentsel dönüşüme girebilir." : ""}`, { src: E.src + "; semt adı süs, fiyat segmentin" });
     } };
   }), "", { iptal: true, kartCls: "v6-orta" });
@@ -2755,7 +2806,7 @@ function evSecenekler() {
     return { t: `${SEG[k]} · ${ad}`, ad: ilk ? "Ev" : "Kiralık ev", s: tl(f) + (yetmez ? "<br>" + nakitYetmez() : ilk ? "" : `<br>kira ${tl(yeni.kira)}`), kapali: yetmez, tutar: f, f: () => {
       if (nakit() < f) return note("Emlakçı", `Paran yetmedi, ${ad} evini alamadın.`);
       const yerles = ilk && S.oturulanEv === -1;
-      S.evler.push(k); S.evYas[S.evler.length - 1] = 0; S.evBilgi[S.evler.length - 1] = yeni; al("Ev alımı", f);
+      S.evler.push(k); S.evYas[S.evler.length - 1] = 0; S.evBilgi[S.evler.length - 1] = yeni; S.alEv++; al("Ev alımı", f);
       if (yerles) S.oturulanEv = 0;
       note("Emlakçı", (yerles ? `${ad}: ilk evini aldın ve taşındın: <b class="minus">−${tl(f)}</b>. Artık kira ödemiyorsun.` : `${ad}: bir ev daha aldın, kiraya verdin: <b class="minus">−${tl(f)}</b>. Aylık kira geliri ${tl(yeni.kira)}.`)
         + (yeni.gk ? " Gecekondu: bir gün kentsel dönüşüme girebilir." : ""), { src: E.src + "; semt adı süs, fiyat segmentin" });
@@ -2780,7 +2831,7 @@ function arabaSecenek(yenile) {
     return { k, ad: "Araba", t: { ucuz: "Ucuz", orta: "Orta", luks: "Lüks" }[k] + " · " + model + (A.yas0 ? ` (${A.yas0} yaşında)` : " (sıfır)"), s: tl(A.fiyat) + (yetmez ? " · " + nakitYetmez() : ""), kapali: yetmez, tutar: A.fiyat - takas, f: () => {
       if (nakit() + (yenile && S.araba ? satisDegeri("araba") : 0) < A.fiyat) return note("Galeri", `Paran yetmedi, ${model} alınamadı.`);
       if (yenile && S.araba) { const d = satisDegeri("araba"); gelir("Araba satışı", d); note("Galeri", `Eski araban takasta ${tl(d)}'ye gitti.`); }
-      S.araba = k; S.arabaAd = model; S.arabaYil = 0; al("Araba alımı", A.fiyat); note("Galeri", `${model} aldın: <b class="minus">−${tl(A.fiyat)}</b>`, { src: A.src + "; model adı süs, fiyat segmentin" });
+      S.araba = k; S.arabaAd = model; S.arabaYil = 0; S.alAraba++; al("Araba alımı", A.fiyat); note("Galeri", `${model} aldın: <b class="minus">−${tl(A.fiyat)}</b>`, { src: A.src + "; model adı süs, fiyat segmentin" });
     } };
   });
 }
@@ -2792,7 +2843,7 @@ function esArabaSecenek() {
     const A = D.arabalar[k], model = S.esArabaTeklif.m[k], yetmez = harcanabilir() < A.fiyat;
     return { ad: "Eşine araba", t: SEG[k] + " · " + model + (A.yas0 ? ` (${A.yas0} yaşında)` : " (sıfır)"), s: tl(A.fiyat) + (yetmez ? " · " + nakitYetmez() : ""), kapali: yetmez, tutar: A.fiyat, f: () => {
       if (nakit() < A.fiyat) return note("Galeri", `Paran yetmedi, ${model} alınamadı.`);
-      S.esAraba = { k, ad: model, yil: 0 }; al("Araba alımı", A.fiyat); note("Galeri", `Eşine ${model} aldın: <b class="minus">−${tl(A.fiyat)}</b>`, { src: A.src + "; model adı süs, fiyat segmentin" });
+      S.esAraba = { k, ad: model, yil: 0 }; S.alAraba++; al("Araba alımı", A.fiyat); note("Galeri", `Eşine ${model} aldın: <b class="minus">−${tl(A.fiyat)}</b>`, { src: A.src + "; model adı süs, fiyat segmentin" });
     } };
   });
 }
@@ -2803,9 +2854,9 @@ function esArabaSec() {
 function eglenSecenekler() {
   const k = S.es ? D.tatil : D.eglence, ad = S.es ? "Tatil" : "Gezme ve eğlence", kisa = S.es ? " Tatil" : " Eğlence";
   return [
-    { t: "Ekonomik", ad: "Ekonomik" + kisa, s: tl(k.min), tutar: k.min, f: () => { S.gezdi = true; S.gez[S.yas] = 1; al(ad, k.min); } },
-    { t: "Normal", ad: "Normal" + kisa, s: tl(k.ort), tutar: k.ort, f: () => { S.gezdi = true; S.gez[S.yas] = 2; al(ad, k.ort); } },
-    { t: "Lüks", ad: "Lüks" + kisa, s: tl(k.max), tutar: k.max, f: () => { S.gezdi = true; S.gez[S.yas] = 3; al(ad, k.max); } }];
+    { t: "Ekonomik", ad: "Ekonomik" + kisa, s: tl(k.min), tutar: k.min, f: () => { S.gezdi = true; S.gez[S.yas] = 1; S.alTatil++; al(ad, k.min); } },
+    { t: "Normal", ad: "Normal" + kisa, s: tl(k.ort), tutar: k.ort, f: () => { S.gezdi = true; S.gez[S.yas] = 2; S.alTatil++; al(ad, k.ort); } },
+    { t: "Lüks", ad: "Lüks" + kisa, s: tl(k.max), tutar: k.max, f: () => { S.gezdi = true; S.gez[S.yas] = 3; S.alTatil++; al(ad, k.max); } }];
 }
 function eglen() {
   soru(S.es ? "Tatile çık" : "Gez, eğlen", "Bütçen ne olsun?", eglenSecenekler(), "", { degisir: true, tek: true });
@@ -2828,7 +2879,7 @@ function konfor() {
   const gz = Math.max(S.gez[S.yas] || 0, S.gez[S.yas - 1] || 0), tur = S.tur >= S.yas - 1 ? K.tur : 0;   // gezme ve tatil 1-3 (bu yıl ya da geçen yıl)
   const sanayi = S.cocuklar.some(c => S.isci && S.isci[c] === "sanayi" && !S.ayrilan[c]) ? K.sanayi : 0;   // sanayideki çocuk evdeyken
   const mezunL = S.cocuklar.map(c => S.mezun && S.mezun[c]).filter(Boolean);
-  const mezunK = mezunL.includes("yurtdisi") ? K.yurtDisiMezun : mezunL.length ? K.mezun : 0;   // üniversite mezunu çocuk statüsü
+  const mezunK = mezunL.includes("yurtdisi") ? K.yurtDisiMezun : mezunL.includes("vakif") ? K.vakifMezun : mezunL.length ? K.mezun : 0;   // üniversite mezunu çocuk statüsü
   const evdeCocuk = S.cocuklar.some(c => S.yil - c >= 0 && !S.ayrilan[c]), kal = [evdeCocuk ? K.cocukluRahat : 0, K.sikisik, K.kalabalik][kalabalik()];   // ev kalabalığı
   const dugunK = (S.cocukDugun && S.cocukDugun.yil === S.yil ? S.cocukDugun.k : 0) + sanayi + mezunK;   // çocuğun düğünü o yıl + sanayi/mezun etkisi
   return Math.max(0, Math.min(10, ev + ar + gz + tur + (S.estetik ? K.estetik : 0) + (S.hayvan ? K.hayvan : 0) + (S.esAraba ? K.esAraba : 0) + dugunK + kal));
@@ -2916,7 +2967,7 @@ function sacmalaSecenekler() {
     const tumu = [
       () => ({ t: "Sayısal Loto: 100 kolon", s: tl(LOTO.kolon * LOTO.fiyat), f: loto }),
       () => ({ t: "Kuzenine borç ver", s: tl(250000), tutar: 250000, f: () => { al("Kuzene borç", 250000); S.kuzenBorc = (S.kuzenBorc || 0) + 250000; note("Kuzen", "\"Ay sonu kesin veririm.\" Bakalım."); } }),
-      () => ({ t: "Dünya turuna çık", s: tl(1500000), tutar: 1500000, f: () => { S.gezdi = true; S.gez[S.yas] = 3; S.tur = S.yas; al("Dünya turu", 1500000); note("Pasaport", "Dünyayı gördün. (tutar örnek)"); } }),
+      () => ({ t: "Dünya turuna çık", s: tl(1500000), tutar: 1500000, f: () => { S.gezdi = true; S.gez[S.yas] = 3; S.tur = S.yas; S.alTatil++; al("Dünya turu", 1500000); note("Pasaport", "Dünyayı gördün. (tutar örnek)"); } }),
       () => ({ t: "Bungee jumping yap", s: tl(6000) + (S.yas >= 55 ? " · yaşın ilerledi, risklidir" : ""), f: () => { al("Bungee jumping", 6000);
         const B = D.olasilik, olum = S.yas < B.bungeeYas ? 0 : S.yas <= B.bungeeYas + 10 ? B.bungeeIlk + (S.yas - B.bungeeYas) * B.bungeeArtis : B.bungeeUst;
         if (Math.random() < olum) S.olum = "bungee"; else note("Köprü", S.yas >= 60 ? "Atladın. İp dayandı, kalbin de bu sefer dayandı. (tutar örnek)" : "Atladın, çığlığın vadiye yayıldı. İp dayandı. (tutar örnek)"); } }),
@@ -2957,7 +3008,7 @@ function hayvanPencere() {
 function hayvanSecenek() {
   return Object.entries(D.hayvanlar).map(([k, H]) => ({ t: `${H.ad} sahiplen`, ad: H.ad, s: `yılda ${tl(H.yil)}`, tutar: H.ilk, f: () => {
     const ad = pick(H.isimler), omur = H.omur[0] + Math.floor(Math.random() * (H.omur[1] - H.omur[0] + 1));
-    S.hayvan = { k, yil: 0, ad, omur }; al("Hayvan sahiplenme", H.ilk); sesCal("hayvan_" + k);
+    S.hayvan = { k, yil: 0, ad, omur }; S.alHayvan++; al("Hayvan sahiplenme", H.ilk); sesCal("hayvan_" + k);
     note(ad, `${H.ses} Adı ${ad}. İlk masraf ${tl(H.ilk)}, sonra yılda ${tl(H.yil)}. ${H.ad} ${H.omur[0]}-${H.omur[1]} yıl yaşar. Konfor +1; Durum'da kutusuna dokunup ismini değiştirebilirsin.`, { src: D.hayvanSrc });
   } }));
 }
@@ -2991,13 +3042,13 @@ function uniSor(c) {
     { t: "Vakıf", s: tl(vf), f: () => { S.uni[c] = vf; S.uniTur[c] = "vakif"; S.uniBas[c] = y; } },
     { t: "Yurt dışı", s: tl(yd), f: () => { S.uni[c] = yd; S.uniTur[c] = "yurtdisi"; S.uniBas[c] = y; } }], D.uni.src, { degisir: true, zorunlu: true });
   const reelNot = Math.abs(S.endeks - 1) > 0.05
-    ? `<br><small>Yıllık reel maliyet (2026 parasıyla): Vakıf ${tlR(vf)} · Yurt dışı ${tlR(yd)} (kur: ${tlR(D.kur * S.endeks)})</small>`
-    : `<br><small>Vakıf asgari ücrete, yurt dışı dolara ($${D.uni.usd.toLocaleString("tr-TR")}) bağlıdır; mezuniyetle konfor ve gelir katkısı getirir.</small>`;
+    ? `<small>Yıllık reel maliyet (2026 parasıyla): Vakıf ${tlR(vf)} · Yurt dışı ${tlR(yd)} (kur: ${tlR(D.kur * S.endeks)}). Dershane: gelecek yıl yeniden dener.</small>`
+    : `<small>Dershane: gelecek yıl yeniden dener. Vakıf asgari ücrete, yurt dışı dolara ($${D.uni.usd.toLocaleString("tr-TR")}) bağlıdır; mezuniyetle konfor ve gelir katkısı getirir.</small>`;
   soru("Üniversite", `${ad} üniversiteye yerleşemedi.${reelNot}`, [
-    { t: "Sanayiye ver", s: "masrafı yok, konfor −1", f: () => { S.isci[c] = "sanayi"; note("Üniversite", `${ad} sanayide çırak oldu.`); } },
-    { t: "Dershaneye gönder", s: `${tl(D.dershane)}<br>gelecek yıl yeniden dener`, tutar: D.dershane, f: () => { al("Dershane", D.dershane); S.dershane[c] = S.yil; } },
-    { t: "Vakıf üniye gönder", s: `${tlYil(vf)}<br>4 yıl · mezuniyet katkısı`, f: () => { S.uni[c] = vf; S.uniTur[c] = "vakif"; S.uniBas[c] = y; note("Üniversite", `${ad} vakıf üniversitesine başladı (yıllık ${tl(vf)}).`); } },
-    { t: "Yurtdışında okut", s: `${tlYil(yd)}<br>4 yıl · dövizle · konfor +1`, f: () => { S.uni[c] = yd; S.uniTur[c] = "yurtdisi"; S.uniBas[c] = y; note("Üniversite", `${ad} yurt dışında üniversiteye başladı (yıllık ${tl(yd)}).`); } }],
+    { t: "Sanayiye Ver", s: `masrafı yok<span class="uni-alt">Konfor −2</span>`, f: () => { S.isci[c] = "sanayi"; note("Üniversite", `${ad} sanayide çırak oldu.`); } },
+    { t: "Dershaneye Gönder", s: `1 yıl · ${tl(D.dershane)}`, tutar: D.dershane, f: () => { al("Dershane", D.dershane); S.dershane[c] = S.yil; } },
+    { t: "Vakıf Üniversitesi", s: `${tlTL(vf)}/yıl<span class="uni-alt"><small class="usdAlt">(${usdK(vf)})</small> Konfor +1</span>`, f: () => { S.uni[c] = vf; S.uniTur[c] = "vakif"; S.uniBas[c] = y; note("Üniversite", `${ad} vakıf üniversitesine başladı (yıllık ${tl(vf)}).`); } },
+    { t: "Yurtdışında Okut", s: `${tlTL(yd)}/yıl<span class="uni-alt"><small class="usdAlt">(${usdK(yd)})</small> Konfor +2</span>`, f: () => { S.uni[c] = yd; S.uniTur[c] = "yurtdisi"; S.uniBas[c] = y; note("Üniversite", `${ad} yurt dışında üniversiteye başladı (yıllık ${tl(yd)}).`); } }],
     D.uni.src, { degisir: true, zorunlu: true, cls: "v6-iki", kartCls: "v6-genis" });
 }
 // Yıl sonu
@@ -3336,22 +3387,38 @@ $("app").addEventListener("click", e => { const s = e.target.closest(".kisa"); i
 // açık kapanınca oyun sürer; 100 yaşındaysan 101'e geçmez, oyun kazanılmış biter
 function acilBitti() { if (S.yas >= S.hedef) return son(true); turBasla(); }
 // Para eksideyken: önce ev ya da araba satılır; satacak bir şey yoksa son kurtarıcı kuzen (borç verdiysen %50 öder)
+const ACIL_IKON = {
+  ev: "M3 11l9-7 9 7 M5 10v10h14V10 M10 20v-6h4v6",
+  araba: "M3 14l2-5h14l2 5v4h-2v-1H5v1H3z M7 17a1.5 1.5 0 1 0 0 .01 M17 17a1.5 1.5 0 1 0 0 .01",
+  kafe: "M4 10h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5v-5z M16 11h2a2.5 2.5 0 0 1 0 5h-2 M7 5v2 M11 4v3",
+  tarla: "M3 20h18 M5 17c3-2 11-2 14 0 M12 16V7 M12 11c0-3 3-5 6-5c0 3-2 5-6 5z M12 13c0-3-3-5-6-5c0 3 2 5 6 5z",
+  borc: "M12 3l10 18H2z M12 10v5 M12 18v.5"
+};
 function acilGoster(bas) {
   sesCal("acil");
-  // ACİL (v2.8; karar 17 Kas 2026): gazete ilanı. "Para Bitti!" manşeti, her satılabilir varlık bir ilan (SAT);
+  // ACİL: oyunu bölen gazete ilanı popup'ı (.card.gzt). "Bankadaki Paran Bitti" manşeti, her satılabilir varlık bir ilan (SAT);
   // satacak şey kalmayınca borç ilanı (KUZENİNİ ARA ya da PARA BİTTİ). DEVAM hesap artıya dönünce açılır (sat()).
   feed.innerHTML = "";
   const L = [];
-  if (S.araba) L.push(["araba", "ACİL SATILIK ARABA", arabaAdi()]);
-  if (S.esAraba) L.push(["esAraba", "ACİL SATILIK ARABA", `Eşinin arabası ${S.esAraba.ad}`]);
-  S.evler.forEach((e, i) => L.push(["ev" + i, "ACİL SATILIK EV", evAdi(i)]));
-  if (S.kafe) L.push(["kafe", "DEVREN SATILIK", "Kafe ortaklığı payı"]);
-  if (S.tarla) L.push(["tarla", "ACİL SATILIK TARLA", "Köyde tarla"]);
-  const ilan = ([id, b, ad]) => `<div class="il"><b>${b}</b>${ad}<br><small>${tl(satisDegeri(id))}</small><button data-id="${id}">SAT</button></div>`;
-  const borc = L.length ? "" : `<div class="il borc"><b>${S.kuzenBorc ? "KUZENE ULAŞILACAK" : "BORÇ VERİLİR"}</b>${S.kuzenBorc ? "Borç verdiğin kuzenin belki öder." : "Satacak bir şeyin kalmadı."}<button class="isBtn">${S.kuzenBorc ? "KUZENİNİ ARA" : "PARA BİTTİ"}</button></div>`;
-  const d = kart("ACİL · İLANLAR", `<div class="mans">Para Bitti!</div><div class="kok">${bas}: <b class="minus">${tl(nakit())}</b>.${L.length ? " Bir varlığını sat; açık kapanmadan yıl ilerlemez." : ""}</div><div class="ilanlar">${L.map(ilan).join("")}${borc}</div>`, { cls: "alarm ilan" });
-  d.querySelectorAll(".il button[data-id]").forEach(b => { b.onclick = () => sat(b.dataset.id); });
-  const pb = d.querySelector(".isBtn"); if (pb) pb.onclick = paraBitti;
+  if (S.araba) L.push(["araba", "ACİL SATILIK ARABA", arabaAdi(), "araba"]);
+  if (S.esAraba) L.push(["esAraba", "ACİL SATILIK ARABA", `Eşinin arabası ${S.esAraba.ad}`, "araba"]);
+  S.evler.forEach((e, i) => L.push(["ev" + i, "ACİL SATILIK EV", evAdi(i), "ev"]));
+  if (S.kafe) L.push(["kafe", "DEVREN SATILIK", "Kafe ortaklığı payı", "kafe"]);
+  if (S.tarla) L.push(["tarla", "ACİL SATILIK TARLA", "Köyde tarla", "tarla"]);
+  const ik = k => `<span class="il-ikon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="${ACIL_IKON[k] || ACIL_IKON.ev}"/></svg></span>`;
+  const ilan = ([id, b, ad, k], i) => `<div class="il${i === L.length - 1 && L.length % 2 === 1 ? " yatay" : ""}">${ik(k)}<div class="il-govde"><b>${b}</b><span class="il-ad">${ad}</span><small>${tl(satisDegeri(id))}</small></div><button type="button" data-id="${id}">SAT</button></div>`;
+  const borc = L.length ? "" : `<div class="il borc">${ik("borc")}<div class="il-govde"><b>${S.kuzenBorc ? "KUZENE ULAŞILACAK" : "BORÇ VERİLİR"}</b><span class="il-ad">${S.kuzenBorc ? "Borç verdiğin kuzenin belki öder." : "Satacak bir şeyin kalmadı."}</span></div><button type="button" class="isBtn">${S.kuzenBorc ? "KUZENİNİ ARA" : "PARA BİTTİ"}</button></div>`;
+  popup("Bankadaki Paran Bitti",
+    `<p class="gz-spot">${bas}: <b class="minus">${tl(nakit())}</b>.${L.length ? " Bir varlığını sat; açık kapanmadan yıl ilerlemez." : ""}</p><div class="ilan-grid">${L.map(ilan).join("")}${borc}</div>`);
+  const kart_ = document.querySelector("#popup .card");
+  kart_.classList.remove("v5"); kart_.classList.add("gzt", "acil-gzt"); kart_.dataset.donem = S.yas === 18 ? "80" : "90";
+  $("popup").dataset.disKapat = "0";
+  $("popOk").hidden = true; $("popOk").disabled = true;
+  $("popT").innerHTML = `<span class="gz-ustbar"><span>İSTANBUL</span><span>${S.yil}</span><span>ACİL İLANLAR</span></span><span class="gz-logo">Ömür Postası</span><span class="gz-manset">Bankadaki Paran Bitti</span>`;
+  const m = $("popM");
+  m.querySelectorAll(".il button[data-id]").forEach(b => { b.onclick = () => sat(b.dataset.id); });
+  const pb = m.querySelector(".isBtn"); if (pb) pb.onclick = paraBitti;
+  const ilkBtn = m.querySelector(".il button[data-id], .isBtn"); if (ilkBtn) ilkBtn.focus();
 }
 function paraBitti() {
   if (S.kuzenBorc) {
@@ -3359,14 +3426,14 @@ function paraBitti() {
     if (Math.random() < D.olasilik.kuzenOder) {
       gelir("Kuzenin geri ödemesi", b);
       note("Kuzen", `Kuzenin sıkıştığını duydu, borcunu ödedi: <b class="plus">+${tl(b)}</b>.`);
-      if (nakit() >= 0) { S.acil = false; $("go").disabled = false; ciz(); acilBitti(); return; }
+      if (nakit() >= 0) { S.acil = false; $("go").disabled = false; $("popup").classList.remove("open"); ciz(); acilBitti(); return; }
       ciz(); return acilGoster("Kuzenin ödedi ama yetmedi");
     }
     note("Kuzen", "Kuzenini aradın. Telefonu kapalı.");
     ciz(); return acilGoster("Kuzenin telefonu kapalı");
   }
   const ucan = S.cocuklar.some(c => S.ayrilan[c]), evde = S.cocuklar.some(c => S.yil - c >= 0 && !S.ayrilan[c]);
-  const ek = ucan ? "Evlatların vefalı çıktı ve seni yanlarına aldı." : evde ? (S.sigortali || S.emekli ? "Emekli maaşınla çocuklarına bakmaya çalışacaksın." : "Çocuklarınla ortada kaldın.") : S.sigortali || S.emekli ? "Emekli maaşınla idare edeceksin." : "Ortada kaldın.";
+  const ek = ucan ? "Evlatların vefalı çıktı ve seni yanlarına aldı." : evde ? (S.emekli ? "Emekli maaşınla çocuklarına bakmaya çalışacaksın." : "Artık işe başlayıp çocuklarına bakman gerekecek.") : S.emekli ? "Emekli maaşınla idare edeceksin." : "Artık işe başlaman gerekecek.";
   son(false, `${S.yas} yaşında paran bitti. Marifetmiş gibi ${S.yas - 18} sene hiç çalışmadan yaşadın. ${ek}`);
 }
 function olumSon() {
@@ -3386,7 +3453,7 @@ function son(kazandi, msg, ozelBaslik) {
   const kfOrt = S.gecmis.length ? S.gecmis.reduce((a, g) => a + (g.konfor || 0), 0) / S.gecmis.length : 0;
   const emlakZengini = S.evler.length >= D.puan.emlakEv && kfOrt <= D.puan.emlakKonfor;   // evci: en az 5 ev, ömrü Ot ya da Tutumlu geçmiş
   const kisa = !ozelBaslik && S.hedef - 18 < TAHMIN.kisa;   // kısa tahmin: kendi başlığı ve cümlesi
-  const baslik = ozelBaslik ? ozelBaslik : kisa ? "Saman alevi gibi bir parladın bir söndün." : emlakZengini ? "Emlak zengini oldun ama ot gibi yaşadın." : !kazandi ? (!S.cocuklar.some(c => S.ayrilan[c]) && !S.sigortali && !S.emekli ? "En kötü son!" : "Hazıra dağ dayanmadı!") : !S.es && !S.cocuklar.length ? "Tebrikler, ot gibi yaşadın." : "Hiç çalışmadan yaşlanmayı başardın!";
+  const baslik = ozelBaslik ? ozelBaslik : kisa ? "Saman alevi gibi bir parladın bir söndün." : emlakZengini ? "Emlak zengini oldun ama ot gibi yaşadın." : !kazandi ? (!S.cocuklar.some(c => S.ayrilan[c]) && !S.emekli ? "En kötü son!" : "Hazıra dağ dayanmadı!") : !S.es && !S.cocuklar.length ? "Tebrikler, ot gibi yaşadın." : "Hiç çalışmadan yaşlanmayı başardın!";
   if (kazandi) msg = !S.es && !S.cocuklar.length ? `Hiç çalışmadan ${S.yas} yaşına geldin.` : "Umarım artan vaktinde büyük işler başarmışsındır.";
   if (kisa) msg = kazandi ? "Planladığın gibi hemen tükettin." : `Tahmininden önce bitirdin. ${msg || ""}`;
   feed.innerHTML = "";
@@ -3413,7 +3480,7 @@ function son(kazandi, msg, ozelBaslik) {
     ["Evlilik", S.es ? "evli" : "bekâr", S.es ? D.puan.evlilik : 0], ["Çocuk", n, n * D.puan.cocuk]];
   // çocuklarınla ortada kaldıysan (parası bitti, emekli maaşı yok, evde bakılan evlenmemiş çocuk var): eş −5.000, evdeki her çocuk −3.000
   const evdeki = S.cocuklar.filter(c => S.yil - c >= 0 && !S.ayrilan[c]).length;
-  if (!kazandi && !ozelBaslik && evdeki && !S.cocuklar.some(c => S.ayrilan[c]) && !(S.sigortali || S.emekli)) {
+  if (!kazandi && !ozelBaslik && evdeki && !S.cocuklar.some(c => S.ayrilan[c]) && !S.emekli) {
     P[3] = ["Eşin (ortada kaldınız)", S.es ? "evli" : "bekâr", S.es ? D.puan.ortadaEs : 0];
     P[4] = ["Çocuk (bakamadığın)", evdeki, evdeki * D.puan.ortadaCocuk];
   }
@@ -3431,7 +3498,8 @@ function son(kazandi, msg, ozelBaslik) {
   // ömür boyu paranı en çok götüren 3 kalem (ev ve araba alımı varlık sayılır, dahil değil)
   const VARLIK = ["Ev alımı", "Araba alımı", "Kuzene borç", "Kafe ortaklığı", "Tarla alımı"], gid = Object.entries(S.kayit).filter(([k, v]) => v < 0 && !VARLIK.includes(k)).sort((a, b) => a[1] - b[1]);
   const gTop = gid.reduce((a, [, v]) => a - v, 0);
-  const yiyen = gTop > 0 ? `<p class="sonMetin">En masraflı giderler: ${gid.slice(0, 3).map(([k, v]) => `${k.replace(": faiz yok, enflasyonla erir", " (enflasyon)").replace(": enflasyonla erir", " (enflasyon)").replace(": kur − enflasyon", " (kur farkı)").replace(": değer − enflasyon", " (değer farkı)")} %${Math.round(-v / gTop * 100)}`).join(", ")}.</p>` : "";
+  const gidAdTemiz = k => k.replace(": faiz yok, enflasyonla erir", " (enflasyon)").replace(": enflasyonla erir", " (enflasyon)").replace(": kur − enflasyon", " (kur farkı)").replace(": değer − enflasyon", " (değer farkı)");
+  const yiyen = gTop > 0 ? `<p class="sonMetin">En masraflı giderler: ${gid.slice(0, 3).map(([k, v]) => `${gidAdTemiz(k)} %${Math.round(-v / gTop * 100)}`).join(", ")}.</p>` : "";
   // Durum sütununda kompakt final kartı: tek butonla Son Sayı açılır
   const fk = kart("Gazeteye Çıktın!", `<div class="opts one"><button class="opt yenidenBtn" type="button">Son Sayıyı Oku</button></div>`, { cls: "q sonKart" });
   fk.querySelector(".yenidenBtn").onclick = () => { if (S.sonSayiAc) S.sonSayiAc(); };
@@ -3439,7 +3507,25 @@ function son(kazandi, msg, ozelBaslik) {
   olay("oyun-bitti", { sonuc: baslik, puan: Math.round(puan), yas: S.yas, baslangic: S.bas, yil: S.yil, sure: sure() });
   const temizAd = (S.ad || "Mehmet").replace(/[<>&"]/g, "").trim().slice(0, ISIM_MAX);
   S.sonKayitTarih = Date.now();
-  const kayit = { isim: temizAd && isimUygunMu(temizAd) ? temizAd : "Mehmet", yas: S.yas, puan: Math.min(10000000, Math.round(puan)), bas: S.bas, baslik, tarih: S.sonKayitTarih, yilPuan: S.yilPuan };
+  const enGider = gid.length && gTop > 0 ? `${gidAdTemiz(gid[0][0])} %${Math.round(-gid[0][1] / gTop * 100)}` : null;
+  const ozet = {
+    konfor: S.gecmis.map(g => +((g.konfor || 0).toFixed(1))),
+    ortKonfor: +kf.toFixed(1),
+    evli: !!S.es,
+    evYas: S.yasEvlilik || null,
+    cocuk: S.cocuklar.length,
+    araba: S.alAraba || 0,
+    ev: S.alEv || 0,
+    sonEv: S.evler.length,
+    emekli: !!S.emekli,
+    emekliYas: S.emekliYas || null,
+    kalanUsd: Math.round(kalan / (S.kur2026 || D.kur)),
+    tatil: S.alTatil || 0,
+    hayvan: S.alHayvan || 0,
+    enGider
+  };
+  S.sonOzet = ozet;
+  const kayit = { isim: temizAd && isimUygunMu(temizAd) ? temizAd : "Mehmet", yas: S.yas, puan: Math.min(10000000, Math.round(puan)), bas: S.bas, baslik, tarih: S.sonKayitTarih, yilPuan: S.yilPuan, ozet };
   // Son Sayı (90'lar gazetesi tasarımı): Manşet tahmin tuttu mu, mahalle köşesi, ömür cetveli, puan hesabı, En İyi Oyuncular, Bitiş Videosu.
   const tahminYas = S.hedef, yil18 = S.yas - 18;
   const kicker = ozelBaslik ? ["erken", "Son Dakika:"] : kazandi ? ["", "Tahmin Tuttu:"] : ["erken", "Erken Bitti:"];
@@ -3630,7 +3716,7 @@ function izgaraGez(L, a, key) {
 document.addEventListener("keydown", e => {
   const ac = el => el.classList.contains("open");
   if (ac($("popup"))) {
-    if (e.key === "Escape" && !S.bitti) { e.preventDefault(); ($("popIptal") || $("popOk")).click(); }
+    if (e.key === "Escape" && !S.bitti && !S.acil) { e.preventDefault(); ($("popIptal") || $("popOk")).click(); }
     if (e.key === "Enter" && !$("popup").contains(document.activeElement)) { e.preventDefault(); $("popOk").click(); }   // odak pencerede değilse Enter pencereyi onaylar
     // seçimli pencerede Enter, ana ekrandaki gibi tek basışta: seçeneği seçer ve onaylar (fareyle seçip TAMAM'a basmak da çalışır)
     const sec = document.activeElement;
@@ -3757,7 +3843,6 @@ $("notes").classList.add("hide"); $("control").classList.add("hide");   // .hide
     });
   };
   // v3.51: pencerenin altı: ortada ana düğme, sağında (i); açıklama (önce .aciklama, sonra yasal ve kaynak satırları) (i)'nin arkasında
-  const BILGI_YOK = "Bu pencerenin çıkma olasılığı gerçek verilerden alınmıştır.";
   const bilgiKur = (card, M) => {
     const ok = $("popOk"); if (!M || !ok || card.querySelector(".mkAlt") || card.querySelector(".film") || /\b(karar1c|gzt|son)\b/.test(card.className)) return;
     const tasi = [...M.querySelectorAll(":scope > .aciklama")];
@@ -3767,11 +3852,11 @@ $("notes").classList.add("hide"); $("control").classList.add("hide");   // .hide
       if ((n.nodeType === 1 && n.tagName === "SMALL" && !n.classList.contains("usdAlt")) || (yazi && YASAL.test(yazi) && (n.nodeType === 3 || /^(SMALL|DIV|P)$/.test(n.tagName)))) tasi.push(n);
     }
     tasi.forEach(n => { const o = n.previousSibling; if (o && o.nodeType === 1 && o.tagName === "BR") o.remove(); });
+    const alt = document.createElement("div"); alt.className = "mkAlt"; ok.before(alt); alt.appendChild(ok);
+    if (!tasi.length) return;
     const kutu = document.createElement("div"); kutu.className = "mkYasal"; kutu.id = "popBilgi";
-    if (!tasi.length) kutu.textContent = BILGI_YOK;
     tasi.forEach((n, i) => { const blok = x => x && x.nodeType === 1 && /^(P|DIV)$/.test(x.tagName); if (i && !blok(n) && !blok(tasi[i - 1])) kutu.appendChild(document.createElement("br")); kutu.appendChild(n); });
     M.appendChild(kutu);
-    const alt = document.createElement("div"); alt.className = "mkAlt"; ok.before(alt); alt.appendChild(ok);
     const b = document.createElement("button"); b.type = "button"; b.className = "mkInfo"; b.setAttribute("aria-label", "Detaylı Bilgi"); b.setAttribute("aria-expanded", "false"); b.setAttribute("aria-controls", "popBilgi");
     b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><path d="M12 11v6.5 M12 6.6v.3"/></svg>';
     b.onclick = () => { const a = kutu.classList.toggle("acik"); b.classList.toggle("acik", a); b.setAttribute("aria-expanded", a); };

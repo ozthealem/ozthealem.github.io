@@ -261,7 +261,7 @@ details.grpline .pm::before { content:"+"; } details.grpline[open] .pm::before {
 #sesBtn .dalga { display:none; } #sesBtn.acik .dalga { display:inline; } #sesBtn.acik .carpi { display:none; }
 #sesBtn:focus-visible { outline:2px solid #e8c66e; outline-offset:2px; }
 /* v3.18: oyun ekranında ses düğmesi EKRAN'ın sağındaki çark (panelde; VC "yas-dislisi" 1093, 748, 25 × 25); düğme çarkın üstünde saydam, kapalıyken çark kararır */
-body:not(:has(#start)) #sesBtn { display:none; }   /* v3.22: oyunda ses düğmesi Kaynaklar'ın yanında (#facts .sesK) */
+body:not(:has(#start)):not(:has(#bitis)) #sesBtn { display:none; }   /* v3.54: ana ekran (#app) görünürken sağ üst #sesBtn gizli (#mkSes / #facts .sesK var); #start ve #bitis'te görünür */
 #facts { display:flex; gap:6px; flex-wrap:nowrap; align-items:center; margin:4px 0 0; }
 #facts button { display:inline-flex; align-items:center; justify-content:center; gap:5px; height:30px; box-sizing:border-box; line-height:1; padding:0 11px; margin-top:0; white-space:nowrap; cursor:pointer; font:800 12.5px/1 var(--fn);
   background:linear-gradient(#3a3f3c, #1e2220) padding-box, linear-gradient(#c7a463, #5a4220) border-box;
@@ -1384,7 +1384,6 @@ body.sahne #mkSes { display:block; }
 #mkSes .dalga { display:none; } #mkSes.acik .dalga { display:inline; } #mkSes.acik .carpi { display:none; }
 #mkSes:focus-visible { outline:2px solid #e8c66e; outline-offset:2px; }
 body.sahne .sesK { visibility:hidden; }
-body.sahne #sesBtn { display:none; }
 /* Logo 1: hafif kabartma (yazı paneller.svg'de, kum saati burada) */
 body.sahne .logo svg { filter: drop-shadow(-.7px -.7px 0 rgba(255,251,238,.9)) drop-shadow(.9px 1.1px .5px rgba(45,30,10,.5)); }
 
@@ -1568,14 +1567,60 @@ table.seref tr.ust td { font-size:13px; }
 #popup .card.v5:not(.karar1c):not(.gzt):not(.son):has(.opts.v6-karma),
 #popup .card.v5:not(.karar1c):not(.gzt):not(.son):has(.opts.v6-iki),
 #popup .card.v5:not(.karar1c):not(.gzt):not(.son):has(.opts .genis) {
-  width:520px; max-width:min(520px, calc(100vw - 20px));
+  width:560px; max-width:min(560px, calc(100vw - 20px));
 }
 #popup .card[data-tema] #popM .opts.v6-karma,
 #popup .card[data-tema] #popM .opts:has(.genis),
 #popup .card[data-tema] #popM .opts.v6-iki { grid-template-columns:1fr 1fr; }
 #popup .card[data-tema] #popM .opts.v6-karma .opt.genis,
 #popup .card[data-tema] #popM .opts .opt.genis { grid-column:span 2; }
+#popup .card[data-tema] #popM .opts.v6-iki .opt:not(.izleBtn):not(.yenidenBtn) { min-height:78px; padding:8px 8px 8px 6px; grid-template-columns:36px 1fr 12px; gap:8px; }
+#popup .card[data-tema] #popM .opts.v6-iki .mkRozet { width:34px; height:34px; }
+#popup .card[data-tema] #popM .opts.v6-iki .mkMetin { font-size:14.5px; }
+#popup .card[data-tema] #popM .opts.v6-iki .mkMetin .uni-alt { display:block; margin-top:1px; }
 .seref { max-width:100%; overflow-x:auto; }
+/* ACİL İlanlar: oyunu bölen gazete popup'ı (.card.gzt.acil-gzt) */
+.card.gzt.acil-gzt #popOk { display:none; }
+.card.gzt.acil-gzt .ilan-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px; }
+.card.gzt.acil-gzt .il { display:grid; grid-template-columns:28px 1fr; grid-template-rows:1fr auto; gap:4px 8px; align-items:start; border:1px dashed #1e1a14; padding:7px 8px; background:rgba(255,250,240,.42); font-size:13px; line-height:1.22; }
+.card.gzt.acil-gzt .il .il-ikon { width:26px; height:26px; display:grid; place-items:center; color:#1c1a17; grid-column:1; grid-row:1; margin-top:1px; }
+.card.gzt.acil-gzt .il .il-ikon svg { width:24px; height:24px; display:block; }
+.card.gzt.acil-gzt .il .il-govde { grid-column:2; grid-row:1; min-width:0; display:flex; flex-direction:column; gap:2px; }
+.card.gzt.acil-gzt .il .il-govde b { font-family:var(--fn); font-weight:800; font-size:10.5px; letter-spacing:.06em; color:#c4271b; }
+.card.gzt.acil-gzt .il .il-govde .il-ad { font-family:var(--fh); font-weight:700; font-size:13.5px; color:#1c1a17; }
+.card.gzt.acil-gzt .il .il-govde small { font-family:var(--fn); font-size:12px; color:#4a443b; }
+.card.gzt.acil-gzt .il .il-govde small .usdAlt { display:inline; }
+.card.gzt.acil-gzt .il button { grid-column:1 / -1; grid-row:2; margin-top:4px; width:100%; background:#1c1a17; color:#f1ecdd; -webkit-text-fill-color:#f1ecdd; border:none; border-radius:2px; font-family:var(--fn); font-weight:800; font-size:13px; letter-spacing:.1em; padding:6px 10px; cursor:pointer; min-height:34px; }
+.card.gzt.acil-gzt .il.yatay { grid-column:span 2; grid-template-columns:30px 1fr auto; grid-template-rows:auto; align-items:center; gap:8px; }
+.card.gzt.acil-gzt .il.yatay .il-ikon { grid-column:1; grid-row:1; width:28px; height:28px; margin-top:0; }
+.card.gzt.acil-gzt .il.yatay .il-govde { grid-column:2; grid-row:1; }
+.card.gzt.acil-gzt .il.yatay button { grid-column:3; grid-row:1; width:auto; margin-top:0; padding:7px 16px; }
+.card.gzt.acil-gzt .il.borc { grid-column:span 2; grid-template-columns:30px 1fr; grid-template-rows:auto auto; align-items:center; gap:8px; }
+.card.gzt.acil-gzt .il.borc button { grid-column:1 / -1; grid-row:2; background:#b3261e; color:#fff; -webkit-text-fill-color:#fff; }
+.card.gzt[data-donem="80"].acil-gzt .il .il-govde b { color:#1d1812; }
+.card.gzt[data-donem="80"].acil-gzt .il.borc button { background:#1d1812; }
+/* En İyi Oyuncular: tıklanabilir isim & oyuncu detay görünümü */
+button.seref-ad { all:unset; cursor:pointer; font:inherit; color:#1d5fb4; text-decoration:underline dotted; text-underline-offset:2px; }
+button.seref-ad:hover, button.seref-ad:focus-visible { color:#b3261e; text-decoration:underline; }
+.seref-detay { text-align:left; font-size:14px; }
+.seref-geri { display:inline-flex; align-items:center; gap:4px; margin:0 0 10px; padding:4px 10px; border-radius:6px; border:1.5px solid #8a6a3a; background:#fffaf0; color:#2b2a26; font:700 13px/1.2 var(--fn); cursor:pointer; }
+.seref-geri:hover { background:var(--yelAcik); }
+.seref-detay-bas { display:flex; justify-content:space-between; align-items:flex-start; gap:10px; padding-bottom:8px; border-bottom:1.5px solid #cbb98f; margin-bottom:10px; }
+.seref-detay-bas h3 { margin:0; font-family:var(--fh); font-weight:900; font-size:19px; color:#1e1a14; }
+.seref-detay-meta { font-size:12.5px; color:#6a6157; margin-top:2px; }
+.seref-detay-sonuc { font-size:12.5px; font-style:italic; color:#4a4030; margin-top:3px; }
+.seref-detay-puan { text-align:right; flex:none; }
+.seref-detay-puan small { display:block; font-size:11px; color:#6a6157; }
+.seref-detay-puan b { font-family:var(--fh); font-weight:900; font-size:20px; color:#b3261e; margin-top:0; }
+.seref-grafik-kutu { background:#fffaf0; border:1px solid #cbb98f; border-radius:6px; padding:8px 8px 4px; margin-bottom:10px; }
+.seref-alt-bas { font-family:var(--fh); font-weight:900; font-size:13px; color:#5a4220; margin-bottom:4px; }
+.seref-konfor-svg { display:block; width:100%; height:auto; }
+.seref-konfor-svg text { font-family:var(--fn); font-size:10px; fill:#6a6157; }
+.seref-grafik-yok, .seref-ozet-yok { background:rgba(90,66,32,.07); border:1px dashed #b9a37c; border-radius:6px; padding:8px 10px; font-size:13px; color:#5a4f3c; margin-bottom:8px; }
+.seref-ozet-tablo { width:100%; border-collapse:collapse; font-size:13px; }
+.seref-ozet-tablo td { padding:4px 2px; border-bottom:1px dashed #cbb98f; }
+.seref-ozet-tablo td:first-child { color:#5a4f3c; }
+.seref-ozet-tablo td:last-child { text-align:right; font-weight:700; color:#1e1a14; font-variant-numeric:tabular-nums; }
 @media (max-width:520px) {
   #popup { padding:10px; }
   #popup .card { max-height:92vh; overflow-y:auto; }
@@ -1585,6 +1630,9 @@ table.seref tr.ust td { font-size:13px; }
   #popup .card[data-tema] #popM .opts.v6-iki { grid-template-columns:1fr; }
   #popup .card[data-tema] #popM .opts.v6-karma .opt.genis,
   #popup .card[data-tema] #popM .opts .opt.genis { grid-column:auto; }
+  .card.gzt.acil-gzt .ilan-grid { grid-template-columns:1fr; }
+  .card.gzt.acil-gzt .il.yatay, .card.gzt.acil-gzt .il.borc { grid-column:auto; grid-template-columns:28px 1fr; grid-template-rows:auto auto; }
+  .card.gzt.acil-gzt .il.yatay button, .card.gzt.acil-gzt .il.borc button { grid-column:1 / -1; grid-row:2; width:100%; }
   table.seref { font-size:13px; }
   table.seref tr.ust td { font-size:11px; }
   table.seref td { padding:2px 3px; }
