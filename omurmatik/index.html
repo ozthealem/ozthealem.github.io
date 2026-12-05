@@ -9,6 +9,20 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Ömürmatik</title>
+<!-- Paylaşım kartı: WhatsApp, LinkedIn, X. Görsel sahne/paylasim.png (1200×630); değişince ?v ilerler -->
+<meta name="description" content="On sekiz yaşında eline bir milyon dolar geçseydi ne kadar dayanırdın?">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ömürmatik">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="Ömürmatik: Deminden Şimdiye Yolculuk">
+<meta property="og:description" content="On sekiz yaşında eline bir milyon dolar geçseydi ne kadar dayanırdın?">
+<meta property="og:url" content="https://ozthealem.com/omurmatik/">
+<meta property="og:image" content="https://ozthealem.com/omurmatik/sahne/paylasim.png?v=1">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pirinç çerçeveli Ömürmatik tabelası, kum saati ve Deminden Şimdiye Yolculuk yazısı">
+<meta name="twitter:card" content="summary_large_image">
 <!-- Tarayıcı ikonu: kum saati, VC şablonu "Oyun ikonu · kum saati" 32'lik sade biçim -->
 <link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%231e1a14'/%3E%3Crect x='12' y='12' width='488' height='488' rx='86' fill='none' stroke='%23c9a65e' stroke-width='24'/%3E%3Cpath d='M150 112C150 220 230 236 242 256C230 276 150 292 150 400H362C362 292 282 276 270 256C282 236 362 220 362 112Z' fill='%23f3ead4'/%3E%3Cpath d='M176 150C188 206 236 226 250 250H262C276 226 324 206 336 150Z' fill='%23f09a1e'/%3E%3Cpath d='M168 392C188 336 230 316 256 314C282 316 324 336 344 392Z' fill='%23f09a1e'/%3E%3Crect x='248' y='248' width='16' height='80' fill='%23f09a1e'/%3E%3Cpath d='M150 112C150 220 230 236 242 256C230 276 150 292 150 400H362C362 292 282 276 270 256C282 236 362 220 362 112Z' fill='none' stroke='%23f6e7bf' stroke-width='16' stroke-linejoin='round'/%3E%3Crect x='112' y='76' width='288' height='44' rx='12' fill='%23f6e7bf'/%3E%3Crect x='112' y='396' width='288' height='44' rx='12' fill='%23f6e7bf'/%3E%3C/svg%3E">
 <!-- Ziyaret ve olay sayacı (Umami, nabiz.cezvi.com, çerezsiz). Yalnız ozthealem.com'da sayar; vault'tan açınca saymaz. -->
@@ -96,7 +110,7 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 </style>
-<link rel="stylesheet" href="sahne/stil.css?v=3.54">
+<link rel="stylesheet" href="sahne/stil.css?v=3.56">
 </head>
 <body>
 <button id="sesBtn" type="button" aria-pressed="false" aria-label="Ses" title="Ses kapalı (M)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="dalga" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/><path class="carpi" d="M16 9l5 6M21 9l-5 6"/></svg></button>
@@ -226,7 +240,7 @@
     <script src="sahne/senaryo.js?v=3.26"></script>
     <script src="sahne/karakter.js?v=3.44"></script>
     <script src="sahne/miras.js?v=3.26"></script>
-    <script src="sahne/test.js?v=3.32"></script>
+    <script src="sahne/test.js?v=3.55"></script>
     <script src="sahne/son.js?v=3.31"></script>
     <input id="ad-gir" type="text" maxlength="20" value="" autocomplete="off" aria-label="Adın" spellcheck="false">
     <div id="emoji-sec" role="listbox" aria-label="Karakter yüzü seç"></div>
@@ -236,6 +250,7 @@
 </div>
 
 <script src="sahne/cag_bg.js?v=3.26"></script>
+<script src="sahne/deniz.js?v=3.56"></script>
 <script src="sahne/pik.js?v=3.43"></script>
 <script>
 "use strict";
@@ -278,6 +293,8 @@ const D = {
   modeller: { ucuz: ["Doğan görünümlü Şahin", "Fiat Linea", "Renault Symbol", "Hyundai Accent Blue", "Opel Astra"],
     orta: ["Renault Clio", "Fiat Egea", "Toyota Corolla", "Hyundai i20", "Dacia Duster"],
     luks: ["BMW 520i M Sport", "Mercedes-Benz E 200", "Range Rover Velar", "Audi A6", "Volvo XC90"] },
+  // v3.54: 2065'ten sonra taşıtlar suda (fiyat ve gider aynı segmentin; adlar süs)
+  tekneler: { ucuz: ["Ahşap Kayık", "Fiber Sandal", "Kürekli Kayık"], orta: ["Balıkçı Motoru", "Sürat Motoru", "Dıştan Takma Motor"], luks: ["Motoryat", "Uçan Köprülü Yat", "Açık Deniz Yatı"] },
   arabalar: {
     ucuz: { ad: "2. el sedan", yas0: 14, fiyat: 380000, mtv: 10016, sigorta: 24400, bakim: 30000, yakit: 81000, src: "fiyat: 2012 model Fiat Linea ve Renault Symbol ilanları, Haziran-Temmuz 2026, ortalama ~379.000 TL (arabam.com, 4 ilan); sigorta: trafik 19.071 TL (İstanbul, 4. basamak, Ağustos 2026) + kasko değerin %1,4'ü; yakıt: yılda 15.000 km, 7 L/100 km, benzin 77 TL (Eylül 2026); bakım örnek; MTV 2026 tarifesi (1301-1600 cc)" },
     orta: { ad: "Renault Clio", yas0: 0, fiyat: 1830000, mtv: 12028, sigorta: 44700, bakim: 30000, yakit: 69000, src: "Renault Ekim 2026 listesi; MTV 2026 tarifesi (yaklaşık); sigorta: trafik 19.071 TL + kasko değerin %1,4'ü; yakıt: yılda 15.000 km, 6 L/100 km, benzin 77 TL (Eylül 2026); bakım örnek" },
@@ -339,8 +356,8 @@ const TARIH = {
   1978: [47.2, 6, 2.428e-05],
   1979: [56.8, 7.33, 3.108e-05],
   1980: [115.6, 8, 7.604e-05],
-  1981: [33.9, 26.5, 0.0001112],
-  1982: [21.9, 45, 0.0001626],
+  1981: [27.06, 26.5, 0.0001112],
+  1982: [26.29, 45, 0.0001626],
   1983: [37.1, 45.3, 0.0002255],
   1984: [49.7, 51.4, 0.0003667],
   1985: [44.2, 49.25, 0.000522],
@@ -348,10 +365,10 @@ const TARIH = {
   1987: [55.1, 35, 0.0008572],
   1988: [75.2, 49.08, 0.001422],
   1989: [68.8, 53.79, 0.002305],
-  1990: [60.6, 47.48, 0.00293],
+  1990: [60.41, 47.48, 0.00293],
   1991: [71.1, 62.68, 0.00508],
-  1992: [67.9, 68.74, 0.008564],
-  1993: [71.4, 64.57, 0.014458],
+  1992: [65.97, 68.74, 0.008564],
+  1993: [71.08, 64.57, 0.014458],
   1994: [125.5, 87.79, 0.038418],
   1995: [76.0, 75.97, 0.059501],
   1996: [79.8, 80.75, 0.107775],
@@ -384,7 +401,7 @@ const TARIH = {
   2023: [64.77, 27, 29.48],
   2024: [44.38, 36, 35.36],
   2025: [30.89, 39, 42.95] };
-const TARIH_SRC = "TÜFE: TÜİK (Vikipedi tablosu); mevduat faizi: Dünya Bankası FR.INR.DPST (IMF), 2021-2025 TÜİK reel getirisine göre; kur: 1977-1988 Dünya Bankası yıllık ortalama, 1989 sonrası TCMB yıl sonu gösterge kuru; miras alım gücüyle sabit (TÜFE sepeti)";
+const TARIH_SRC = "TÜFE: TÜİK, yıl sonu (1981-1994 TCMB Enflasyon Hesaplayıcısı, 1978-1980 Vikipedi tablosu); mevduat faizi: Dünya Bankası FR.INR.DPST (IMF), 2021-2025 TÜİK reel getirisine göre; kur: 1977-1988 Dünya Bankası yıllık ortalama, 1989 sonrası TCMB yıl sonu gösterge kuru; miras alım gücüyle sabit (TÜFE sepeti)";
 // Ons altın ($/ons, LBMA/Dünya Bankası yıllık; 2026 Eylül referansı 2.650 $/ons; 1 troy ons = 31,1034768 gr)
 const ALTIN_ONS = { 1977: 161.1, 1978: 207.8, 1979: 459.0, 1980: 594.9, 1981: 410.1, 1982: 444.3, 1983: 388.0, 1984: 320.1, 1985: 321.9, 1986: 390.9, 1987: 486.5, 1988: 418.5, 1989: 409.4, 1990: 378.1, 1991: 361.9, 1992: 334.8, 1993: 383.2, 1994: 379.3, 1995: 387.4, 1996: 369.0, 1997: 288.8, 1998: 291.7, 1999: 283.2, 2000: 271.9, 2001: 275.9, 2002: 333.3, 2003: 407.6, 2004: 442.1, 2005: 509.8, 2006: 629.8, 2007: 803.2, 2008: 819.9, 2009: 1134.7, 2010: 1390.6, 2011: 1652.7, 2012: 1684.8, 2013: 1224.5, 2014: 1200.6, 2015: 1068.3, 2016: 1157.4, 2017: 1264.5, 2018: 1250.7, 2019: 1479.1, 2020: 1858.4, 2021: 1786.7, 2022: 1797.6, 2023: 2036.0, 2024: 2630.0, 2025: 2790.0, 2026: 2650.0 };
 const ONS_GR = 31.1034768;
@@ -521,10 +538,19 @@ function sesDegis() {
   document.querySelectorAll("#sesBtn, #facts .sesK").forEach(b => { b.setAttribute("aria-pressed", sesAcik); b.title = sesAcik ? "Ses açık (M)" : "Ses kapalı (M)"; b.classList.toggle("acik", sesAcik); });
   sesCal("dugme");
 }
-const KUNYE = { oyun: "Ömürmatik", surum: "v3.52", yil: 2026, yapan: "Tasarım ve geliştirme: Özgür Alem, Cezvi Studio", veri: "Veriler: TCMB, TÜİK, SGK, DASK ve diğerleri (yukarıdaki kaynaklar)", ses: "Sesler: Stable Audio Open (Stability AI) ve SFX Brew ile üretildi; öteki sesler oyunun içinde üretildi" };
+// Araştırma anahtarı (v3.54): "kapali" = onam yok, sayı doğrusu testleri yok, araştırma kaydı yok; "deneme" = taslak onam ve testler, kayıt "deneme" damgalı;
+// "arastirma" = onaylı onam, gerçek veri (aynı cihazda yalnız ilk oyun). Etik kurul onayı gelmeden "arastirma" yapılmaz.
+// Yayında deneme yalnız ?deneme=1 bağlantısıyla açılır: öteki ziyaretçi onam görmez, yanıtı araştırma için gönderilmez. Yerelde ?mod=kapali gibi denenir.
+const ARASTIRMA = "deneme", ONAM_SURUM = "taslak-2", CETVEL_SURUM = "1bin-1milyar";
+const YAYINDA = /(^|\.)ozthealem\.(com|github\.io)$/.test(location.hostname);
+const ADRES = new URLSearchParams(location.search);
+const MOD = !YAYINDA && ["kapali", "deneme", "arastirma"].includes(ADRES.get("mod")) ? ADRES.get("mod") : ARASTIRMA;
+const ONAM_ACIK = MOD === "arastirma" || (MOD === "deneme" && (ADRES.get("deneme") === "1" || (!YAYINDA && ADRES.has("mod"))));   // yerelde de yayındaki gibi: düz bağlantıda onam yok
+const CETVEL_TEST = MOD !== "kapali";
+const KUNYE = { oyun: "Ömürmatik", surum: "v3.54", yil: 2026, yapan: "Tasarım ve geliştirme: Özgür Alem, Cezvi Studio", veri: "Veriler: TCMB, TÜİK, SGK, DASK ve diğerleri (yukarıdaki kaynaklar)", ses: "Sesler: Stable Audio Open (Stability AI) ve SFX Brew ile üretildi; öteki sesler oyunun içinde üretildi" };
 const KAYNAKLAR = [
   ["Geçmiş ekonomi (1978-2025, gerçek veri)", [
-    ["TÜİK TÜFE", "yıllık enflasyon; Vikipedi tablosu üzerinden", ""],
+    ["TÜİK TÜFE", "yıl sonu enflasyonu; 1981-1994 TCMB Enflasyon Hesaplayıcısı, 1978-1980 Vikipedi tablosu", "https://herkesicin.tcmb.gov.tr/wps/wcm/connect/ekonomi/hie/icerik/enflasyon+hesaplayici"],
     ["Dünya Bankası, FR.INR.DPST", "mevduat faizi (IMF verisi)", "https://data.worldbank.org/indicator/FR.INR.DPST?locations=TR"],
     ["TÜİK reel getiri bültenleri", "2021-2025 mevduat ve dolar reel getirisi (Capital, CNBC-e, Sözcü haberleri)", "https://www.cnbce.com/piyasalar/tuik-acikladi-2025te-hangi-yatirim-araci-ne-kazandirdi-borsa-dolar-euro-altin-reel-getiri-ne-kadar-h22664"],
     ["TCMB gösterge kuru", "1989 sonrası yıl sonu USD/TL; 1977-1988 Dünya Bankası yıllık ortalama", "https://evds2.tcmb.gov.tr/"],
@@ -558,19 +584,26 @@ const KAYNAKLAR = [
     ["Dolar", "ABD enflasyonu ve reel kur eğilimi 1990-2025 ortalaması (yılda −%2,07 reel; geçmiş −%2,03); dolar faizi 1990-2025 hazine bonosu ortalaması %2,71", ""],
     ["Asgari ücret", "1978-2025 ortalama reel artışıyla (yılda ~%2)", ""],
     ["Örnek değerler", "tatil, eğlence, yurt dışı üniversite, araba bakımı, mama ve Saçmala tutarları doğrulanamadı (araba sigortası ve yakıt 13 Eki 2026'da doğrulandı)", ""]]],
+  ["Yükselen sular (su verisi gerçek, tekneler şaka)", [
+    ["IPCC AR6, Tablo 9.9", "deniz seviyesi dünya ortalaması, çok yüksek salım (SSP5-8.5) medyanı: 2050'de 23, 2100'de 77 cm (1995-2014'e göre); rıhtımın bugünkü sudan 13 cm yüksek olması varsayım", "https://www.hko.gov.hk/en/climate_change/proj_global_sea_level.htm"],
+    ["NASA uydu ölçümü", "1993-2023 arası 11,1 cm yükselme; 1978-1993 ve ara yıllar hesap", "https://podaac.jpl.nasa.gov/DataAction-2025-02-05-The-rate-of-global-sea-level-rise-doubled-during-past-three-decades"]]],
+];
+// Kurallar penceresi metni (v3.54). {prim}, {yil}, {maas} oyun açılınca D.emeklilik'ten dolar. GDD K13'te de durur.
+const KURALLAR = [
+  ["Amaç", "18. doğum gününde dedenden 1 milyon dolar miras kalır. Bu paranın sana kaç yıl yeteceğini tahmin edersin; hiç çalışmadan o yaşa varmaya çalışırsın."],
+  ["Bir yıl", "Her yıl Ömür Postası çıkar: ekonominin manşeti, asgari ücret, kur, lahmacun köşesi. Sonra \"Bu parayla ne yapacaksın?\" sorusu gelir; düğün, okul gibi zorunlu sorular pencerede sorulur. DEVAM yılı bitirir: kira, geçim, vergi ve sigorta ödenir; faiz, kur ve enflasyon işler. Her şeyin dökümü Arşiv'dedir."],
+  ["Para", "Banka hesabında vadesiz (faiz yok, enflasyonla erir), vadeli (mevduat faizi), dolar (az faiz, kurla iner çıkar) ve altın (gram altın; faiz vermez, kurla ve ons fiyatıyla değişir, alırken %1 alış-satış makası vardır) bulunur. Banka hesabına dokunarak paranı yönlendirirsin. Gelirin (kira, emekli maaşı) her yıl seçtiğin hesaba gider."],
+  ["Alım gücü", "Tepedeki dolar servetinin (nakit, evler, kafe ve tarla) bugünün doları kadar alım gücü; her başlangıç yılında $1.000.000 civarından başlar. Altında \"Alım Gücü = N asgari ücret\" yazar: servetin bir asgari ücretlinin kaç aylık maaşına denk geliyor. Bu sayı küçülüyorsa hayat senden hızlı pahalanıyordur. Asgari ücret geçmiş yıllarda gerçek tutarıyla, 2027 sonrası uzun dönem ortalaması kadar (yılda ~%2 enflasyonun üstünde) artar. Bilanço'daki servet grafiği ikisini yan yana çizer."],
+  ["Para biterse", "Bilanço'da evine ya da arabana dokunup satarsın. Satacak bir şey kalmazsa ve kuzenine borç verdiysen onu ararsın (yarı yarıya öder). O da olmazsa paran biter: çocukların varsa seni yanlarına alır, emekli maaşın varsa onunla idare edersin, ikisi de yoksa ortada kalırsın."],
+  ["Yaş cetveli ve konfor", "Cetvel, geçen yılın harcamasıyla paranın kaç yaşında biteceğini tahmin eder. Konfor (0-10) ev, araba, son iki yılın tatili, dünya turu (+2), evcil hayvan (+1), saç ya da göğüs estetiği (+1) ve eşinin arabasından (+0,5) gelir: 0-2 Ot, 2,5-3,5 Mütevazı, 4-6,5 Orta Direk, 7-9,5 Rahat, 10 Şatafatlı. Konfor eş bulmayı kolaylaştırır; düşük konfor cepten sağlık harcamasını artırır (Ot ×3, Mütevazı ×1,5), yüksek konfor yaşam giderini artırır (Mütevazı ×1,25, Orta Direk ×1,5, Rahat ×2, Şatafatlı ×3)."],
+  ["Sigorta", "İsteğe bağlı sigorta primi aylık {prim}; {yil} yıl prim ve yaş şartından sonra aylık {maas} emekli maaşı. Yaş şartı sigortanın başladığı yıla göre: 1999 ve öncesi EYT (Mart 2023\\'ten sonra yaş yok), 1999-2008 arası 60, 2008 sonrası 60-65."],
+  ["Puan", "Geride kalan servet (asgari ücretle): ilk 500 asgari ücretin her biri 100, 500-2.000 arası 25, üstü 2 · yaş × 1.000 · ömür boyu ortalama konfor × 2.000 · evlilik 5.000 · çocuk başına 3.000 · Ot gibi (konfor 0-1) geçen her yıl −2.000, Tutumlu (1,5-2) −500 · paran bitip çocuklarınla ortada kaldıysan eşin −5.000, evdeki her çocuk −3.000 · borcun her asgari ücreti −100 · en sonda başlangıç yılı etkisi (ekonominin iyi gittiği yıllardan başlayanın puanı biraz düşer, zor yıllardan başlayanınki yükselir)."],
+  ["Ekonomi", "Geçmiş bir yıl seçersen 2025'e kadar yaşanmış veriler gelir; 2026 sonrası geçmişin ortalamasına dayanan tahmini bir modeldir."],
+  ["Kısayollar", "Yön tuşları seçer, Enter onaylar, A Arşiv, F tam ekran, Esc kapatır."],
 ];
 function kurallarAc(tur = "hepsi") {   // v3.14: "kural" yalnız kurallar, "kaynak" yalnız kaynakça, "hepsi" oyun içi
   const E = D.emeklilik;
-  const kural = `<div style="text-align:left">
-<h4>Amaç</h4><p>18. doğum gününde dedenden 1 milyon dolar miras kalır. Bu paranın sana kaç yıl yeteceğini tahmin edersin; hiç çalışmadan o yaşa varmaya çalışırsın.</p>
-<h4>Bir yıl</h4><p>Her yıl Ömür Postası çıkar: ekonominin manşeti, asgari ücret, kur, lahmacun köşesi. Sonra "Bu parayla ne yapacaksın?" sorusu gelir; düğün, okul gibi zorunlu sorular pencerede sorulur. DEVAM yılı bitirir: kira, geçim, vergi ve sigorta ödenir; faiz, kur ve enflasyon işler. Her şeyin dökümü Arşiv'dedir.</p>
-<h4>Para</h4><p>Banka hesabında vadesiz (faiz yok, enflasyonla erir), vadeli (mevduat faizi), dolar (az faiz, kurla iner çıkar) ve altın (gram altın; faiz vermez, kurla ve ons fiyatıyla değişir, alırken %1 alış-satış makası vardır) bulunur. Banka hesabına dokunarak paranı yönlendirirsin. Gelirin (kira, emekli maaşı) her yıl seçtiğin hesaba gider.</p>
-<h4>Alım gücü</h4><p>Tepedeki dolar servetinin (nakit, evler, kafe ve tarla) bugünün doları kadar alım gücü; her başlangıç yılında $1.000.000 civarından başlar. Altında "Alım Gücü = N asgari ücret" yazar: servetin bir asgari ücretlinin kaç aylık maaşına denk geliyor. Bu sayı küçülüyorsa hayat senden hızlı pahalanıyordur. Asgari ücret geçmiş yıllarda gerçek tutarıyla, 2027 sonrası uzun dönem ortalaması kadar (yılda ~%2 enflasyonun üstünde) artar. Bilanço'daki servet grafiği ikisini yan yana çizer.</p><h4>Para biterse</h4><p>Bilanço'da evine ya da arabana dokunup satarsın. Satacak bir şey kalmazsa ve kuzenine borç verdiysen onu ararsın (yarı yarıya öder). O da olmazsa paran biter: çocukların varsa seni yanlarına alır, emekli maaşın varsa onunla idare edersin, ikisi de yoksa ortada kalırsın.</p>
-<h4>Yaş cetveli ve konfor</h4><p>Cetvel, geçen yılın harcamasıyla paranın kaç yaşında biteceğini tahmin eder. Konfor (0-10) ev, araba, son iki yılın tatili, dünya turu (+2), evcil hayvan (+1), saç ya da göğüs estetiği (+1) ve eşinin arabasından (+0,5) gelir: 0-2 Ot, 2,5-3,5 Mütevazı, 4-6,5 Orta Direk, 7-9,5 Rahat, 10 Şatafatlı. Konfor eş bulmayı kolaylaştırır; düşük konfor cepten sağlık harcamasını artırır (Ot ×3, Mütevazı ×1,5), yüksek konfor yaşam giderini artırır (Mütevazı ×1,25, Orta Direk ×1,5, Rahat ×2, Şatafatlı ×3).</p>
-<h4>Sigorta</h4><p>İsteğe bağlı sigorta primi aylık ${tl(E.prim)}; ${E.yil} yıl prim ve yaş şartından sonra aylık ${tl(E.maas)} emekli maaşı. Yaş şartı sigortanın başladığı yıla göre: 1999 ve öncesi EYT (Mart 2023\'ten sonra yaş yok), 1999-2008 arası 60, 2008 sonrası 60-65.</p>
-<h4>Puan</h4><p>Geride kalan servet (asgari ücretle): ilk 500 asgari ücretin her biri 100, 500-2.000 arası 25, üstü 2 · yaş × 1.000 · ömür boyu ortalama konfor × 2.000 · evlilik 5.000 · çocuk başına 3.000 · Ot gibi (konfor 0-1) geçen her yıl −2.000, Tutumlu (1,5-2) −500 · paran bitip çocuklarınla ortada kaldıysan eşin −5.000, evdeki her çocuk −3.000 · borcun her asgari ücreti −100 · en sonda başlangıç yılı etkisi (ekonominin iyi gittiği yıllardan başlayanın puanı biraz düşer, zor yıllardan başlayanınki yükselir).</p>
-<h4>Ekonomi</h4><p>Geçmiş bir yıl seçersen 2025'e kadar yaşanmış veriler gelir; 2026 sonrası geçmişin ortalamasına dayanan tahmini bir modeldir.</p>
-<h4>Kısayollar</h4><p>Yön tuşları seçer, Enter onaylar, A Arşiv, F tam ekran, Esc kapatır.</p></div>`;
+  const kural = `<div style="text-align:left">${KURALLAR.map(([b, m]) => `<h4>${b}</h4><p>${m.replace("{prim}", tl(E.prim)).replace("{yil}", E.yil).replace("{maas}", tl(E.maas))}</p>`).join("")}</div>`;
   const notlar = S.ad ? `<div style="text-align:left"><h4>Bu yılın hesap notları (${S.yil})</h4><p>Bütün tutarlar o yılın parasıyla: ev, araba, maaş, vergi, kira her yıl enflasyon kadar zamlanır; tepedeki dolar ve servet grafiği karşılaştırma için bugünün parasıyla. Bu yıl vadeli reel ${yuz(reel())}; vadesiz para enflasyonla ${yuz(S.eko.enf / (1 + S.eko.enf))} erir; dolar ${yuz(dolarFaiz())} faiz alır, değeri kurla iner çıkar ve ABD enflasyonuyla (${yuz(abdEnf())}) kendi ülkesinde de erir. Yıl katsayısı: 2026'da 1 TL olan her şey bu yıl ${S.endeks.toLocaleString("tr-TR", { maximumSignificantDigits: 4 })} TL.</p></div>` : "";
   const kunye = `<div style="text-align:left"><h4>Künye</h4><p><b>${KUNYE.oyun}</b> · ${KUNYE.surum} · ${KUNYE.yil}<br>${KUNYE.yapan}<br>${KUNYE.veri}<br>${KUNYE.ses}</p></div>`;
   const kaynak = `<h4>Kaynaklar ve veriler</h4>` + kaynakHTML();
@@ -689,7 +722,7 @@ function gorsel(ad, renk, olcek = 3, baslik = "") {
 }
 // küçük çizgi çizimler (varlık kutularında; kullanıcının çizimleri GORSEL'e gelince onlar kullanılır)
 const kucukEv = kira => GORSEL.ev ? gorsel("ev", null, 2, "ev") : `<svg class="kcz" viewBox="0 0 56 44" width="56" height="44" aria-hidden="true"><path d="M6 21 L28 5 L50 21 Z" fill="${kira ? "#fffaf0" : "#b3261e"}" stroke="#1a1a1a" stroke-width="1.6" stroke-linejoin="round" ${kira ? 'stroke-dasharray="4 3"' : ""}/><rect x="11" y="21" width="34" height="19" fill="#fffaf0" stroke="#1a1a1a" stroke-width="1.6" ${kira ? 'stroke-dasharray="4 3"' : ""}/><rect x="23" y="27" width="10" height="13" fill="#1a1a1a"/></svg>`;
-const kucukAraba = seg => GORSEL.araba ? gorsel("araba", RENK[seg], 2, "araba") : `<svg class="kcz" viewBox="0 0 56 44" width="56" height="44" aria-hidden="true"><path d="M5 32 v-9 l7 -8 h24 l9 8 h6 v9 Z" fill="${RENK[seg] || "#fffaf0"}" stroke="#1a1a1a" stroke-width="1.6" stroke-linejoin="round"/><circle cx="16" cy="33" r="5" fill="#1a1a1a"/><circle cx="41" cy="33" r="5" fill="#1a1a1a"/></svg>`;
+const kucukAraba = seg => denizde(S.yil) ? kucukTekne(seg, RENK[seg] || RENK.orta) : GORSEL.araba ? gorsel("araba", RENK[seg], 2, "araba") : `<svg class="kcz" viewBox="0 0 56 44" width="56" height="44" aria-hidden="true"><path d="M5 32 v-9 l7 -8 h24 l9 8 h6 v9 Z" fill="${RENK[seg] || "#fffaf0"}" stroke="#1a1a1a" stroke-width="1.6" stroke-linejoin="round"/><circle cx="16" cy="33" r="5" fill="#1a1a1a"/><circle cx="41" cy="33" r="5" fill="#1a1a1a"/></svg>`;
 const kalp = () => `<svg class="spr" width="14" height="12" viewBox="0 0 7 6" shape-rendering="crispEdges"><title>evlendi</title><path d="M1 0h2v1h1V0h2v1h1v2H6v1H5v1H4v1H3V5H2V4H1V3H0V1h1z" fill="#e63946"/></svg>`;
 const RENK = { ben: "#2e8b57", es: "#d4a72c", cocuk: "#4f86e8", damat: "#b07cc6", ucuz: "#b9ae9c", orta: "#2a6fd1", luks: "#b3261e" };
 // Aile sahnesi (v2.9): mahalle çağa göre (dokuz çağ; maket Gorseller/renk_denemesi/cag_yuruyus.html, şablon "Mahalle BG"),
@@ -701,14 +734,14 @@ const CAG_YIL = [1985, 1999, 2009, 2020, 2030, 2045, 2065, 2085, Infinity];
 const CAG_DEFS = "<linearGradient id=\"linear-gradient-1\" x1=\"20\" y1=\"88\" x2=\"20\" y2=\"158\" gradientUnits=\"userSpaceOnUse\"> <stop offset=\"0\" stop-color=\"#3ed6ff\" /> <stop offset=\"1\" stop-color=\"#efe6cf\" /> </linearGradient><linearGradient id=\"linear-gradient-2\" x1=\"20\" y1=\"210\" x2=\"20\" y2=\"280\" gradientUnits=\"userSpaceOnUse\"> <stop offset=\"0\" stop-color=\"#aed6dc\" /> <stop offset=\"1\" stop-color=\"#efe6cf\" /> </linearGradient><linearGradient id=\"linear-gradient-3\" x1=\"20\" y1=\"332\" x2=\"20\" y2=\"402\" gradientUnits=\"userSpaceOnUse\"> <stop offset=\"0\" stop-color=\"#d0d5db\" /> <stop offset=\"1\" stop-color=\"#efe6cf\" /> </linearGradient><linearGradient id=\"linear-gradient-4\" x1=\"20\" y1=\"454\" x2=\"20\" y2=\"524\" gradientUnits=\"userSpaceOnUse\"> <stop offset=\"0\" stop-color=\"#ace8dc\" /> <stop offset=\"1\" stop-color=\"#efe6cf\" /> </linearGradient><linearGradient id=\"linear-gradient-5\" x1=\"20\" y1=\"576\" x2=\"20\" y2=\"646\" gradientUnits=\"userSpaceOnUse\"> <stop offset=\"0\" stop-color=\"#bfd6dc\" /> <stop offset=\"1\" stop-color=\"#efe6cf\" /> </linearGradient><linearGradient id=\"linear-gradient-6\" x1=\"20\" y1=\"698\" x2=\"20\" y2=\"768\" gradientUnits=\"userSpaceOnUse\"> <stop offset=\"0\" stop-color=\"#d0e88e\" /> <stop offset=\"1\" stop-color=\"#efe6cf\" /> </linearGradient><linearGradient id=\"linear-gradient-7\" x1=\"20\" y1=\"820\" x2=\"20\" y2=\"890\" gradientUnits=\"userSpaceOnUse\"> <stop offset=\"0\" stop-color=\"#ffd6dc\" /> <stop offset=\"1\" stop-color=\"#bbe6cf\" /> </linearGradient><linearGradient id=\"linear-gradient-8\" x1=\"20\" y1=\"942\" x2=\"20\" y2=\"1012\" gradientUnits=\"userSpaceOnUse\"> <stop offset=\"0\" stop-color=\"#bfb0dc\" /> <stop offset=\"1\" stop-color=\"#ffc6ae\" /> </linearGradient><linearGradient id=\"linear-gradient-9\" x1=\"20\" y1=\"1064\" x2=\"20\" y2=\"1134\" gradientUnits=\"userSpaceOnUse\"> <stop offset=\"0\" stop-color=\"#bf7bdc\" /> <stop offset=\"1\" stop-color=\"#efe6cf\" /> </linearGradient>";   // gök degradeleri (her çağın arka planı bunlara bağlı)
 const AILE_W = 278, ZEMIN = 63.5;
 const EVLI_CERCEVE = '<g transform="translate(-280.202 -300.630)"><polyline points="285.977,306.097 296.049,301.781 306.12,306.097" fill="none" stroke="#3a2a18" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="296.049" cy="301.781" r="1.151" fill="#5a4a2a"/><path d="M281.981 307.796 L309.623 307.796 C309.731 307.796 309.818 307.887 309.818 307.999 L309.818 331.714 C309.818 331.826 309.731 331.917 309.623 331.917 L281.981 331.917 C281.874 331.917 281.787 331.826 281.787 331.714 L281.787 307.999 C281.787 307.887 281.874 307.796 281.981 307.796 Z" fill="#f4efe3" stroke="#b9a37c" stroke-width="0.5" stroke-miterlimit="10"/><path d="M296.118 322.055 C283.868 313.633 290.376 306.742 296.118 312.867 C301.861 306.742 308.369 313.633 296.118 322.055 Z" fill="#c23b2a"/><path d="M295.444 319.576 C295.309 322.108 293.147 324.051 290.615 323.916 C288.083 323.781 286.14 321.619 286.275 319.087 C286.41 316.555 288.572 314.612 291.104 314.747 C293.636 314.882 295.579 317.044 295.444 319.576 Z" fill="#1b1b1b"/><path d="M284.465 331.8 L283.94 327.909 C284.072 325.445 286.175 323.555 288.639 323.686 L292.604 323.898 C295.067 324.03 296.958 326.133 296.826 328.597 L296.193 330.514 Z" fill="#1b1b1b"/><g><path d="M303.192 324.818 C305.657 324.739 307.721 326.673 307.801 329.139 L307.175 333.035 L295.409 331.651 L294.903 329.556 C294.823 327.09 296.757 325.026 299.223 324.947 L300.143 324.917 C300.487 324.987 300.845 325.018 301.211 325.007 C301.578 324.995 301.933 324.94 302.272 324.848 Z" fill="#1b1b1b"/><path d="M303.518 320.858 C303.942 320.841 304.293 321.048 304.304 321.32 C304.315 321.592 303.981 321.826 303.558 321.843 C303.211 321.857 302.912 321.721 302.81 321.521 C302.817 321.511 302.824 321.5 302.831 321.489 L302.795 321.49 L302.795 321.49 C302.782 321.456 302.774 321.419 302.772 321.382 C302.761 321.11 303.095 320.875 303.518 320.858 Z" fill="#96584a"/><path d="M297.499 321.1 C297.922 321.083 298.274 321.29 298.285 321.562 C298.286 321.6 298.281 321.637 298.27 321.672 L298.27 321.672 L298.234 321.674 C298.242 321.684 298.25 321.694 298.258 321.704 C298.172 321.911 297.885 322.071 297.538 322.085 C297.115 322.102 296.763 321.896 296.752 321.624 C296.741 321.352 297.075 321.117 297.499 321.1 Z" fill="#96584a"/><path d="M298.27 321.672 L302.795 321.49 C302.8 321.501 302.804 321.511 302.81 321.521 C301.376 323.656 299.859 323.717 298.258 321.704 C298.263 321.694 298.267 321.683 298.27 321.672 Z" fill="#ecdcca"/><path d="M302.795 321.49 L302.831 321.489 C302.824 321.5 302.817 321.511 302.81 321.521 C302.804 321.511 302.8 321.501 302.795 321.49 Z" fill="#e9a590"/><path d="M298.234 321.674 L298.27 321.672 C298.267 321.683 298.263 321.694 298.258 321.704 C298.25 321.694 298.242 321.684 298.234 321.674 Z" fill="#e9a590"/><path d="M301.097 319.729 C301.696 318.892 302.441 318.862 303.105 319.649 C303.212 319.776 303.196 319.966 303.069 320.073 C302.942 320.18 302.752 320.164 302.645 320.037 C302.441 319.796 302.254 319.676 302.101 319.682 C301.947 319.688 301.771 319.823 301.587 320.08 C301.491 320.215 301.302 320.246 301.167 320.149 C301.032 320.053 301.001 319.864 301.097 319.729 Z" fill="#ecdcca"/><path d="M297.814 319.861 C298.413 319.024 299.157 318.994 299.821 319.78 C299.928 319.908 299.912 320.097 299.785 320.205 C299.658 320.312 299.468 320.296 299.361 320.169 C299.157 319.928 298.971 319.808 298.817 319.814 C298.664 319.82 298.487 319.955 298.304 320.211 C298.207 320.347 298.019 320.378 297.884 320.281 C297.748 320.184 297.717 319.996 297.814 319.861 Z" fill="#ecdcca"/><path d="M300.915 315.829 C303.449 315.747 305.57 317.735 305.652 320.27 C305.722 322.437 304.277 324.303 302.272 324.848 L302.272 324.848 C301.933 324.94 301.578 324.995 301.211 325.007 C300.845 325.018 300.487 324.987 300.143 324.917 C298.107 324.502 296.545 322.734 296.474 320.566 C296.392 318.032 298.38 315.911 300.915 315.829 Z" fill="#1b1b1b"/></g><path d="M280.202 306.454 C280.202 306.266 280.355 306.113 280.543 306.113 L311.442 306.113 C311.631 306.113 311.784 306.266 311.784 306.454 L311.784 332.659 C311.784 332.847 311.631 333 311.442 333 L280.543 333 C280.355 333 280.202 332.847 280.202 332.659 Z M283.882 309.622 C283.787 309.622 283.711 309.698 283.711 309.793 L283.711 329.32 C283.711 329.414 283.787 329.491 283.882 329.491 L308.104 329.491 C308.198 329.491 308.275 329.414 308.275 329.32 L308.275 309.793 C308.275 309.698 308.198 309.622 308.104 309.622 Z" fill="#f4efe3" stroke="#b9a37c" stroke-width="0.5" stroke-miterlimit="10"/></g>';
-let aileUye = [], aileArabali = false, aileSon = null, aileDt = 0, aileCizilen = "";
+let aileUye = [], aileArabali = false, aileDeniz = 0, aileSon = null, aileDt = 0, aileCizilen = "";
 function aileSahnesi() {
   const cag = CAG_YIL.findIndex(y => S.yil < y);
   aileUye = [{ ad: S.ad || "Sen", g: S.yas >= 70 ? .95 : 1, sen: true, yasli: S.yas >= 70 }];
   if (S.es) aileUye.push({ ad: S.esAd ? tamAd(S.esAd) : "Eşin", g: S.yas + S.esFark >= 70 ? .95 : 1, yasli: S.yas + S.esFark >= 70 });
   S.cocuklar.forEach((c, i) => { const y = S.yil - c; if (y < 0 || S.ayrilan[c]) return;
     aileUye.push({ ad: S.cocukAd[i] ? tamAd(S.cocukAd[i]) : `Çocuk ${i + 1}`, g: y < 6 ? .5 : y < 13 ? .66 : y < 22 ? .86 : 1, cocuk: y < 13 }); });
-  aileArabali = !!S.araba;
+  aileArabali = !!S.araba; aileDeniz = denizde(S.yil) ? denizY(S.yil) : 0;
   aileUye.forEach((u, i) => { u.fps = u.yasli ? 7 : u.cocuk ? 13 : 8; u.faz = (i * 3) % 8; });
   const evIk = (i, renk) => `<path transform="translate(${6 + i * 11} 5)" d="M0 4 L4.5 0 L9 4 V9 H0 Z M3.4 9 V6 H5.6 V9" fill="${renk}" stroke="#fffaf0" stroke-width=".6"/>`;
   const ev = S.evler.length ? S.evler.map((_, i) => evIk(i, "#2a6fd1")).join("") : evIk(0, "#c23b2a");   // v3.23: kirada kırmızı, sahip olunan evler mavi
@@ -720,8 +753,8 @@ function aileSahnesi() {
   }).join("");
   aileCizilen = "";
   const ad = aileUye.map(u => u.ad).join(", ");
-  return `<div class="ciz aileSahne"><div class="bas">${S.ad || "Senin"} Ailesi</div><svg viewBox="0 0 ${AILE_W} 70" role="img" aria-label="${ad}${aileArabali ? ", arabayla" : ""}${S.evler.length ? `, ${S.evler.length} ev` : ""}${evli.length ? `, ${evli.length} evlenen çocuk` : ""}">`
-    + `<defs>${CAG_DEFS}<clipPath id="aile-clip"><rect x="0" y="0" width="${AILE_W}" height="70" rx="4"/></clipPath></defs><g clip-path="url(#aile-clip)">${CAG_BG[cag]}<g id="yurur"></g></g><g>${ev}</g><rect x=".5" y=".5" width="277" height="69" rx="4" fill="none" stroke="#b9a37c"/><g class="evli-cerceveler">${cerceveler}</g></svg></div>`;
+  return `<div class="ciz aileSahne"><div class="bas">${S.ad || "Senin"} Ailesi</div><svg viewBox="0 0 ${AILE_W} 70" role="img" aria-label="${ad}${aileArabali ? (denizde(S.yil) ? ", tekneyle" : ", arabayla") : denizde(S.yil) ? ", can simidiyle" : ""}${S.evler.length ? `, ${S.evler.length} ev` : ""}${evli.length ? `, ${evli.length} evlenen çocuk` : ""}">`
+    + `<defs>${CAG_DEFS}<clipPath id="aile-clip"><rect x="0" y="0" width="${AILE_W}" height="70" rx="4"/></clipPath></defs><g clip-path="url(#aile-clip)">${CAG_BG[cag]}${denizArka(S.yil)}<g id="yurur"></g><g id="yuzer"></g>${denizOn(S.yil)}</g><g>${ev}</g><rect x=".5" y=".5" width="277" height="69" rx="4" fill="none" stroke="#b9a37c"/><g class="evli-cerceveler">${cerceveler}</g></svg></div>`;
 }
 // Tek figür, yürüme karesi n (0-7). x: kalça, g: boy katsayısı. Uzak taraftaki kol ve bacak bir ton açık.
 function yuruyen(x, g, n, renk, acik, yasli) {
@@ -757,11 +790,21 @@ function aileKare(t) {
   const hareket = !matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (aileSon !== null && hareket) aileDt += Math.min(.1, (t - aileSon) / 1000);
   aileSon = t;
-  const yasli = aileUye.length && aileUye[0].yasli, hiz = aileArabali ? 41 : yasli ? 7 : 13.75;
+  const yasli = aileUye.length && aileUye[0].yasli, hiz = aileDeniz ? (aileArabali ? 22 : 6) : aileArabali ? 41 : yasli ? 7 : 13.75;
   const kay = v => -((aileDt * hiz * v) % AILE_W);
   const sahne = g.closest("svg");
   sahne.querySelectorAll('[id$="-yol"], [id$="-on"]').forEach(e => e.setAttribute("transform", `translate(${kay(1).toFixed(1)} 0)`));
   sahne.querySelectorAll('[id$="-uzak"]').forEach(e => e.setAttribute("transform", `translate(${kay(1 / 3).toFixed(1)} 0)`));
+  if (aileDeniz) {   // suda: tekne ya da simit, hafif salınım, varsa köpek ve balık
+    const n = Math.floor(aileDt * 8), s = .82, T = TEKNE_CIZ[S.araba] || TEKNE_CIZ.orta, sal = Math.sin(aileDt * 1.9);
+    const son = aileArabali ? 40 + T.w * s + 16 : 30 + aileUye.length * 17;
+    if (String(n) !== aileCizilen) { aileCizilen = String(n);
+      g.innerHTML = aileArabali ? `<g transform="translate(40 ${(aileDeniz + .8).toFixed(1)}) scale(${s})">${tekneSvg(S.araba, RENK[S.araba] || RENK.orta, aileUye, n % 15)}</g>`
+        : aileUye.map((u, i) => simitli(24 + i * 17, u.g, (n + i * 3) % 8, u.sen ? "#c23b2a" : "#1e1a14", aileDeniz)).join(""); }
+    g.setAttribute("transform", aileArabali ? `translate(0 ${(sal * .5).toFixed(2)}) rotate(${(sal * .8).toFixed(2)} ${40 + T.w * s / 2} ${aileDeniz.toFixed(1)})` : "");
+    const yz = $("yuzer"); if (yz) yz.innerHTML = S.hayvan ? denizHayvan(S.hayvan.k, son, aileDt, aileDeniz) : "";
+    return;
+  }
   const arabaKare = Math.floor(aileDt * 24) % 15;
   const kare = aileUye.map(u => (Math.floor(aileDt * u.fps) + u.faz) % 8), anahtar = aileArabali ? "a" + arabaKare : kare.join("");
   if (anahtar === aileCizilen) return;
@@ -1102,7 +1145,7 @@ function sonraki() {
 
 // Satış: varlığa dokun, SAT
 const arabaAdi = () => S.arabaAd || D.arabalar[S.araba].ad;
-const modelSec = (k, haric) => { const L = D.modeller[k].filter(m => m !== haric); return L[Math.floor(Math.random() * L.length)]; };
+const modelSec = (k, haric) => { const L = (denizde(S.yil) ? D.tekneler : D.modeller)[k].filter(m => m !== haric); return L[Math.floor(Math.random() * L.length)]; };
 const arabaYas = () => D.arabalar[S.araba].yas0 + S.arabaYil;
 function arabaMasraf(k, yas, yilSahip) {    // yaşa göre yıllık masraflar
   const A = D.arabalar[k], deger = Math.pow(1 - D.satis.arabaYillikKayip, yilSahip);
@@ -1410,7 +1453,7 @@ function arabalarPencere() {
   const body = kartlar.length
     ? `<div class="varlik-kart-liste">${kartlar.join("")}</div>`
     : `<p style="margin:4px 0; font-size:13px; color:#5c4b32;">Garajda kayıtlı aracın yok. İstersen Durum sütunundaki Araba al kararından araç edinebilirsin.</p>`;
-  bilgiPenceresi(kartlar.length ? `Arabalar (${kartlar.length})` : "Arabalar", body);
+  bilgiPenceresi((denizde(S.yil) ? "Tekneler" : "Arabalar") + (kartlar.length ? ` (${kartlar.length})` : ""), body);
   document.querySelector("#popup .card").classList.add("varlik-kasa");
   const m = $("popM");
   m.querySelectorAll("[data-ar-sat]").forEach(b => b.onclick = () => {
@@ -1563,9 +1606,9 @@ function ciz() {
     const acilKisa = n => S.bilancoBirim === "usd" ? usdK(n) : tlKisa(n);
     v += deste("evler", "Evler", `<small>${acilKisa(evDeger())}${kiraTop ? ` · kira ${acilKisa(kiraTop)}/ay` : ""}</small>`, evK);
     if (S.araba) { const M = arabaMasraf(S.araba, arabaYas(), S.arabaYil);
-      v += satKutu("araba", "Araba:", `${kucukAraba(S.araba)} ${arabaAdi()}<br>${arabaYas()} yaşında<br><small>${S.arabaYil} yıldır sende · masrafı yılda ${bilancoPara(M.mtv + M.sigorta + M.bakim + M.yakit)}</small>`, satisDegeri("araba")); }
+      v += satKutu("araba", denizde(S.yil) ? "Tekne:" : "Araba:", `${kucukAraba(S.araba)} ${arabaAdi()}<br>${arabaYas()} yaşında<br><small>${S.arabaYil} yıldır sende · masrafı yılda ${bilancoPara(M.mtv + M.sigorta + M.bakim + M.yakit)}</small>`, satisDegeri("araba")); }
     if (S.esAraba) { const E = S.esAraba, yas = D.arabalar[E.k].yas0 + E.yil, M = arabaMasraf(E.k, yas, E.yil);
-      v += satKutu("esAraba", "Eşinin arabası:", `${kucukAraba(E.k)} ${E.ad}<br>${yas} yaşında<br><small>masrafı yılda ${bilancoPara(M.mtv + M.sigorta + M.bakim + M.yakit)}</small>`, satisDegeri("esAraba"), false); }
+      v += satKutu("esAraba", denizde(S.yil) ? "Eşinin teknesi:" : "Eşinin arabası:", `${kucukAraba(E.k)} ${E.ad}<br>${yas} yaşında<br><small>masrafı yılda ${bilancoPara(M.mtv + M.sigorta + M.bakim + M.yakit)}</small>`, satisDegeri("esAraba"), false); }
     const digK = [];
     if (S.kafe) digK.push(satKutu("kafe", "Kafe ortaklığı", `${S.kafe.yil} yıldır ortaksın<br><small>${S.kafe.yil < 2 ? "az da olsa kazandırıyor" : "zarar ediyor"}</small>`, satisDegeri("kafe"), false));
     if (S.tarla) digK.push(satKutu("tarla", "Tarla", `Köyde organik tarım<br><small>${S.tarla.yil} yıldır sende · ${bilancoPara(S.tarla.para)}'ye aldın</small>`, satisDegeri("tarla"), false));
@@ -1577,7 +1620,7 @@ function ciz() {
     const kiralikSay = otur >= 0 ? S.evler.length - 1 : S.evler.length;
     const evAlt = !S.evler.length ? "Kiradasın" : otur >= 0 ? (kiralikSay ? `Oturduğun + ${kiralikSay} Kiralık` : `Oturduğun · ${evAdi(otur)}`) : `Kiradasın · ${kiralikSay} Kiralık`;
     const evSag = S.evler.length ? bilancoPara(evDeger()) : `${bilancoPara(D.kira * kiraPiyasa())}/ay`;
-    const arAlt = S.araba ? arabaAdi() + (S.esAraba ? " (+Eş)" : "") : S.esAraba ? `Eş: ${S.esAraba.ad}` : "Araba yok";
+    const arAlt = S.araba ? arabaAdi() + (S.esAraba ? " (+Eş)" : "") : S.esAraba ? `Eş: ${S.esAraba.ad}` : denizde(S.yil) ? "Tekne yok" : "Araba yok";
     const arDeger = (S.araba ? satisDegeri("araba") : 0) + (S.esAraba ? satisDegeri("esAraba") : 0);
     const arSag = arDeger ? bilancoPara(arDeger) : "-";
     const digAdlar = [S.kafe && "Kafe", S.tarla && "Tarla"].filter(Boolean);
@@ -1594,7 +1637,7 @@ function ciz() {
     peopleHtml = `<div class="m2a-varliklar">`
       + m2aSatir("sgk", "sgk", "Sigorta", sgkAlt, sgkSag)
       + m2aSatir("evler", "ev", "Evler", evAlt, evSag)
-      + m2aSatir("arabalar", "araba", "Arabalar", arAlt, arSag)
+      + m2aSatir("arabalar", "araba", denizde(S.yil) ? "Tekneler" : "Arabalar", arAlt, arSag)
       + m2aSatir("diger", "diger", "Diğer", digAlt, digSag)
       + `</div>`;
   }
@@ -1744,7 +1787,7 @@ function yerelListe() { try { return JSON.parse(localStorage.getItem(SEREF_YEREL
 function serefKaydet(k) {
   try { const L = yerelListe(); L.push(k); L.sort((a, b) => b.puan - a.puan); localStorage.setItem(SEREF_YEREL, JSON.stringify(L.slice(0, 20))); } catch (e) {}
   if (!k.puan) return Promise.resolve(null);
-  const meta = { bas: k.bas, baslik: k.baslik, tahmin: S.hedef - 18 };
+  const meta = { bas: k.bas, baslik: k.baslik };
   if (k.yilPuan != null) meta.yilPuan = k.yilPuan;
   if (k.olcekPuan != null) meta.olcekPuan = k.olcekPuan;
   if (k.ozet) meta.ozet = k.ozet;
@@ -1765,7 +1808,7 @@ function serefGuncelle(olcekPuan, yilPuan) {
   } catch (e) {}
   const gonder = () => {
     if (!S.sonKayitId) return;
-    const meta = { bas: S.bas, baslik: S.sonuc, tahmin: S.hedef - 18, olcekPuan };
+    const meta = { bas: S.bas, baslik: S.sonuc, olcekPuan };
     if (yilPuan != null) meta.yilPuan = yilPuan;
     if (S.sonOzet) meta.ozet = S.sonOzet;
     fetch(`${SEREF_API}/${S.sonKayitId}`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ meta }) }).catch(() => {});
@@ -1957,16 +2000,16 @@ function zarfiAc() {
 }
 document.addEventListener("click", () => { const m = $("s-miras"); if (m && m.classList.contains("gel") && Date.now() - (+m.dataset.gel || 0) > 600) zarfiAc(); });   // zarf beklerken ekranın her yeri açar
 tikla("btn-zarf-ac", zarfiAc, "Zarfı aç");
-tikla("btn-test", () => { girisGoster("s-test"); $("yil-gir").focus(); }, "Algı testini çöz");
+tikla("btn-test", () => onamSor(() => { girisGoster("s-test"); $("yil-gir").focus(); }), "Algı testini çöz");
 $("bozdur-kapali").addEventListener("click", () => gDurum("Önce testi cevapla."));
 
-// 4 · Algı Testi (makale verisi): 1) para kaç yıl yeter (10-82; kutuya yaz ya da kaydır), 2) 0-1 milyar çubukta 1 milyonun yeri
+// 4 · Algı Testi (makale verisi): 1) para kaç yıl yeter (10-82; kutuya yaz ya da kaydır), 2) bin ile 1 milyar arası cetvelde 1 milyonun yeri (v3.54; kapalı konumda yalnız 1. soru)
 const Q1 = { x: 24, w: 270, y: 242 }, Q2 = { x: 24, w: 270, y: 382 };
 let aSure = null, aIsaret = null;
 function testSayac() {
-  const n = (aSure !== null) + (aIsaret !== null);
-  $("q-sayac").textContent = n + " / 2"; $("q-sayac").setAttribute("fill", n === 2 ? "#8fd17f" : "#9e9478");
-  lamba($("q-l1"), aSure !== null); lamba($("q-l2"), aIsaret !== null); $("btn-gonder").classList.toggle("kapali", n < 2);
+  const gerek = CETVEL_TEST ? 2 : 1, n = (aSure !== null) + (aIsaret !== null);
+  $("q-sayac").textContent = n + " / " + gerek; $("q-sayac").setAttribute("fill", n === gerek ? "#8fd17f" : "#9e9478");
+  lamba($("q-l1"), aSure !== null); lamba($("q-l2"), aIsaret !== null); $("btn-gonder").classList.toggle("kapali", n < gerek);
 }
 function sureKoy(y, yazidan) {
   aSure = Math.min(TAHMIN.enCok, Math.max(TAHMIN.enAz, y)); const x = Q1.x + Q1.w * (aSure - TAHMIN.enAz) / (TAHMIN.enCok - TAHMIN.enAz);
@@ -1980,7 +2023,7 @@ function isaretKoy(o) {
   $("q2-isaret").setAttribute("transform", `translate(${Q2.x + Q2.w * aIsaret} ${Q2.y})`); $("q2-isaret").setAttribute("opacity", 1);
   $("q2-cubuk").setAttribute("aria-valuenow", Math.round(aIsaret * 1000)); testSayac();
 }
-for (const [id, ad, mn, mx] of [["q1-ray", "Kaç yıl yeter", TAHMIN.enAz, TAHMIN.enCok], ["q2-cubuk", "0 ile 1 milyar arası çubukta 1 milyonun yeri, binde", 0, 1000]]) {
+for (const [id, ad, mn, mx] of [["q1-ray", "Kaç yıl yeter", TAHMIN.enAz, TAHMIN.enCok], ["q2-cubuk", "bin ile 1 milyar arası cetvelde 1 milyonun yeri, binde", 0, 1000]]) {
   const el = $(id); el.setAttribute("role", "slider"); el.setAttribute("tabindex", "0"); el.setAttribute("aria-label", ad); el.setAttribute("aria-valuemin", mn); el.setAttribute("aria-valuemax", mx);
 }
 surukle($("q1-ray"), e => { const p = svgNokta($("s-test"), e); sureKoy(Math.round(TAHMIN.enAz + Math.min(1, Math.max(0, (p.x - Q1.x) / Q1.w)) * (TAHMIN.enCok - TAHMIN.enAz))); });
@@ -1994,20 +2037,22 @@ $("yil-gir").addEventListener("input", e => {
 });
 $("yil-gir").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); $("q2-cubuk").focus(); } });
 tikla("btn-gonder", () => {
-  if (aSure === null || aIsaret === null) return;
+  if (aSure === null || (CETVEL_TEST && aIsaret === null)) return;
   sesCal("algi_tebrik");
   const genislik = Q2.w * $("s-test").getScreenCTM().a;   // çubuğun ekrandaki piksel genişliği
   S.hedef = S.yas + aSure; S.algi = { on: aIsaret, genislik: Math.round(genislik), yil: aSure };
-  olay("algi-testi", { asama: "on", oran: +aIsaret.toFixed(4), yil: aSure });
-  tahminGonder("on", aIsaret, genislik, { tahminYil: aSure });
+  olay("algi-testi", { asama: "on" });
+  if (CETVEL_TEST) tahminGonder("on", aIsaret, genislik, { tahminYil: aSure });
   basla(S.mirasNet);   // v3.29: ikinci vasiyet ekranı (s-son) atlanır; testin altındaki ÇEKİ BOZDUR cevapları gönderir ve çeki bozdurur
 }, "Çeki bozdur");
 tikla("btn-bozdur", () => basla(S.mirasNet), "Çeki bozdur");
 
+if (!CETVEL_TEST) { document.querySelectorAll("#q2-soru, #q2-cubuk, #q2-isaret, #q-l2").forEach(e => { e.style.display = "none"; });
+  document.querySelectorAll("#s-test text").forEach(e => { if (/^Çubuğa dokunup/.test(e.textContent.trim())) e.style.display = "none"; else if (/^iki soru/.test(e.textContent.trim())) e.querySelector("tspan").textContent = "tek soru, sonra çek senin"; }); }
 adKoy(rastgeleAd()); yilKoy(basYil); testSayac(); girisGoster("s-senaryo"); girisOlcekle();
-// Milyar cetveli: 0-1 milyar, 10 eşit aralık çizgisi, yalnız uçlar yazılı. Göstergeler ilk dokunuşta belirir; sürükleme her yerden, klavyede ok tuşları (Shift ince).
+// Milyar cetveli: bin ile 1 milyar (v3.54, Landy vd. 2013 gibi), 10 eşit aralık çizgisi, yalnız uçlar yazılı. Göstergeler ilk dokunuşta belirir; sürükleme her yerden, klavyede ok tuşları (Shift ince).
 function cetvelHTML(id) {
-  return `<div class="algi" id="${id}" role="slider" tabindex="0" aria-label="0 ile 1 milyar arası cetvelde 1 milyonun yeri" aria-valuemin="0" aria-valuemax="1000"><div class="ray"><i class="dolgu"></i><i class="topuz"></i></div><div class="uclar"><span>0</span><span>1 milyar</span></div></div>`;
+  return `<div class="algi" id="${id}" role="slider" tabindex="0" aria-label="bin ile 1 milyar arası cetvelde 1 milyonun yeri" aria-valuemin="0" aria-valuemax="1000"><div class="ray"><i class="dolgu"></i><i class="topuz"></i></div><div class="uclar"><span>bin</span><span>1 milyar</span></div></div>`;
 }
 function cetvelKur(id, degisti) {
   const el = $(id), ray = el.querySelector(".ray"); let oran = null, surukle = false;
@@ -2030,19 +2075,54 @@ function cetvelKur(id, degisti) {
 }
 // Tahmin kaydı (makale verisi): yalnız yayında ve oturum açıldıysa; oyuncu adı gitmez. Sunucu oturum ve aşama başına tek kayıt alır.
 const TAHMIN_API = "https://data.cezvi.com/api/collections/tahminler/records";
-const YAYINDA = /(^|\.)ozthealem\.(com|github\.io)$/.test(location.hostname);
+// v3.54: onam verilmediyse hiçbir şey gitmez. Kayıt, puan tablosunun oturumundan ayrı bir oturuma bağlanır (arOturumAc); başlangıç yılı yazılmaz.
+const ONAM_KAYIT = "omurmatik_onam", ONAM_OYUN = "omurmatik_arastirma";
+const onamOku = () => { try { const k = JSON.parse(localStorage.getItem(ONAM_KAYIT)); return k && k.surum === ONAM_SURUM ? k : null; } catch (e) { return null; } };
+function onamYaz(secim) {
+  S.onam = secim;
+  if (MOD === "arastirma") try { localStorage.setItem(ONAM_KAYIT, JSON.stringify({ secim, tarih: new Date().toISOString().slice(0, 10), surum: ONAM_SURUM })); } catch (e) {}
+}
+// Aynı cihazda yalnız ilk oyun araştırma verisidir: daha önce bir oyun bitirmiş ya da yanıt göndermiş cihaz doğru cevabı görmüş olabilir.
+function arastirmaOyunu() {
+  if (S.onam !== "evet" || !ONAM_ACIK) return false;
+  if (MOD === "deneme") return true;
+  try { if (localStorage.getItem(ONAM_OYUN) || yerelListe().length) return false; localStorage.setItem(ONAM_OYUN, "1"); } catch (e) { return false; }
+  return true;
+}
+function arOturumAc() {
+  return fetch(OTURUM_API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ oyun: SEREF_OYUN }) })
+    .then(r => r.ok ? r.json() : null).then(j => { if (j && j.id) S.arOturum = j.id; }).catch(() => {});
+}
+// Onam penceresi: Algı Testi'nden hemen önce. Araştırma konumunda seçim cihazda saklanır ve yeniden sorulmaz; denemede her oyunda çıkar.
+function onamSor(sonra) {
+  if (!ONAM_ACIK) return sonra();
+  const k = MOD === "arastirma" ? onamOku() : null; if (k) { S.onam = k.secim; return sonra(); }
+  popup("Araştırma İzni", `<div class="onam"><p>Hacettepe Üniversitesi'nde büyük sayıların nasıl algılandığını araştırıyoruz. Test yanıtların, oyun sonucun, video izleme süren ve cihaz bilgin adın olmadan kaydedilir. İstediğin an bırakabilirsin.</p>
+    <p class="onamIletisim">Sorular için: [araştırmacı adları, e-posta]</p>
+    <label class="onamKutu"><input type="checkbox" id="onamKutu"><span>18 yaşından büyüğüm, katılıyorum.</span></label></div>`,
+    "Katıl ve Oyna", () => bitir("evet"));
+  const kart = document.querySelector("#popup .card"), ok = $("popOk"), kutu = $("onamKutu");
+  kart.classList.add("onamKart"); ok.disabled = true;
+  const hayir = document.createElement("button"); hayir.type = "button"; hayir.className = "opt ikinci"; hayir.textContent = "Katılmadan Oyna"; hayir.onclick = () => bitir("hayir");
+  kart.append(hayir);
+  const bitir = secim => { if (secim === "evet" && !kutu.checked) return; onamYaz(secim); popIs = null; $("popup").classList.remove("open"); kart.classList.remove("onamKart"); hayir.remove(); ok.disabled = false; sonra(); };
+  kutu.onchange = () => { ok.disabled = !kutu.checked; };
+  kutu.focus();
+}
 function tahminGonder(asama, oran, genislik, meta) {
-  if (!YAYINDA || !S.oturumP) return;
-  S.oturumP.then(() => {
-    if (!S.oturum) return;
+  if (asama === "on") S.arastirma = arastirmaOyunu();
+  if (!S.arastirma || !YAYINDA) return;
+  if (!S.arOturumP) S.arOturumP = arOturumAc();
+  S.arOturumP.then(() => {
+    if (!S.arOturum) return;
     fetch(TAHMIN_API, { method: "POST", headers: { "Content-Type": "application/json" }, keepalive: true,
-      body: JSON.stringify({ oturum: S.oturum, asama, oran: +oran.toFixed(6), genislik: Math.round(genislik),
-        cihaz: matchMedia("(pointer: coarse)").matches ? "mobil" : "masaustu", meta: Object.assign({ baslangic: S.bas }, meta) }) }).catch(() => {});
+      body: JSON.stringify({ oturum: S.arOturum, asama, oran: +oran.toFixed(6), genislik: Math.round(genislik),
+        cihaz: matchMedia("(pointer: coarse)").matches ? "mobil" : "masaustu", meta: Object.assign({ durum: MOD, onam: ONAM_SURUM, cetvel: CETVEL_SURUM }, meta) }) }).catch(() => {});
   });
 }
 
 function basla(miras) {
-  $("start").remove(); if (!S.oturumP) oturumAc(); S.t0 = Date.now(); olay("oyun-basladi", { baslangic: S.bas, tahmin: S.hedef - 18 });
+  $("start").remove(); if (!S.oturumP) oturumAc(); S.t0 = Date.now(); olay("oyun-basladi", { baslangic: S.bas });
   S.alAraba = 0; S.alEv = 0; S.alTatil = 0; S.alHayvan = 0; S.sonOzet = null;
   S.kur0 = S.kur2026 = D.kur; S.altin2026 = D.altinGr = Math.round(ALTIN_ONS[2026] * D.kur / ONS_GR);
   if (S.bas < 2026) {                        // geçmiş yıl: fiyat endeksi o yılın başına, kur o yılın kuruna, altın o yılın ons ve kuruna
@@ -2613,12 +2693,12 @@ function anaSoru() {
   const evde = S.cocuklar.some(c => S.yil - c >= 0 && !S.ayrilan[c]);
   const havuz = [
     { id: "araba", t: S.araba ? "Araba değiştir" : "Araba al", s: S.araba ? `araban ${arabaYas()} yaşında` : "konforu artırır", ikon: "araba",
-      soru: S.araba ? `${arabaAdi()} ${arabaYas()} yaşında, eskisi takasta gider. Yenisi hangisi?` : "Hangi araba?",
+      soru: S.araba ? `${arabaAdi()} ${arabaYas()} yaşında, eskisi takasta gider. Yenisi hangisi?` : denizde(S.yil) ? "Hangi tekne?" : "Hangi araba?",
       secenekler: () => arabaSecenek(!!S.araba) },
     { id: "gez", t: S.es ? "Tatile çık" : "Gez, eğlen", s: S.es ? (evde ? "ailenle" : "eşinle") : "sosyalleş", ikon: "gez",
       soru: "Bütçen ne olsun?", secenekler: eglenSecenekler },
     S.es && S.araba && !S.esAraba && S.yas < 80 && { id: "esAraba", t: "Eşine araba al", s: "konfor +0,5", ikon: "araba",
-      soru: "Hangi araba?", secenekler: esArabaSecenek },
+      soru: denizde(S.yil) ? "Hangi tekne?" : "Hangi araba?", secenekler: esArabaSecenek },
     !S.hayvan && S.yas < 85 && { id: "hayvan", t: "Hayvan sahiplen", s: "balık, kuş, kedi, köpek",
       soru: "Hangi dostu sahipleneceksin? (konfor +1)", src: D.hayvanSrc, secenekler: hayvanSecenek }
   ].filter(Boolean);
@@ -2818,7 +2898,7 @@ function evSec() {
   soru("Gayrimenkul", ilk ? "İlk evin, içinde oturacaksın. Hangisi? (harç %2 dahil)" : "Kiraya vermek için hangi ev? (harç %2 dahil)", evSecenekler(), "", { degisir: true });
 }
 function arabaSec(yenile) {
-  soru(yenile ? "Araba değiştir" : "Araba al", yenile ? `${arabaAdi()} ${arabaYas()} yaşında, eskisi takasta gider. Yenisi hangisi?` : "Hangi araba?", arabaSecenek(yenile), "", { degisir: true });
+  soru(yenile ? "Araba değiştir" : "Araba al", yenile ? `${arabaAdi()} ${arabaYas()} yaşında, eskisi takasta gider. Yenisi hangisi?` : denizde(S.yil) ? "Hangi tekne?" : "Hangi araba?", arabaSecenek(yenile), "", { degisir: true });
 }
 function arabaSecenek(yenile) {
   if (!S.arabaTeklif || S.arabaTeklif.yil !== S.yil) {
@@ -2938,6 +3018,7 @@ function gazeteDonem(y) { return y < 1990 ? "80" : y < 2000 ? "90" : y < 2010 ? 
 function gazeteSayfasi() {
   sesCal("gazete");
   const k = document.querySelector("#popup .card");
+  delete k.dataset.tema; k.querySelectorAll(".mkVida").forEach(v => v.remove());   // v3.54: önceki pencerenin teması gazeteye geçmesin
   k.classList.remove("v5"); k.classList.add("gzt"); k.dataset.donem = S.yas === 18 ? "80" : "90";
   delete k.dataset.ust;
   $("popup").dataset.disKapat = "1";
@@ -3269,6 +3350,10 @@ $("go").onclick = () => {
   S.gecmis.push({ alim: hacim(AL), satim: hacim(SAT), gelirY: hacim(SABIT_KAZANC), giderY: hacim(SABIT_GIDER), yas: S.yas, kaz, gid, servet: servet(), nakit: nakit(), nakitAg: nakit() / (S.kur2026 || D.kur), nom: servet() * S.endeks, sifir: S.sifirSay || 0, ag: servetAG(), asg: servet() / asgariReel(S.yil + 1),   /* tepedeki gibi: yıl sonu servet, yeni yılın asgari ücreti */ konfor: konfor(), kurNom: D.kur * S.endeks, altinNom: D.altinGr * S.endeks, asgR: asgariReel(S.yil), enf: S.enfOnce, faiz: S.faizOnce, reelF: S.reelOnce });   // nom: o yılın TL'si, ag: alım gücü $
   S.sonYil = S.buYil; S.buYil = {};
   S.yas++; S.yil++;
+  if (S.yil === DENIZ.tekne) {   // v3.54: taşıtlar suya iner; fiyat, yaş ve gider değişmez
+    if (S.araba) { const eski = arabaAdi(); S.arabaAd = modelSec(S.araba); note("Galeri", `Yollar su altında. ${eski} gitti, yerine ${S.arabaAd} geldi.`); }
+    if (S.esAraba) S.esAraba.ad = modelSec(S.esAraba.k);
+  }
   S.cocuklar.forEach(c => { if (S.yil - c === 0) note("Hayat", "Bebeğiniz dünyaya geldi!", { cls: "year" }); });
   const enfNet = ENF.reduce((a, k) => a + (S.sonYil[k] || 0), 0), nakitNet = net - enfNet;
   const ps = v => `<b class="${v >= 0 ? "plus" : "minus"}">${v >= 0 ? "+" : "−"}${tl(Math.abs(v))}</b>`;
@@ -3411,6 +3496,7 @@ function acilGoster(bas) {
   popup("Bankadaki Paran Bitti",
     `<p class="gz-spot">${bas}: <b class="minus">${tl(nakit())}</b>.${L.length ? " Bir varlığını sat; açık kapanmadan yıl ilerlemez." : ""}</p><div class="ilan-grid">${L.map(ilan).join("")}${borc}</div>`);
   const kart_ = document.querySelector("#popup .card");
+  delete kart_.dataset.tema; kart_.querySelectorAll(".mkVida").forEach(v => v.remove());
   kart_.classList.remove("v5"); kart_.classList.add("gzt", "acil-gzt"); kart_.dataset.donem = S.yas === 18 ? "80" : "90";
   $("popup").dataset.disKapat = "0";
   $("popOk").hidden = true; $("popOk").disabled = true;
@@ -3543,7 +3629,8 @@ function son(kazandi, msg, ozelBaslik) {
   };
   const foto = `<svg viewBox="0 0 70 88" aria-hidden="true"><defs><linearGradient id="g-son-foto" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f6f4"/><stop offset="1" stop-color="#d9dfdb"/></linearGradient></defs><rect width="70" height="88" rx="4" fill="url(#g-son-foto)" stroke="#c98a52" stroke-width="1"/><path d="M8.03 87.5 L8.03 83.14 C8.03 72.82 18.30 56.79 28.62 56.79 L41.38 56.79 C51.70 56.79 61.97 72.82 61.97 83.14 L61.97 87.5 Z" fill="#c23b2a"/>${S.emoji ? `<text x="35" y="49" font-size="34" text-anchor="middle">${S.emoji}</text>` : `<circle cx="35" cy="38.12" r="19.19" fill="#c23b2a"/>`}</svg>`;
   // Son Sayı: puana dair hiçbir satır içermez; sadece özet, yaş cetveli, en masraflı giderler ve Final Videosunu İzle butonu.
-  const sonSayi = `<div class="kolonlar"><div class="kol"><div class="bolum">Mahalle</div><div class="mahalle">${foto}<p>${msg} ${hayat} ${miras}</p></div>
+  const denizCm = Math.round(denizFark(S.yil, S.bas)), denizSatir = denizCm >= 1 ? ` Sen yaşarken deniz ${denizCm} cm yükseldi.` : "";
+  const sonSayi = `<div class="kolonlar"><div class="kol"><div class="mahalle">${foto}<p>${msg} ${hayat} ${miras}${denizSatir}</p></div>
     ${cetvel}${yiyen.replace('class="sonMetin"', 'class="giderler"')}</div></div>`;
   const serefP = S.sonKayitP = serefKaydet(kayit).then(async r => {
     if (r && r.id) S.sonKayitId = r.id;
@@ -3590,9 +3677,10 @@ addEventListener("message", e => {
 // Bitiş Testi (v2.2): aynı cetvel; cevaplanınca iki çubuk (şimdi, oyunun başında), doğru yer yeşil, kaç kat yaklaştığı. Sonra Puan Hesapla -> Puan Ekranı.
 function bitisTesti() {
   const k = $("bitis"); if (!k) return;
+  if (!CETVEL_TEST) { S.algi = S.algi || {}; return karsilastir(); }   // kapalı konum: yalnız yıl tahmini gösterilir
   k.innerHTML = `<div class="test"><div class="card v5 bt"><h1>Bitiş Testi</h1><div class="alt-bas">peki şimdi tekrar soralım</div>
-    <div class="soru">Eşit aralıklı bir milyar noktalı bu cetvelde bir milyonun yerini işaretleyebilir misin?</div>
-    <div class="hint">Çubuk 0 ile 1 milyar arasını gösterir. Dokunup işaretle.</div>
+    <div class="soru">Eşit aralıklı bu cetvelde bir milyonun yerini işaretleyebilir misin?</div>
+    <div class="hint">Cetvel bin ile 1 milyar arasını gösterir. Dokunup işaretle.</div>
     <div class="etiket">ŞİMDİ</div>${cetvelHTML("algiSon")}
     <button class="opt" id="sonGonder" disabled>CEVAPLA</button></div></div>`;
   let oran = null, genislik = 0;
@@ -3602,22 +3690,22 @@ function bitisTesti() {
     if (oran === null) return;
     S.algi = Object.assign(S.algi || {}, { son: oran });
     const v = S.video || { izlenen: 0, bitti: false };
-    olay("algi-testi", { asama: "son", oran: +oran.toFixed(4), videoBitti: v.bitti });
-    tahminGonder("son", oran, genislik, { tahminYil: S.hedef - 18, bitisYas: S.yas, sonuc: S.sonuc, izlenen: v.izlenen, videoBitti: v.bitti });
+    olay("algi-testi", { asama: "son", videoBitti: v.bitti });
+    tahminGonder("son", oran, genislik, { tahminYil: S.hedef - 18, bitisYas: S.yas, sonuc: S.yas >= S.hedef ? "yetti" : "yetmedi", izlenen: v.izlenen, videoBitti: v.bitti });
     karsilastir();
   };
 }
-// Karşılaştırma: tek 0-1 milyar cetvelinde üstte ilk, altta son tahmin ve yeşil gerçek yer; altında yaş/yıl cetveli.
+// Karşılaştırma: tek bin - 1 milyar cetvelinde üstte ilk, altta son tahmin ve yeşil gerçek yer; altında yaş/yıl cetveli.
 function karsilastir() {
-  const DOGRU = 1e6 / 1e9, on = S.algi.on, son = S.algi.son, hata = x => Math.abs(x - DOGRU);
+  const DOGRU = (1e6 - 1e3) / (1e9 - 1e3), on = S.algi.on, son = S.algi.son, hata = x => Math.abs(x - DOGRU);
   const kat = on == null ? null : hata(son) === 0 ? Infinity : hata(on) / hata(son);
   const sonuc = kat == null ? "" : kat === Infinity ? "Tam yerine koydun." : kat >= 1.05 ? `${kat >= 10 ? Math.round(kat).toLocaleString("tr-TR") : kat.toLocaleString("tr-TR", { maximumFractionDigits: 1 })} kat yaklaştın.` : kat > 0.95 ? "İlk tahmininle aynı yerdesin." : "Bu kez daha uzağa koydun.";
   // Algı puanı (v3.5): cevabın 1 milyondan kaç kat saptığına göre; tam yerde algiTam, algiSifirKat kat sapmada 0, arası logaritmik
   const algi = o => o <= 0 ? 0 : Math.round(D.puan.algiTam * Math.max(0, 1 - Math.abs(Math.log10(o / DOGRU)) / Math.log10(D.puan.algiSifirKat)));
-  const milyon = o => { const m = o * 1000; return (m < 10 ? m.toLocaleString("tr-TR", { maximumFractionDigits: 1 }) : Math.round(m).toLocaleString("tr-TR")) + " milyon"; };
+  const milyon = o => { const m = (1e3 + o * (1e9 - 1e3)) / 1e6; return m < .1 ? Math.round(m * 1000).toLocaleString("tr-TR") + " bin" : (m < 10 ? m.toLocaleString("tr-TR", { maximumFractionDigits: 1 }) : Math.round(m).toLocaleString("tr-TR")) + " milyon"; };
   const pct = o => +(Math.min(1, Math.max(0, o)) * 100).toFixed(3);
-  const gercek = `<div class="gercek"><svg viewBox="0 0 12 22" aria-hidden="true"><path d="M6 1 L1 8 H4.5 V21 H7.5 V8 H11 Z"/></svg><span>Gerçek yeri: 1 milyon <small>(binde bir)</small></span></div>`;
-  const olcekCetvel = `<div class="algi kucuk tek${on == null ? " ilk-yok" : ""}"><div class="ray">${on == null ? "" : `<i class="topuz ilk" style="left:${pct(on)}%;--tx:${pct(on)}%"></i>`}<i class="topuz son" style="left:${pct(son)}%;--tx:${pct(son)}%"></i><i class="dogru"></i></div>${gercek}<div class="uclar"><span>0</span><span>1 milyar</span></div></div>`;
+  const gercek = `<div class="gercek"><svg viewBox="0 0 12 22" aria-hidden="true"><path d="M6 1 L1 8 H4.5 V21 H7.5 V8 H11 Z"/></svg><span>Gerçek yeri: 1 milyon <small>(yaklaşık binde bir)</small></span></div>`;
+  const olcekCetvel = `<div class="algi kucuk tek${on == null ? " ilk-yok" : ""}"><div class="ray">${on == null ? "" : `<i class="topuz ilk" style="left:${pct(on)}%;--tx:${pct(on)}%"></i>`}<i class="topuz son" style="left:${pct(son)}%;--tx:${pct(son)}%"></i><i class="dogru"></i></div>${gercek}<div class="uclar"><span>bin</span><span>1 milyar</span></div></div>`;
   const kalan = Math.max(0, nakit()) + evDeger() + digerDeger() + (S.araba ? satisDegeri("araba") : 0) + (S.esAraba ? satisDegeri("esAraba") : 0);
   const tahminYil = S.hedef - 18, gecenYil = S.yas - 18;
   const yilMetni = S.yas < S.hedef
@@ -3638,7 +3726,7 @@ function karsilastir() {
     : `Yetti: ${gecenYil} yıl · ${S.yas} yaş`;
   const uzatma = kaz && kalan > 0 && biterdi != null && biterdi > S.yas ? `<i class="uzar" style="left:${yasP}%;width:${+(altP - yasP).toFixed(2)}%"></i>` : "";
   const yilCetvel = `<div class="bt-yas"><div class="ray"><i class="dolu" style="width:${yasP}%"></i>${uzatma}<i class="iz bt-ust" style="left:${tahminP}%"></i><span class="im bt-ust" style="left:${tahminP}%;--tx:${tahminP}%">Tahmin: ${tahminYil} yıl · ${S.hedef} yaş</span><i class="iz bt-alt" style="left:${altP}%"></i><span class="im bt-alt" style="left:${altP}%;--tx:${altP}%">${altYazi}</span></div><div class="uclar"><span>18</span><span>${ustYas}</span></div></div>`;
-  const olcekPuan = algi(son);
+  const olcekPuan = CETVEL_TEST ? algi(son) : null;
   S.olcekPuan = olcekPuan;
   let yilPuan = S.yilPuan;
   if (yilPuan == null) {
@@ -3648,10 +3736,10 @@ function karsilastir() {
   }
   serefGuncelle(olcekPuan, yilPuan);
   $("bitis").innerHTML = `<div class="test"><div class="card v5 bt"><h1>Bitiş Testi</h1><div class="alt-bas">tahminlerin ve gerçek sonuç</div>
-    <h2 class="bt-bolum">1. Ölçek Tahminin</h2>
+    ${CETVEL_TEST ? `<h2 class="bt-bolum">1. Ölçek Tahminin</h2>
     ${olcekCetvel}
-    <div class="kutu">${on == null ? "" : `İlk ${milyon(on)}, `}${on == null ? "Cevabın" : "son"} ${milyon(son)}; doğrusu 1 milyon (binde bir). <b>${sonuc}</b><div class="algiPuan">Ölçek Tahmini Puanı: <b>${olcekPuan}</b>/${D.puan.algiTam}${on == null ? "" : ` <span>(başta ${algi(on)})</span>`}</div></div>
-    <h2 class="bt-bolum">2. Yıl Tahminin</h2>
+    <div class="kutu">${on == null ? "" : `İlk ${milyon(on)}, `}${on == null ? "Cevabın" : "son"} ${milyon(son)}; doğrusu 1 milyon (yaklaşık binde bir). <b>${sonuc}</b><div class="algiPuan">Ölçek Tahmini Puanı: <b>${olcekPuan}</b>/${D.puan.algiTam}${on == null ? "" : ` <span>(başta ${algi(on)})</span>`}</div></div>` : ""}
+    <h2 class="bt-bolum">${CETVEL_TEST ? "2. " : ""}Yıl Tahminin</h2>
     ${yilCetvel}
     <div class="kutu bt-yil">${yilMetni}<div class="algiPuan">Yıl Tahmini Puanı: <b>${yilPuan}</b>/100</div></div>
     <button class="opt" id="puanHesaplaBtn">Puan Hesapla</button></div></div>`;
