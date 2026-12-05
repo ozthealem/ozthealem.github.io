@@ -110,7 +110,7 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 </style>
-<link rel="stylesheet" href="sahne/stil.css?v=3.56">
+<link rel="stylesheet" href="sahne/stil.css?v=3.57">
 </head>
 <body>
 <button id="sesBtn" type="button" aria-pressed="false" aria-label="Ses" title="Ses kapalı (M)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="dalga" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/><path class="carpi" d="M16 9l5 6M21 9l-5 6"/></svg></button>
@@ -561,7 +561,7 @@ const KAYNAKLAR = [
     ["Net asgari ücret", "ÇSGB tutarları; doviz724 ve Vikipedi tabloları, yıl içi dönem ortalaması", "https://www.doviz724.com/yillara-gore-asgari-ucretler.php"],
     ["Lahmacun fiyatı", "Research İstanbul Lahmacun Endeksi; 2014-2023 Onedio ve Karekod derlemeleri (yalnız gazete haberinde, hesaba girmez)", "https://www.karar.com/guncel-haberler/lahmacun-fiyatlari-ne-kadar-oldu-lahmacuna-ne-kadar-zam-geldi-turkiye-2070208"]]],
   ["2026 fiyatları ve kurallar", [
-    ["Dolar kuru", "oyun açılırken canlı kur (Avrupa Merkez Bankası, frankfurter.app); alınamazsa 49,16 TL (Yahoo Finance, 6 Ekim 2026)", "https://finance.yahoo.com/quote/TRY=X/"],
+    ["Dolar kuru", "oyun açılırken canlı kur (Avrupa Merkez Bankası, frankfurter.dev); alınamazsa 49,16 TL (Yahoo Finance, 6 Ekim 2026)", "https://finance.yahoo.com/quote/TRY=X/"],
     ["Akbank Serbest Plus", "vadeli net faiz %32,6 (stopaj sonrası)", "https://www.akbank.com/"],
     ["Midas dolar neması", "dolar hesabı faizi %3 (2026)", ""],
     ["GİB, veraset ve intikal vergisi 2026", "istisna ve dilimler", "https://www.vergidegundem.com/sirkuler/136082"],
@@ -2587,10 +2587,13 @@ function karar1CAc(aktifId) {
   const yatUygula = () => {
     if (yatTaslak.gh !== S.gelirHesap) { S.gelirHesap = yatTaslak.gh; note("Banka", GELIR_NOT[yatTaslak.gh]); }
     if (yatTop) {
-      S.vadesiz = 0; S.vadeli = yatTop * (yatTaslak.pVad / 100); S.dolar = yatTop * (yatTaslak.pDol / 100) / D.kur;
-      const yeniAltTL = yatTop * (yatTaslak.pAlt / 100);
-      if (yeniAltTL > eskiAlt) {
-        const fark = yeniAltTL - eskiAlt, makasKayip = fark * (1 - altinSatis() / altinAlis());
+      // v3.54: bakiye her basışta yeniden okunur; pencere açılışındaki değerle tekrar basınca altın yeniden ekleniyordu
+      dengele();
+      const altNow = Math.max(0, S.altin * D.altinGr), top = Math.max(0, S.vadesiz) + Math.max(0, S.vadeli) + Math.max(0, S.dolar * D.kur) + altNow;
+      S.vadesiz = 0; S.vadeli = top * (yatTaslak.pVad / 100); S.dolar = top * (yatTaslak.pDol / 100) / D.kur;
+      const yeniAltTL = top * (yatTaslak.pAlt / 100);
+      if (yeniAltTL > altNow) {
+        const fark = yeniAltTL - altNow, makasKayip = fark * (1 - altinSatis() / altinAlis());
         S.altin += fark / altinAlis();
         if (makasKayip > 1) kaydet("Altın: değer − enflasyon", -makasKayip);
       } else S.altin = yeniAltTL / altinSatis();
@@ -2643,11 +2646,11 @@ function karar1CAc(aktifId) {
         rVad.value = yatTaslak.pVad; rDol.value = yatTaslak.pDol; rAlt.value = yatTaslak.pAlt;
         $("yVadLbl").textContent = "%" + yatTaslak.pVad; $("yDolLbl").textContent = "%" + yatTaslak.pDol; $("yAltLbl").textContent = "%" + yatTaslak.pAlt;
         lb.textContent = `%${yatTaslak.pVad} vadeli · %${yatTaslak.pDol} dolar · %${yatTaslak.pAlt} altın`;
-        if (kim) yatTaslak.degisti = true;
+        if (kim) { yatTaslak.degisti = true; $("yatUygulaBtn").textContent = "YATIRIMI UYGULA"; }
       };
       if (rDol) { guncelle(); rVad.oninput = () => guncelle("vad"); rDol.oninput = () => guncelle("dol"); rAlt.oninput = () => guncelle("alt"); }
-      ghKutu.onclick = e => { const b = e.target.closest(".opt"); if (!b) return; [...ghKutu.children].forEach(x => x.classList.remove("chosen")); b.classList.add("chosen"); yatTaslak.gh = b.dataset.v; yatTaslak.degisti = true; };
-      $("yatUygulaBtn").onclick = () => { yatUygula(); solCiz(); $("yatUygulaBtn").textContent = "UYGULANDI ✓"; };
+      ghKutu.onclick = e => { const b = e.target.closest(".opt"); if (!b) return; [...ghKutu.children].forEach(x => x.classList.remove("chosen")); b.classList.add("chosen"); yatTaslak.gh = b.dataset.v; yatTaslak.degisti = true; $("yatUygulaBtn").textContent = "YATIRIMI UYGULA"; };
+      $("yatUygulaBtn").onclick = () => { if (yatTaslak.degisti) { yatUygula(); solCiz(); } $("yatUygulaBtn").textContent = "UYGULANDI ✓"; };   // v3.54: ayar değişmeden basınca bir şey olmaz, makas yeniden kesilmez
       return;
     }
     const mevcut = secimBul(kat.id);
@@ -3746,6 +3749,32 @@ function karsilastir() {
   $("puanHesaplaBtn").onclick = puanEkraniAc;
   $("puanHesaplaBtn").focus();
 }
+// v3.54: Önerilerini Paylaş (Puan Ekranı). Yorum oyunun oturumuna, karakter adına ve oyun özetine bağlı gider;
+// araştırma kaydına (tahminler) bağlanmaz. Sunucuda "yorumlar": yalnız ekleme açık, okuma yönetimde. Yerelde gönderilmez.
+const YORUM_API = "https://data.cezvi.com/api/collections/yorumlar/records";
+function oneriAc() {
+  popup("Önerilerini Paylaş", `<div class="yorum-pen"><textarea id="oneriMetin" maxlength="500" aria-label="Önerin" placeholder="Oyunu daha iyileştirmek için fikirlerin kıymetli. Tavsiyelerini buraya yazabilirsin. Teşekkürler"></textarea><div class="yorum-not" id="oneriNot">Sadece tasarımcı okur.</div></div>`, "GÖNDER", oneriGonder);
+  kapatDugmesi(); $("popup").dataset.disKapat = "0";
+  const t = $("oneriMetin"); t.value = S.oneriTaslak || ""; t.oninput = () => { S.oneriTaslak = t.value; }; setTimeout(() => t.focus());
+}
+async function oneriGonder() {
+  const metin = ($("oneriMetin").value || "").trim(), notEl = $("oneriNot"), ok = $("popOk");
+  if (metin.length < 2) { notEl.textContent = "Önce birkaç kelime yaz."; return; }
+  const kapat = () => { $("popup").classList.remove("open"); const pi = $("popIptal"); if (pi) pi.remove(); setTimeout(() => $("sonOyuncular") && $("sonOyuncular").focus()); };
+  const tamam = () => { S.oneriGitti = true; S.oneriTaslak = ""; const b = $("oneriPaylas"); if (b) { b.textContent = "Önerin İletildi ✓"; b.disabled = true; } kapat(); };
+  if (!YAYINDA) { console.log("Öneri (yerelde gönderilmez):", metin); return tamam(); }
+  ok.disabled = true; ok.textContent = "GÖNDERİLİYOR";
+  try {
+    if (!S.oturum && S.oturumP) await S.oturumP;
+    const V = S.puanVeri || {};
+    const r = await fetch(YORUM_API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({
+      oyun: SEREF_OYUN, oturum: S.oturum || "", isim: (S.ad || "").slice(0, 20), metin: metin.slice(0, 500), surum: KUNYE.surum,
+      cihaz: matchMedia("(pointer: coarse)").matches ? "mobil" : "masaustu",
+      meta: { bas: S.bas, hedef: S.hedef, bitisYas: S.yas, puan: V.puan, konfor: V.kf, es: !!S.es, cocuk: S.cocuklar.length, ev: S.evler.length, araba: S.araba || null, skor: S.sonKayitId || null } }) });
+    if (!r.ok) throw new Error(r.status);
+    tamam();
+  } catch (e) { ok.disabled = false; ok.textContent = "GÖNDER"; notEl.textContent = "Gönderilemedi, birazdan yeniden dene. Yazdığın silinmedi."; }
+}
 function puanEkraniAc() {
   const k = $("bitis"); if (!k) return;
   const V = S.puanVeri || { puan: 0, yk: 1, kf: 0, kalan: 0, kalanAsg: 0, sira: null, satirlar: [] };
@@ -3768,6 +3797,7 @@ function puanEkraniAc() {
     </div>
     <div class="kutu puan-bilesen-kutu"><div class="puan-bilesen-bas">Puan Bileşenleri</div><table class="puan-bilesen-tablo">${bilesenRows}</table></div>
     ${tahminBolum}
+    <button class="opt" id="oneriPaylas"${S.oneriGitti ? " disabled" : ""}>${S.oneriGitti ? "Önerin İletildi ✓" : "Önerilerini Paylaş"}</button>
     <button class="opt" id="sonOyuncular">En İyi Oyuncular</button>
     <button class="opt yenidenBtn" id="yeniden">Yeniden Oyna</button></div></div>`;
   if (S.sonKayitP && !V.sira) {
@@ -3783,6 +3813,7 @@ function puanEkraniAc() {
     serefGoster("seref", S.sonKayitId || null, S.sonKayitTarih || null, false);
   };
   $("yeniden").onclick = () => location.reload();
+  $("oneriPaylas").onclick = oneriAc;
   $("sonOyuncular").focus();
 }
 
@@ -3848,7 +3879,7 @@ $("notes").classList.add("hide"); $("control").classList.add("hide");   // .hide
 (async () => {
   try {
     const c = new AbortController(); setTimeout(() => c.abort(), 3000);
-    const j = await (await fetch("https://api.frankfurter.app/latest?from=USD&to=TRY", { signal: c.signal })).json();
+    const j = await (await fetch("https://api.frankfurter.dev/v1/latest?base=USD&symbols=TRY", { signal: c.signal })).json();
     if (j.rates && j.rates.TRY && !S.kur0) { D.kur = j.rates.TRY; D.altinGr = Math.round(ALTIN_ONS[2026] * D.kur / ONS_GR); D.kurSrc = `canlı, Avrupa Merkez Bankası (${j.date})`; }
   } catch (e) {}
   ciz();
@@ -3909,7 +3940,7 @@ $("notes").classList.add("hide"); $("control").classList.add("hide");   // .hide
   };
   const ikon = (ad, cls) => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${IK[ad]}"/></svg>`;
   const TEMA = [[/^Kaza kurşunu/i, "aile"], [/^(Aşk|Düğün|Eşin|Çocuğun|Kaza)|öldü$/, "aile"], [/^(Okul|Üniversite|Burslu)/, "egitim"],
-    [/^(SGK|Merkez Bankası|Veraset|EYT)|emekli/i, "devlet"], [/^(Ev Çok|Emlakçı|Galeri|Gayrimenkul)/, "ev"], [/^Karar Vermedin/, "uyari"], [/İKRAMİYE|Loto/i, "sans"]];
+    [/^(SGK|Merkez Bankası|Veraset|EYT)|emekli/i, "devlet"], [/^(Ev Çok|Emlakçı|Galeri|Gayrimenkul)/, "ev"], [/^Karar Vermedin/, "uyari"], [/İKRAMİYE|Loto/i, "sans"], [/^Önerilerini Paylaş/, "oneri"]];
   const SECENEK = [[/düşünmüyor|sorma|şimdilik hayır/i, "sessiz"], [/evlen/i, "yuzuk"], [/^hayır/i, "carpi"], [/^sade/i, "cicek"], [/^normal/i, "kadeh"],
     [/görkemli/i, "tac"], [/sanayi/i, "cark"], [/dershane/i, "kitap"], [/vakıf|üni/i, "kep"], [/yurt ?dış/i, "ucak"], [/(^|\s)(başla|evet|isteriz)/i, "tik"], [/cömert|katkı/i, "hediye"]];
   const YASAL = /^\s*\(?\s*(Kaynak|Yasaya göre|Yasal|Kanun|Yıllık reel maliyet)/i;
