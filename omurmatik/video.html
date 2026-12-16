@@ -1423,7 +1423,7 @@ function render(t) {
   drawMotes(t);
 
   const WF = 1 - ramp(t, T.b103 - 1.4, 1.2);
-  const MF = 1 - ramp(t, T.b101, 1.2);
+  const MF = 1 - ramp(t, T.b101, 1.2);   // Musk ve $100B bloğu 10.1'de çekilir: boşluklu ızgarada 4 kat alan, bantların yanında yanlış ölçek
   const vx0 = -ox / z, vy0 = -oy / z, vx1 = (SW - ox) / z, vy1 = (SH - oy) / z;
 
   // Dünya katmanı
@@ -1431,7 +1431,7 @@ function render(t) {
   ctx.imageSmoothingEnabled = false;
   for (const b of BLOCKS) {
     if (t < b.t) continue;
-    let a = ramp(t, b.t, 0.15) * WF * (b.musk ? MF : 1);
+    let a = ramp(t, b.t, 0.15) * WF * MF;
     if (a <= 0) continue;
     let dy = b.drop ? -(1 - eo(ramp(t, b.t, b.dd))) * b.drop : 0;
     if (!b.musk && b.x < 50 && b.y < 20) dy += liftOff(t, b.x);

@@ -240,7 +240,7 @@
     <script src="sahne/senaryo.js?v=3.26"></script>
     <script src="sahne/karakter.js?v=3.44"></script>
     <script src="sahne/miras.js?v=3.26"></script>
-    <script src="sahne/test.js?v=3.55"></script>
+    <script src="sahne/test.js?v=3.58"></script>
     <script src="sahne/son.js?v=3.31"></script>
     <input id="ad-gir" type="text" maxlength="20" value="" autocomplete="off" aria-label="Adın" spellcheck="false">
     <div id="emoji-sec" role="listbox" aria-label="Karakter yüzü seç"></div>
@@ -353,9 +353,9 @@ const D = {
 // Gerçek veriler (yıl: [TÜFE %, mevduat faizi %, yıl sonu USD/TL yeni TL]); 2026 ve sonrası model
 const TARIH = {
   1977: [null, null, 1.8e-05],
-  1978: [47.2, 6, 2.428e-05],
-  1979: [56.8, 7.33, 3.108e-05],
-  1980: [115.6, 8, 7.604e-05],
+  1978: [53.3, 6, 2.428e-05],
+  1979: [62.0, 7.33, 3.108e-05],
+  1980: [101.4, 8, 7.604e-05],
   1981: [27.06, 26.5, 0.0001112],
   1982: [26.29, 45, 0.0001626],
   1983: [37.1, 45.3, 0.0002255],
@@ -401,7 +401,7 @@ const TARIH = {
   2023: [64.77, 27, 29.48],
   2024: [44.38, 36, 35.36],
   2025: [30.89, 39, 42.95] };
-const TARIH_SRC = "TÜFE: TÜİK, yıl sonu (1981-1994 TCMB Enflasyon Hesaplayıcısı, 1978-1980 Vikipedi tablosu); mevduat faizi: Dünya Bankası FR.INR.DPST (IMF), 2021-2025 TÜİK reel getirisine göre; kur: 1977-1988 Dünya Bankası yıllık ortalama, 1989 sonrası TCMB yıl sonu gösterge kuru; miras alım gücüyle sabit (TÜFE sepeti)";
+const TARIH_SRC = "TÜFE: TÜİK, yıl sonu (1981-1994 TCMB Enflasyon Hesaplayıcısı, 1978-1980 TÜİK İstatistik Göstergeler 1923-2011, yıllık ortalama); mevduat faizi: Dünya Bankası FR.INR.DPST (IMF), 2021-2025 TÜİK reel getirisine göre; kur: 1977-1988 Dünya Bankası yıllık ortalama, 1989 sonrası TCMB yıl sonu gösterge kuru; miras alım gücüyle sabit (TÜFE sepeti)";
 // Ons altın ($/ons, LBMA/Dünya Bankası yıllık; 2026 Eylül referansı 2.650 $/ons; 1 troy ons = 31,1034768 gr)
 const ALTIN_ONS = { 1977: 161.1, 1978: 207.8, 1979: 459.0, 1980: 594.9, 1981: 410.1, 1982: 444.3, 1983: 388.0, 1984: 320.1, 1985: 321.9, 1986: 390.9, 1987: 486.5, 1988: 418.5, 1989: 409.4, 1990: 378.1, 1991: 361.9, 1992: 334.8, 1993: 383.2, 1994: 379.3, 1995: 387.4, 1996: 369.0, 1997: 288.8, 1998: 291.7, 1999: 283.2, 2000: 271.9, 2001: 275.9, 2002: 333.3, 2003: 407.6, 2004: 442.1, 2005: 509.8, 2006: 629.8, 2007: 803.2, 2008: 819.9, 2009: 1134.7, 2010: 1390.6, 2011: 1652.7, 2012: 1684.8, 2013: 1224.5, 2014: 1200.6, 2015: 1068.3, 2016: 1157.4, 2017: 1264.5, 2018: 1250.7, 2019: 1479.1, 2020: 1858.4, 2021: 1786.7, 2022: 1797.6, 2023: 2036.0, 2024: 2630.0, 2025: 2790.0, 2026: 2650.0 };
 const ONS_GR = 31.1034768;
@@ -413,7 +413,7 @@ const ABD_TUFE = { 1978: 7.6, 1979: 11.3, 1980: 13.5, 1981: 10.3, 1982: 6.2, 198
   2005: 3.4, 2006: 3.2, 2007: 2.8, 2008: 3.8, 2009: -0.4, 2010: 1.6, 2011: 3.2, 2012: 2.1, 2013: 1.5, 2014: 1.6, 2015: 0.1, 2016: 1.3, 2017: 2.1, 2018: 2.4,
   2019: 1.8, 2020: 1.2, 2021: 4.7, 2022: 8.0, 2023: 4.1, 2024: 2.9, 2025: 2.6 };
 const ABD_SRC = "ABD TÜFE (CPI-U yıllık ortalama): BLS, usinflationcalculator.com tablosu";
-// Gelecek için geçmişin ortalaması (1990-2025, yıl sonu kur serisi tutarlı): ABD enflasyonu ve reel kur eğilimi
+// Gelecek (2027 sonrası): Türkiye enflasyonu ekoKur'da %30 çevresine çekilir; ABD enflasyonu, reel kur ve altın 1990-2025 ortalamasıyla (yıl sonu kur serisi tutarlı)
 const ORT_YIL = Object.keys(ABD_TUFE).map(Number).filter(y => y >= 1990);
 const geo = f => Math.exp(ORT_YIL.reduce((a, y) => a + Math.log(f(y)), 0) / ORT_YIL.length) - 1;
 const ABD_ORT = geo(y => 1 + ABD_TUFE[y] / 100);
@@ -547,10 +547,10 @@ const ADRES = new URLSearchParams(location.search);
 const MOD = !YAYINDA && ["kapali", "deneme", "arastirma"].includes(ADRES.get("mod")) ? ADRES.get("mod") : ARASTIRMA;
 const ONAM_ACIK = MOD === "arastirma" || (MOD === "deneme" && (ADRES.get("deneme") === "1" || (!YAYINDA && ADRES.has("mod"))));   // yerelde de yayındaki gibi: düz bağlantıda onam yok
 const CETVEL_TEST = MOD !== "kapali";
-const KUNYE = { oyun: "Ömürmatik", surum: "v3.54", yil: 2026, yapan: "Tasarım ve geliştirme: Özgür Alem, Cezvi Studio", veri: "Veriler: TCMB, TÜİK, SGK, DASK ve diğerleri (yukarıdaki kaynaklar)", ses: "Sesler: Stable Audio Open (Stability AI) ve SFX Brew ile üretildi; öteki sesler oyunun içinde üretildi" };
+const KUNYE = { oyun: "Ömürmatik", surum: "v3.56", yil: 2026, yapan: "Tasarım ve geliştirme: Özgür Alem, Cezvi Studio", veri: "Veriler: TCMB, TÜİK, SGK, DASK ve diğerleri (yukarıdaki kaynaklar)", ses: "Sesler: Stable Audio Open (Stability AI) ve SFX Brew ile üretildi; öteki sesler oyunun içinde üretildi" };
 const KAYNAKLAR = [
   ["Geçmiş ekonomi (1978-2025, gerçek veri)", [
-    ["TÜİK TÜFE", "yıl sonu enflasyonu; 1981-1994 TCMB Enflasyon Hesaplayıcısı, 1978-1980 Vikipedi tablosu", "https://herkesicin.tcmb.gov.tr/wps/wcm/connect/ekonomi/hie/icerik/enflasyon+hesaplayici"],
+    ["TÜİK TÜFE", "yıl sonu enflasyonu; 1981-1994 TCMB Enflasyon Hesaplayıcısı, 1978-1980 TÜİK İstatistik Göstergeler 1923-2011, yıllık ortalama", "https://herkesicin.tcmb.gov.tr/wps/wcm/connect/ekonomi/hie/icerik/enflasyon+hesaplayici"],
     ["Dünya Bankası, FR.INR.DPST", "mevduat faizi (IMF verisi)", "https://data.worldbank.org/indicator/FR.INR.DPST?locations=TR"],
     ["TÜİK reel getiri bültenleri", "2021-2025 mevduat ve dolar reel getirisi (Capital, CNBC-e, Sözcü haberleri)", "https://www.cnbce.com/piyasalar/tuik-acikladi-2025te-hangi-yatirim-araci-ne-kazandirdi-borsa-dolar-euro-altin-reel-getiri-ne-kadar-h22664"],
     ["TCMB gösterge kuru", "1989 sonrası yıl sonu USD/TL; 1977-1988 Dünya Bankası yıllık ortalama", "https://evds2.tcmb.gov.tr/"],
@@ -598,7 +598,7 @@ const KURALLAR = [
   ["Yaş cetveli ve konfor", "Cetvel, geçen yılın harcamasıyla paranın kaç yaşında biteceğini tahmin eder. Konfor (0-10) ev, araba, son iki yılın tatili, dünya turu (+2), evcil hayvan (+1), saç ya da göğüs estetiği (+1) ve eşinin arabasından (+0,5) gelir: 0-2 Ot, 2,5-3,5 Mütevazı, 4-6,5 Orta Direk, 7-9,5 Rahat, 10 Şatafatlı. Konfor eş bulmayı kolaylaştırır; düşük konfor cepten sağlık harcamasını artırır (Ot ×3, Mütevazı ×1,5), yüksek konfor yaşam giderini artırır (Mütevazı ×1,25, Orta Direk ×1,5, Rahat ×2, Şatafatlı ×3)."],
   ["Sigorta", "İsteğe bağlı sigorta primi aylık {prim}; {yil} yıl prim ve yaş şartından sonra aylık {maas} emekli maaşı. Yaş şartı sigortanın başladığı yıla göre: 1999 ve öncesi EYT (Mart 2023\\'ten sonra yaş yok), 1999-2008 arası 60, 2008 sonrası 60-65."],
   ["Puan", "Geride kalan servet (asgari ücretle): ilk 500 asgari ücretin her biri 100, 500-2.000 arası 25, üstü 2 · yaş × 1.000 · ömür boyu ortalama konfor × 2.000 · evlilik 5.000 · çocuk başına 3.000 · Ot gibi (konfor 0-1) geçen her yıl −2.000, Tutumlu (1,5-2) −500 · paran bitip çocuklarınla ortada kaldıysan eşin −5.000, evdeki her çocuk −3.000 · borcun her asgari ücreti −100 · en sonda başlangıç yılı etkisi (ekonominin iyi gittiği yıllardan başlayanın puanı biraz düşer, zor yıllardan başlayanınki yükselir)."],
-  ["Ekonomi", "Geçmiş bir yıl seçersen 2025'e kadar yaşanmış veriler gelir; 2026 sonrası geçmişin ortalamasına dayanan tahmini bir modeldir."],
+  ["Ekonomi", "Geçmiş bir yıl seçersen 2025'e kadar yaşanmış veriler gelir; 2026 sonrası tahmini bir modeldir: enflasyon %30 civarında dalgalanır, ara sıra kriz çıkar; kur, altın ve dolar faizi 1990-2025 eğilimini sürdürür."],
   ["Kısayollar", "Yön tuşları seçer, Enter onaylar, A Arşiv, F tam ekran, Esc kapatır."],
 ];
 function kurallarAc(tur = "hepsi") {   // v3.14: "kural" yalnız kurallar, "kaynak" yalnız kaynakça, "hepsi" oyun içi
@@ -615,7 +615,7 @@ function kurallarAc(tur = "hepsi") {   // v3.14: "kural" yalnız kurallar, "kayn
 }
 function kaynakHTML() {
   const html = KAYNAKLAR.map(([b, L]) => `<h4>${b}</h4><ul class="kaynak">${L.map(([ad, ac, url]) => `<li>${url ? `<a href="${url}" target="_blank" rel="noopener">${ad}</a>` : `<b>${ad}</b>`}: ${ac}</li>`).join("")}</ul>`).join("");
-  return `<div style="text-align:left">Rakamların çoğu gerçek kaynaklara dayanır; "örnek" yazanlar tahmindir. Geçmiş yıllar yaşanmış verilerle, 2026 sonrası bu verilerin ortalamasına dayanan bir modelle ilerler.</div>${html.replace(/<h4>/g, "<h4 class=\"alt\">")}`;
+  return `<div style="text-align:left">Rakamların çoğu gerçek kaynaklara dayanır; "örnek" yazanlar tahmindir. Geçmiş yıllar yaşanmış verilerle, 2026 sonrası tahmini bir modelle ilerler: enflasyon %30 civarında, kur ve altın 1990-2025 eğilimiyle.</div>${html.replace(/<h4>/g, "<h4 class=\"alt\">")}`;
 }
 const politika = () => S.yil < 2010 ? null : S.yil <= 2026 ? POLITIKA[S.yil] / 100 : S.eko.faiz * (37 / 32.6);
 // Ekonomi her yıl değişir. Enflasyon %8-%80 arasında gezinir ve %30 civarına çekilir; normal yılda reel faiz −%6…+%8.
@@ -1935,7 +1935,7 @@ function yilKoy(y) {
   $("kar-topuz").setAttribute("transform", `translate(${x} ${YIL.y})`); $("kar-dolu").setAttribute("width", x - YIL.x);
   String(basYil).split("").forEach((c, i) => { $("kar-h" + i).textContent = c; }); $("kar-dogum").textContent = basYil - 18;
   const g = basYil < 2026; lamba($("kar-l1"), true);
-  $("kar-t1").textContent = g ? "Geçmiş: olaylar gerçek ekonomi verileriyle gelir." : "Günümüz: geçmiş ortalamasına dayanan tahmin.";
+  $("kar-t1").textContent = g ? "Geçmiş: olaylar gerçek ekonomi verileriyle gelir." : "Günümüz: 2026 sonrası tahmini modelle ilerler.";
   $("kar-l1").querySelectorAll("circle")[1].setAttribute("fill", g ? "#8fd17f" : "#e3a23b");
   $("kar-ray").setAttribute("aria-valuenow", basYil);
 }
