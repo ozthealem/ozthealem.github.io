@@ -1508,6 +1508,7 @@ table.seref tr.ust td { font-size:13px; }
 .card.v5.karar1c .kanat-sag .src { font-size:13px; }
 .card.v5.karar1c #popM .opts:not(.four) .opt:not(.yat-uygula):not(.izleBtn):not(.yenidenBtn) { font-size:16px; }
 .card.v5.karar1c #popM .opts:not(.four) .opt small { font-size:13px; }
+@media (max-width:720px) { .card.v5.karar1c { width:100%; height:auto; } .kanat-govde { grid-template-columns:minmax(0,1fr); } .kanat-sol { grid-template-columns:repeat(2,minmax(0,1fr)); } .card.v5.karar1c #popM .opts.three { grid-template-columns:minmax(0,1fr); } }   /* v3.56.1: telefonda kanatlar alt alta; üstteki iki kural bunu eziyordu */
 .card.v5.karar1c .yat h4 { font-size:16px; }
 .card.v5.karar1c .yat .uclar { font-size:16px; }
 .card.v5.karar1c .yat .uclar small { font-size:13px; }

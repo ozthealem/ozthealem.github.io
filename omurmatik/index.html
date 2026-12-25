@@ -110,7 +110,7 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 </style>
-<link rel="stylesheet" href="sahne/stil.css?v=3.57">
+<link rel="stylesheet" href="sahne/stil.css?v=3.56.1">
 </head>
 <body>
 <button id="sesBtn" type="button" aria-pressed="false" aria-label="Ses" title="Ses kapalı (M)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="dalga" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/><path class="carpi" d="M16 9l5 6M21 9l-5 6"/></svg></button>
@@ -459,7 +459,7 @@ const ERKEK_AD = ["Mehmet", "Ali", "Mustafa", "Ahmet", "Can", "Emre", "Burak", "
 // Süre tahmini: çek kartında "Bu para sana ne kadar yeter?" (yıl). Oyun 18 + tahmin yaşında biter (S.hedef).
 // En az 10 yıl (28 yaş): çok kısa tahminle hemen kazanılmasın. 30 yılın altı "kısa tahmin": oyun sonunda kendi başlığı.
 const TAHMIN = { enAz: 10, kisa: 30, enCok: 82, varsayilan: 60, bilgi: "Türkiye'de doğuşta beklenen yaşam süresi: erkek 75,9, kadın 81,1 yıl (TÜİK Hayat Tabloları, 2023-2025)" };
-// Sesler (v3.8; sebo.ai adayları, seçim Serdar 18 Kas 2026): ses dosyası yok, her ses bir tarif; motor açılışta örneklere çevirir.
+// Sesler (v3.8; seçim 18 Kas 2026): ses dosyası yok, her ses bir tarif; motor açılışta örneklere çevirir.
 // Tarif biçimi ve adaylar: Test/ses_motor.js, Test/ses_adaylar.js, dinleme sayfası Test/ses_dinle.html. Açılışta kapalı; tercih tarayıcıda kalır.
 const SES = {
   dugme: [{"dalga":"ucgen","f":1400,"f2":900,"sure":0.05,"egri":3,"ses":0.25,"kes":4000},{"dalga":"sin","f":2200,"sure":0.03,"egri":3,"ses":0.1}],
@@ -482,7 +482,7 @@ const SES = {
   kaybetme: [{"dalga":"kare","f":392,"t0":0,"sure":0.15,"ses":0.12,"kes":2500},{"dalga":"kare","f":330,"t0":0.12,"sure":0.15,"ses":0.12,"kes":2500},{"dalga":"kare","f":262,"t0":0.24,"sure":0.15,"ses":0.12,"kes":2500},{"dalga":"kare","f":196,"t0":0.36,"sure":0.4,"egri":2.5,"ses":0.12,"kes":2500}]
 };
 // öncelik: aynı anda istenen seslerden yalnız en yükseği çalar (düğme tıkı açılan pencerenin sesini bastırmasın)
-// ses düzeyi (v3.13, Serdar: DEVAM'dan sonra gelen sesler %60 kısık); listede yoksa 1
+// ses düzeyi (v3.13: DEVAM'dan sonra gelen sesler %60 kısık); listede yoksa 1
 const SES_KAZANC = { devam: .4, yil_isle: .4, yil_bitti: .4, kesinti: .4, az_para: .4 };
 const SES_ONCELIK = { dugme: 0, secim: 1, pencere: 2, devam: 3, yil_isle: 3, yil_bitti: 4, kesinti: 4, az_para: 5 };
 const sesMotor = (() => {
@@ -547,7 +547,7 @@ const ADRES = new URLSearchParams(location.search);
 const MOD = !YAYINDA && ["kapali", "deneme", "arastirma"].includes(ADRES.get("mod")) ? ADRES.get("mod") : ARASTIRMA;
 const ONAM_ACIK = MOD === "arastirma" || (MOD === "deneme" && (ADRES.get("deneme") === "1" || (!YAYINDA && ADRES.has("mod"))));   // yerelde de yayındaki gibi: düz bağlantıda onam yok
 const CETVEL_TEST = MOD !== "kapali";
-const KUNYE = { oyun: "Ömürmatik", surum: "v3.56", yil: 2026, yapan: "Tasarım ve geliştirme: Özgür Alem, Cezvi Studio", veri: "Veriler: TCMB, TÜİK, SGK, DASK ve diğerleri (yukarıdaki kaynaklar)", ses: "Sesler: Stable Audio Open (Stability AI) ve SFX Brew ile üretildi; öteki sesler oyunun içinde üretildi" };
+const KUNYE = { oyun: "Ömürmatik", surum: "v3.56.1", yil: 2026, yapan: "Tasarım ve geliştirme: Cezvi Studio" };
 const KAYNAKLAR = [
   ["Geçmiş ekonomi (1978-2025, gerçek veri)", [
     ["TÜİK TÜFE", "yıl sonu enflasyonu; 1981-1994 TCMB Enflasyon Hesaplayıcısı, 1978-1980 TÜİK İstatistik Göstergeler 1923-2011, yıllık ortalama", "https://herkesicin.tcmb.gov.tr/wps/wcm/connect/ekonomi/hie/icerik/enflasyon+hesaplayici"],
@@ -605,7 +605,7 @@ function kurallarAc(tur = "hepsi") {   // v3.14: "kural" yalnız kurallar, "kayn
   const E = D.emeklilik;
   const kural = `<div style="text-align:left">${KURALLAR.map(([b, m]) => `<h4>${b}</h4><p>${m.replace("{prim}", tl(E.prim)).replace("{yil}", E.yil).replace("{maas}", tl(E.maas))}</p>`).join("")}</div>`;
   const notlar = S.ad ? `<div style="text-align:left"><h4>Bu yılın hesap notları (${S.yil})</h4><p>Bütün tutarlar o yılın parasıyla: ev, araba, maaş, vergi, kira her yıl enflasyon kadar zamlanır; tepedeki dolar ve servet grafiği karşılaştırma için bugünün parasıyla. Bu yıl vadeli reel ${yuz(reel())}; vadesiz para enflasyonla ${yuz(S.eko.enf / (1 + S.eko.enf))} erir; dolar ${yuz(dolarFaiz())} faiz alır, değeri kurla iner çıkar ve ABD enflasyonuyla (${yuz(abdEnf())}) kendi ülkesinde de erir. Yıl katsayısı: 2026'da 1 TL olan her şey bu yıl ${S.endeks.toLocaleString("tr-TR", { maximumSignificantDigits: 4 })} TL.</p></div>` : "";
-  const kunye = `<div style="text-align:left"><h4>Künye</h4><p><b>${KUNYE.oyun}</b> · ${KUNYE.surum} · ${KUNYE.yil}<br>${KUNYE.yapan}<br>${KUNYE.veri}<br>${KUNYE.ses}</p></div>`;
+  const kunye = `<div style="text-align:left"><h4>Künye</h4><p><b>${KUNYE.oyun}</b> · ${KUNYE.surum} · ${KUNYE.yil}<br>${KUNYE.yapan}</p></div>`;
   const kaynak = `<h4>Kaynaklar ve veriler</h4>` + kaynakHTML();
   if (tur === "kural") popup("Kurallar", kural + notlar + kunye);
   else if (tur === "kaynak") popup("Kaynakça", kaynak + kunye);

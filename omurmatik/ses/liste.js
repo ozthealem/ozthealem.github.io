@@ -1,5 +1,5 @@
 // Oyunun MP3 dosyasından çalan sesleri. Ad = dosya adı (ses/<ad>.mp3). Listede olmayan ses kod tarifinden çalar.
-// Seçim Serdar 18 Kas 2026 (Test/ses_kiyas.html). Kaynaklar:
+// Seçim 18 Kas 2026 (Test/ses_kiyas.html). Kaynaklar:
 //   Stable Audio Open 1.0 (Test/ses_sao, tohumlu): dugme 7, acil 7, kazanma 8, secim 3, devam 2, yil_isle 2, yil_bitti 1, pencere 3, hayvan_kedi 3, hayvan_kopek 1
 //   SFX Brew (Test/ses_brew2): cek 3 (coin), gazete 1 (pageTurn), az_para 4 (error)
 //   sebo.ai 2. tur (Test/ses_tur2): veraset, hayvan_balik, hayvan_kus, kaybetme
