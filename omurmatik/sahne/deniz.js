@@ -46,22 +46,24 @@ function denizOn(y) {
     + `<path d="M0 ${(su + 3).toFixed(1)} H${W * 2}" stroke="#bfe3e6" stroke-opacity=".55" stroke-width=".6" stroke-dasharray="9 14 5 27.6"/>${duba}</g>`;
 }
 
-// Tekneler: su çizgisi y = 0, burun sağda. w: boy, kafa: aile üyelerinin yeri [ilk x, son x, baş yüksekliği].
+// Tekneler: su çizgisi y = 0, burun sağda ve kalkık. w: boy, kafa: aile üyelerinin yeri [ilk x, son x, baş yüksekliği], kopuk: kıçta kalan köpük [x, kalınlık].
 const TEKNE_CIZ = {
-  ucuz: { w: 54, kafa: [12, 40, -13],
-    govde: r => `<path d="M0 -6.5 C8 -5 44 -5 54 -7.5 C52 -2 48 2.5 43 3.5 H10 C5 2.5 1 -2 0 -6.5 Z" fill="${r}"/><path d="M1.6 -3.4 C14 -2 42 -2 52 -4" fill="none" stroke-width=".8"/>`, kurek: true },
-  orta: { w: 64, kafa: [9, 34, -15],
-    govde: r => `<path d="M2 -8 H42 L64 -10.5 C61 -4 55 1.5 49 3.5 H6 Z" fill="${r}"/><path d="M3 -4.6 H58" stroke="#f4efe3" stroke-width="1.4"/><path d="M38 -8 L43 -16 H47 L50 -9 Z" fill="#cfe8ee"/><path d="M-3.5 -13 H2.5 V-6 H1 L0 4 H-3 L-2.6 -6 H-3.5 Z" fill="#2b2a26"/>` },
-  luks: { w: 104, kafa: [34, 62, -24.5],
-    govde: r => `<path d="M0 -9 H74 L104 -12.5 C99 -4 91 2 84 4 H6 C3 1 1 -4 0 -9 Z" fill="#fbf7ec"/><path d="M1.2 -4.2 H95" stroke="${r}" stroke-width="2.2"/><path d="M12 -9 L17 -18.5 H70 L80 -9.4 Z" fill="#fbf7ec"/><path d="M21 -16 H34 V-11.5 H18.5 Z M37 -16 H50 V-11.5 H37 Z M53 -16 H67 L73 -11.5 H53 Z" fill="#23424c"/><path d="M28 -18.5 H66" stroke-width="1"/><path d="M24 -18.5 L29 -31 H52" fill="none" stroke-width="1.1"/><path d="M27 -31.8 H56" stroke="${r}" stroke-width="1.8"/><path d="M2 -9 V-17" stroke-width=".8"/><path d="M2 -17 H-6 V-12.4 H2 Z" fill="#d0202a" stroke-width=".4"/>` },
+  ucuz: { w: 60, kafa: [15, 38, -13.5], kopuk: [-1, .8], kurek: true,
+    govde: r => `<path d="M1 -6.4C14 -4.6 36 -4.8 49 -9.4L60 -14.6C56.6 -5 52 1.6 46 3.6H8C4 2.6 1.8 -1 1 -6.4Z" fill="${r}"/><path d="M2 -3.4C16 -1.6 38 -2 56 -8.6" fill="none" stroke="#fbf3df" stroke-width="1.5"/><circle cx="54.6" cy="-9.6" r="1" fill="#1e1a14"/>` },
+  orta: { w: 72, kafa: [12, 33, -16], kopuk: [-4, 1.1],
+    govde: r => `<path d="M35 -8.6 41.4 -17.4H44L48.6 -10Z" fill="#dfe8ea"/><path d="M1.6 -8.2H36C50 -9.4 62 -12.6 72 -17.4C68.4 -6 60 1.4 49 3.6H6C3 2 1.8 -3 1.6 -8.2Z" fill="${r}"/><path d="M2.4 -4.4H40C52 -5.4 60 -7.8 67.6 -11" fill="none" stroke="#fbf3df" stroke-width="1.7"/><path d="M-5 -14.4H2.4V-6.4H.8L0 4.4H-3.6L-3 -6.4H-5Z" fill="#1e1a14"/><path d="M-4.4 -11.8H2" stroke="#e0261b" stroke-width="1.4"/><circle cx="64" cy="-13.4" r="1.5" fill="#ffd447" stroke-width=".7"/>` },
+  luks: { w: 116, kafa: [26, 42, -29.5], kopuk: [-2, 1.3],
+    govde: r => `<path d="M20 -18.4 22 -25H46L56 -18.4Z" fill="#fbf3df"/><path d="M47 -25 50.6 -30 53 -29.4 53.6 -20.4Z" fill="#dfe8ea" stroke-width=".8"/><path d="M8 -9 11 -18.4H58C68 -17.6 76 -13.6 82 -9.4Z" fill="#fbf3df"/><path d="M17 -15.8H56C63.6 -15.4 69 -13.4 73.4 -11.4H15.8Z" fill="#23424c" stroke-width=".6"/><path d="M0 -9H70C88 -10 102 -13.6 116 -19.6C109.6 -6.6 100 2 88 4.4H7C3 1.6 .8 -4 0 -9Z" fill="#fbf3df"/><path d="M1.4 -4.4H76C90 -5.2 100 -7.6 108.6 -11" fill="none" stroke="${r}" stroke-width="2.6"/><path d="M84 -10.6V-15.4C94 -16.6 104 -19.4 112 -22.6V-18.6M98 -13.4V-18" fill="none" stroke-width=".8"/><path d="M2 -9V-18" stroke-width=".9"/><path d="M2 -18H-7V-12.8H2Z" fill="#d0202a" stroke-width=".5"/><circle cx="106.6" cy="-14.4" r="1.5" fill="#ffd447" stroke-width=".7"/>` },
 };
-function tekneSvg(seg, renk, uyeler, n) {
-  const T = TEKNE_CIZ[seg] || TEKNE_CIZ.orta, [a, b, h] = T.kafa, k = uyeler.length, adim = k > 1 ? (b - a) / (k - 1) : 0;
+// kopuklu: yalnız Durum sahnesinde; ikonda taşar, raporda servet çizgisini örter
+function tekneSvg(seg, renk, uyeler, n, kopuklu = false) {
+  const T = TEKNE_CIZ[seg] || TEKNE_CIZ.orta, [a, b, h] = T.kafa, k = uyeler.length, adim = k > 1 ? (b - a) / (k - 1) : 0, [kx, kg] = T.kopuk;
   const aile = uyeler.map((u, i) => { const x = k > 1 ? b - adim * i : (a + b) / 2, c = u.sen ? "#c23b2a" : "#1e1a14", r = u.cocuk ? 1.9 : 2.5, yy = h + (u.cocuk ? 2.4 : 0);
     return `<path d="M${x.toFixed(1)} ${(h + 9).toFixed(1)} V${(yy + r + 1).toFixed(1)}" stroke="${c}" stroke-width="${u.cocuk ? 2.2 : 3}" stroke-linecap="round"/><circle cx="${x.toFixed(1)}" cy="${yy.toFixed(1)}" r="${r}" fill="${c}" stroke="none"/>`; }).join("");
   const f = n / 15 * Math.PI * 2;
-  const kurek = T.kurek ? `<g transform="translate(26 -6) rotate(${(Math.sin(f) * 22).toFixed(1)})"><path d="M-4 -7 L7 9" stroke="#6b4d2a" stroke-width="1.3" stroke-linecap="round"/><path d="M5.6 7 L9 12" stroke="#6b4d2a" stroke-width="3" stroke-linecap="round"/></g>` : "";
-  return `<g stroke="#1e1a14" stroke-width="1" stroke-linejoin="round">${aile}${T.govde(renk)}${kurek}</g>`;
+  const kurek = T.kurek ? `<g transform="translate(27 -5.4) rotate(${(Math.sin(f) * 20).toFixed(1)})" stroke="#4d5a60" stroke-linecap="round"><path d="M5 -7 -7 8.4" stroke-width="1.5"/><path d="M-6 7 -9.4 11.6" stroke-width="3.2"/></g>` : "";
+  const kopuk = kopuklu ? `<path d="M${kx} .6q-3 -3.4 -6.5 -.6q-2.4 -2 -5 .4M${kx - 14} 1h-5" fill="none" stroke="#fbf3df" stroke-width="${(1.5 * kg).toFixed(1)}" stroke-linecap="round"/>` : "";
+  return `<g stroke="#1e1a14" stroke-width="1.1" stroke-linejoin="round">${kopuk}${aile}${T.govde(renk)}${kurek}</g>`;
 }
 // Bilanço kutusundaki küçük tekne
 const kucukTekne = (seg, renk) => { const T = TEKNE_CIZ[seg] || TEKNE_CIZ.orta, s = 50 / (T.w + 8); return `<svg class="kcz" viewBox="0 0 56 44" width="56" height="44" aria-hidden="true"><g transform="translate(${(3 + 7 * s).toFixed(1)} 33) scale(${s.toFixed(3)})">${tekneSvg(seg, renk, [], 0)}</g><path d="M2 36 q3.2 -2.4 6.5 0 t6.5 0 t6.5 0 t6.5 0 t6.5 0 t6.5 0 t6.5 0 t6.5 0" fill="none" stroke="#2f8199" stroke-width="1.8" stroke-linecap="round"/></svg>`; };

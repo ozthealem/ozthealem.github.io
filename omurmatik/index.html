@@ -110,7 +110,7 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 </style>
-<link rel="stylesheet" href="sahne/stil.css?v=3.56.1">
+<link rel="stylesheet" href="sahne/stil.css?v=3.84">
 </head>
 <body>
 <button id="sesBtn" type="button" aria-pressed="false" aria-label="Ses" title="Ses kapalı (M)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="dalga" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/><path class="carpi" d="M16 9l5 6M21 9l-5 6"/></svg></button>
@@ -138,6 +138,7 @@
       <details class="ledger gain"><summary><h3><span class="bas">+ Yıllık Gelir</span><span class="tot" id="gainTot"></span><span class="detay-ipucu">Detay için tıklayın.</span></h3></summary><div id="gains"></div></details>
       <details class="ledger cost"><summary><h3><span class="bas">− Yıllık Gider</span><span class="tot" id="costTot"></span><span class="detay-ipucu">Detay için tıklayın.</span></h3></summary><div id="costs"></div></details>
       <div class="ledger kar"><h3>= Yıllık Kâr <span class="tot" id="karTot"></span></h3></div>
+      <div class="ledger raporK" id="raporKose"></div>
       <div class="haberKose" id="haber"></div>
       <div class="facts" id="facts"></div>
     </section>
@@ -237,20 +238,20 @@
     </linearGradient>
   <clipPath id="sol-yari"><path d="M497 276.5 H519 L515 290.5 L520 299.5 L516 316.5 H497 Z"/></clipPath><clipPath id="sag-yari"><path d="M537 276.5 H519 L515 290.5 L520 299.5 L516 316.5 H537 Z"/></clipPath></defs></svg>
   <div class="kutu" id="gKutu">
-    <script src="sahne/senaryo.js?v=3.26"></script>
+    <script src="sahne/senaryo.js?v=3.84"></script>
     <script src="sahne/karakter.js?v=3.44"></script>
     <script src="sahne/miras.js?v=3.26"></script>
-    <script src="sahne/test.js?v=3.58"></script>
+    <script src="sahne/test.js?v=3.84"></script>
     <script src="sahne/son.js?v=3.31"></script>
     <input id="ad-gir" type="text" maxlength="20" value="" autocomplete="off" aria-label="Adın" spellcheck="false">
     <div id="emoji-sec" role="listbox" aria-label="Karakter yüzü seç"></div>
-    <input id="yil-gir" type="text" inputmode="numeric" maxlength="2" autocomplete="off" aria-label="Kaç yıl yeter (10-82)">
+    <input id="yil-gir" type="text" inputmode="numeric" maxlength="3" autocomplete="off" aria-label="Kaç yıl yeter (10-100)">
   </div>
   <p class="sr" id="gDurum" aria-live="polite"></p>
 </div>
 
 <script src="sahne/cag_bg.js?v=3.26"></script>
-<script src="sahne/deniz.js?v=3.56"></script>
+<script src="sahne/deniz.js?v=3.84"></script>
 <script src="sahne/pik.js?v=3.43"></script>
 <script>
 "use strict";
@@ -458,7 +459,7 @@ const KADIN_AD = ["Ayşe", "Zeynep", "Elif", "Fatma", "Emine", "Selin", "Merve",
 const ERKEK_AD = ["Mehmet", "Ali", "Mustafa", "Ahmet", "Can", "Emre", "Burak", "Murat", "Kerem"];
 // Süre tahmini: çek kartında "Bu para sana ne kadar yeter?" (yıl). Oyun 18 + tahmin yaşında biter (S.hedef).
 // En az 10 yıl (28 yaş): çok kısa tahminle hemen kazanılmasın. 30 yılın altı "kısa tahmin": oyun sonunda kendi başlığı.
-const TAHMIN = { enAz: 10, kisa: 30, enCok: 82, varsayilan: 60, bilgi: "Türkiye'de doğuşta beklenen yaşam süresi: erkek 75,9, kadın 81,1 yıl (TÜİK Hayat Tabloları, 2023-2025)" };
+const TAHMIN = { enAz: 10, kisa: 30, enCok: 100, varsayilan: 60, bilgi: "Türkiye'de doğuşta beklenen yaşam süresi: erkek 75,9, kadın 81,1 yıl (TÜİK Hayat Tabloları, 2023-2025)" };
 // Sesler (v3.8; seçim 18 Kas 2026): ses dosyası yok, her ses bir tarif; motor açılışta örneklere çevirir.
 // Tarif biçimi ve adaylar: Test/ses_motor.js, Test/ses_adaylar.js, dinleme sayfası Test/ses_dinle.html. Açılışta kapalı; tercih tarayıcıda kalır.
 const SES = {
@@ -547,7 +548,7 @@ const ADRES = new URLSearchParams(location.search);
 const MOD = !YAYINDA && ["kapali", "deneme", "arastirma"].includes(ADRES.get("mod")) ? ADRES.get("mod") : ARASTIRMA;
 const ONAM_ACIK = MOD === "arastirma" || (MOD === "deneme" && (ADRES.get("deneme") === "1" || (!YAYINDA && ADRES.has("mod"))));   // yerelde de yayındaki gibi: düz bağlantıda onam yok
 const CETVEL_TEST = MOD !== "kapali";
-const KUNYE = { oyun: "Ömürmatik", surum: "v3.56.1", yil: 2026, yapan: "Tasarım ve geliştirme: Cezvi Studio" };
+const KUNYE = { oyun: "Ömürmatik", surum: "v3.57", yil: 2026, yapan: "Tasarım ve geliştirme: Cezvi Studio" };
 const KAYNAKLAR = [
   ["Geçmiş ekonomi (1978-2025, gerçek veri)", [
     ["TÜİK TÜFE", "yıl sonu enflasyonu; 1981-1994 TCMB Enflasyon Hesaplayıcısı, 1978-1980 TÜİK İstatistik Göstergeler 1923-2011, yıllık ortalama", "https://herkesicin.tcmb.gov.tr/wps/wcm/connect/ekonomi/hie/icerik/enflasyon+hesaplayici"],
@@ -591,16 +592,201 @@ const KAYNAKLAR = [
 // Kurallar penceresi metni (v3.54). {prim}, {yil}, {maas} oyun açılınca D.emeklilik'ten dolar. GDD K13'te de durur.
 const KURALLAR = [
   ["Amaç", "18. doğum gününde dedenden 1 milyon dolar miras kalır. Bu paranın sana kaç yıl yeteceğini tahmin edersin; hiç çalışmadan o yaşa varmaya çalışırsın."],
-  ["Bir yıl", "Her yıl Ömür Postası çıkar: ekonominin manşeti, asgari ücret, kur, lahmacun köşesi. Sonra \"Bu parayla ne yapacaksın?\" sorusu gelir; düğün, okul gibi zorunlu sorular pencerede sorulur. DEVAM yılı bitirir: kira, geçim, vergi ve sigorta ödenir; faiz, kur ve enflasyon işler. Her şeyin dökümü Arşiv'dedir."],
+  ["Bir yıl", "Yıl \"Bu parayla ne yapacaksın?\" sorusuyla başlar; düğün, okul gibi zorunlu sorular pencerede sorulur. DEVAM yılı işletir: kira, geçim, vergi ve sigorta ödenir; faiz, kur ve enflasyon işler. Yıl ortasında Ömür Postası çıkar: ekonominin manşeti, asgari ücret, kur, lahmacun köşesi. Yıl bitince Yıl Sonu Raporu gelir: kârın ya da zararın, giderlerin, ailen ve paranın kaç yaşına yettiği. Her şeyin dökümü Arşiv'dedir."],
   ["Para", "Banka hesabında vadesiz (faiz yok, enflasyonla erir), vadeli (mevduat faizi), dolar (az faiz, kurla iner çıkar) ve altın (gram altın; faiz vermez, kurla ve ons fiyatıyla değişir, alırken %1 alış-satış makası vardır) bulunur. Banka hesabına dokunarak paranı yönlendirirsin. Gelirin (kira, emekli maaşı) her yıl seçtiğin hesaba gider."],
   ["Alım gücü", "Tepedeki dolar servetinin (nakit, evler, kafe ve tarla) bugünün doları kadar alım gücü; her başlangıç yılında $1.000.000 civarından başlar. Altında \"Alım Gücü = N asgari ücret\" yazar: servetin bir asgari ücretlinin kaç aylık maaşına denk geliyor. Bu sayı küçülüyorsa hayat senden hızlı pahalanıyordur. Asgari ücret geçmiş yıllarda gerçek tutarıyla, 2027 sonrası uzun dönem ortalaması kadar (yılda ~%2 enflasyonun üstünde) artar. Bilanço'daki servet grafiği ikisini yan yana çizer."],
   ["Para biterse", "Bilanço'da evine ya da arabana dokunup satarsın. Satacak bir şey kalmazsa ve kuzenine borç verdiysen onu ararsın (yarı yarıya öder). O da olmazsa paran biter: çocukların varsa seni yanlarına alır, emekli maaşın varsa onunla idare edersin, ikisi de yoksa ortada kalırsın."],
   ["Yaş cetveli ve konfor", "Cetvel, geçen yılın harcamasıyla paranın kaç yaşında biteceğini tahmin eder. Konfor (0-10) ev, araba, son iki yılın tatili, dünya turu (+2), evcil hayvan (+1), saç ya da göğüs estetiği (+1) ve eşinin arabasından (+0,5) gelir: 0-2 Ot, 2,5-3,5 Mütevazı, 4-6,5 Orta Direk, 7-9,5 Rahat, 10 Şatafatlı. Konfor eş bulmayı kolaylaştırır; düşük konfor cepten sağlık harcamasını artırır (Ot ×3, Mütevazı ×1,5), yüksek konfor yaşam giderini artırır (Mütevazı ×1,25, Orta Direk ×1,5, Rahat ×2, Şatafatlı ×3)."],
-  ["Sigorta", "İsteğe bağlı sigorta primi aylık {prim}; {yil} yıl prim ve yaş şartından sonra aylık {maas} emekli maaşı. Yaş şartı sigortanın başladığı yıla göre: 1999 ve öncesi EYT (Mart 2023\\'ten sonra yaş yok), 1999-2008 arası 60, 2008 sonrası 60-65."],
-  ["Puan", "Geride kalan servet (asgari ücretle): ilk 500 asgari ücretin her biri 100, 500-2.000 arası 25, üstü 2 · yaş × 1.000 · ömür boyu ortalama konfor × 2.000 · evlilik 5.000 · çocuk başına 3.000 · Ot gibi (konfor 0-1) geçen her yıl −2.000, Tutumlu (1,5-2) −500 · paran bitip çocuklarınla ortada kaldıysan eşin −5.000, evdeki her çocuk −3.000 · borcun her asgari ücreti −100 · en sonda başlangıç yılı etkisi (ekonominin iyi gittiği yıllardan başlayanın puanı biraz düşer, zor yıllardan başlayanınki yükselir)."],
+  ["Sigorta", "İsteğe bağlı sigorta primi aylık {prim}; {yil} yıl prim ve yaş şartından sonra aylık {maas} emekli maaşı. Yaş şartı sigortanın başladığı yıla göre: 1999 ve öncesi EYT (Mart 2023'ten sonra yaş yok), 1999-2008 arası 60, 2008 sonrası 60-65."],
+  ["Puan", "Tahminin isabeti: paranın bittiği yaş hedefine en çok 2 yıl uzaksa 50.000, fark büyüdükçe azalır, 12 yılda 0 · geride kalan servet (asgari ücretle): ilk 500 asgari ücretin her biri 100, 500-2.000 arası 25, üstü 2 · yaş × 1.000 · ömür boyu ortalama konfor × 2.000 · evlilik 5.000 · çocuk başına 3.000 · Ot gibi (konfor 0-1) geçen her yıl −2.000, Tutumlu (1,5-2) −500 · paran bitip çocuklarınla ortada kaldıysan eşin −5.000, evdeki her çocuk −3.000 · borcun her asgari ücreti −100 · en sonda başlangıç yılı etkisi (ekonominin iyi gittiği yıllardan başlayanın puanı biraz düşer, zor yıllardan başlayanınki yükselir)."],
   ["Ekonomi", "Geçmiş bir yıl seçersen 2025'e kadar yaşanmış veriler gelir; 2026 sonrası tahmini bir modeldir: enflasyon %30 civarında dalgalanır, ara sıra kriz çıkar; kur, altın ve dolar faizi 1990-2025 eğilimini sürdürür."],
   ["Kısayollar", "Yön tuşları seçer, Enter onaylar, A Arşiv, F tam ekran, Esc kapatır."],
 ];
+// İlk oyun tanıtımı (v3.57). Metin GDD K13'te de durur. "ekran" satırlarının sırası tanitimYerleri() ile aynıdır.
+const TANITIM = {
+  amac: [
+    ["Amaç", "Dedenden 1 milyon dolar kaldı. Hedefin, tahmin ettiğin yaşa paran bitmeden varmak."],
+    ["Kazanırsın", "O yaşa geldiğinde hâlâ paran varsa."],
+    ["Paran biterse", "Evini, arabanı satarsın. Satacak bir şey kalmazsa oyun biter."],
+    ["Puanın", "Kalan servet, yaşın, ailen ve ömür boyu ortalama konforun."]],
+  ekran: [
+    ["Servetin", "Nakit, ev, kafe ve tarla toplamı, bugünün dolarıyla. Araba sayılmaz."],
+    ["Yaş cetveli", "Sağdaki işaret hedef yaşın. Paran erken bitecekse yaşı burada görürsün."],
+    ["Yıllık kararlar", "Yatırım, ev, araba ve tatil burada."],
+    ["Banka hesabı", "Paran dört yerde durur: vadesiz, vadeli, dolar, altın. Vadesizde enflasyonla erir."],
+    ["Gelir ve gider", "Yıl içinde ne girdi, ne çıktı. Dokununca dökümü açılır."],
+    ["DEVAM", "Yılı bitirir: giderler ödenir, faiz ve kur işler, bir yaş büyürsün."],
+    ["Arşiv", "Geçen yılların bütün kayıtları."]]
+};
+const TANITIM_KAYIT = "omur_tanitim";
+// Yalnız ilk oyunda, ilk yılın soruları bitince. Bu cihazda bitmiş oyunu olan oyuncuya çıkmaz.
+function tanitimGerek() {
+  if (window.ANIM_YOK || S.yas !== 18 || S.bitti || S.acil || $("tanitim") || $("popup").classList.contains("open")) return false;
+  try { return !localStorage.getItem(TANITIM_KAYIT) && !yerelListe().length; } catch (e) { return false; }
+}
+// Sahne birimiyle (1280 genişlik) aydınlık kalan yerler ve etiketlerin yeri: [x, y, en, boy], [x, y, en, alttan mı]
+function tanitimYerleri(k, sx) {
+  const r = id => { const b = $(id).getBoundingClientRect(); return { x: (b.x - sx) / k, y: b.y / k, w: b.width / k, h: b.height / k }; };
+  const n = r("notes"), v = r("varliklar"), c = r("control"), kr = feed.lastElementChild ? (b => ({ y: b.y / k, h: b.height / k }))(feed.lastElementChild.getBoundingClientRect()) : r("feed"),
+    b = r("banka"), p = r("people"), h = r("haber"), g = r("go"), a = r("mailBtn");
+  return { amac: [v.x + 3, 233, v.w - 6, b.y - 233 - 6],
+    ekran: [
+      [[359, 11, 558, 87], [410, 107, 455]],
+      [[18, 165, 1246, 56], [n.x, 233, n.w]],
+      [[n.x - 1, kr.y - 1, n.w + 2, kr.h + 2], [n.x, kr.y + kr.h + 9, n.w]],
+      [[b.x, b.y, b.w, b.h], [p.x + 5, b.y, p.w - 5]],
+      [[c.x, c.y, c.w, h.y - c.y - 6], [c.x, h.y + 4, c.w]],
+      [[g.x - 13, g.y - 11, g.w + 26, g.h + 25], [p.x + 5, b.y + b.h + 5, p.w - 5, true]],
+      [[a.x - 59, a.y - 16, 208, a.h + 31], [n.x, a.y - 23, n.w, true]]] };
+}
+let tanitimGeri = null;
+function tanitimCiz() {
+  const kok = $("tanitim"); if (!kok) return;
+  const sahne = document.body.classList.contains("sahne"), T = TANITIM, no = i => `<i aria-hidden="true">${i + 1}</i>`;
+  const amac = `<h2 id="tanitimBas">Nasıl Oynanır?</h2><p>${T.amac[0][1]}</p>${T.amac.slice(1).map(([b, m]) => `<p><b>${b}:</b> ${m}</p>`).join("")}`, dugme = `<button type="button" id="tanitimOk">OYUNA BAŞLA</button>`;
+  kok.className = sahne ? "genis" : "dar";
+  if (!sahne) kok.innerHTML = `<div class="kart"><section class="amac">${amac}</section><ol>${T.ekran.map(([b, m], i) => `<li>${no(i)}<span><b>${b}</b>${m}</span></li>`).join("")}</ol><div class="alt">${dugme}</div></div>`;
+  else {
+    const st = getComputedStyle(document.documentElement), k = parseFloat(st.getPropertyValue("--sk")), sx = parseFloat(st.getPropertyValue("--sx")), Y = tanitimYerleri(k, sx);
+    const kutu = (d, ek) => `<rect x="${d[0]}" y="${d[1]}" width="${d[2]}" height="${d[3]}" rx="7" ${ek}/>`;
+    kok.innerHTML = `<div class="tuval" style="left:${sx}px;transform:scale(${k});height:${innerHeight / k}px"><svg aria-hidden="true"><defs><mask id="tanitimMaske" maskUnits="userSpaceOnUse" x="-2000" y="0" width="6000" height="4000"><rect x="-2000" width="6000" height="4000" fill="#fff"/>${Y.ekran.map(e => kutu(e[0], 'fill="#000"')).join("")}</mask></defs>`
+      + `<rect x="-2000" width="6000" height="4000" fill="#07100e" opacity=".8" mask="url(#tanitimMaske)"/>${Y.ekran.map(e => kutu(e[0], 'class="cer"')).join("")}</svg>`
+      + `<section class="amac" style="left:${Y.amac[0]}px;top:${Y.amac[1]}px;width:${Y.amac[2]}px;min-height:${Y.amac[3]}px">${amac}${dugme}</section>`
+      + Y.ekran.map(([, [x, y, w, alttan]], i) => `<div class="et" style="left:${x}px;top:${y}px;width:${w}px${alttan ? ";transform:translateY(-100%)" : ""}">${no(i)}<span><b>${T.ekran[i][0]}</b>${T.ekran[i][1]}</span></div>`).join("") + `</div>`;
+  }
+  $("tanitimOk").onclick = tanitimKapat; $("tanitimOk").focus({ preventScroll: true });
+}
+function tanitimAc() {
+  if ($("tanitim")) return;
+  tanitimGeri = document.activeElement;
+  const kok = document.createElement("div"); kok.id = "tanitim"; kok.setAttribute("role", "dialog"); kok.setAttribute("aria-modal", "true"); kok.setAttribute("aria-labelledby", "tanitimBas");
+  document.body.append(kok); $("app").inert = true; tanitimCiz();
+}
+function tanitimKapat() {
+  const kok = $("tanitim"); if (!kok) return;
+  try { localStorage.setItem(TANITIM_KAYIT, "1"); } catch (e) {}
+  kok.remove(); $("app").inert = $("popup").classList.contains("open") || $("mailBox").classList.contains("open");
+  if (tanitimGeri && tanitimGeri.isConnected && tanitimGeri !== document.body) tanitimGeri.focus(); else $("go").focus();
+}
+addEventListener("resize", () => setTimeout(tanitimCiz));
+// tanıtım açıkken klavye yalnız onundur: Enter, boşluk ve Esc kapatır, oyunun kısayolları çalışmaz
+addEventListener("keydown", e => {
+  if (!$("tanitim") || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (["Enter", " ", "Escape"].includes(e.key)) { e.preventDefault(); if (!e.repeat) tanitimKapat(); } else if (e.key === "Tab") { e.preventDefault(); $("tanitimOk").focus(); }
+  e.stopPropagation();
+}, true);
+// Yıl Sonu Raporu (v3.57): yıl kapanınca o yılın defterinden kurulur, S.raporlar'da saklanır; Arşiv'den yeniden açılır. Oyunun hesabını değiştirmez.
+const RAPOR_AD = { "MTV (araba)": "Araba masrafı", "Araba: sigorta": "Araba masrafı", "Araba: bakım ve servis": "Araba masrafı", "Araba: yakıt": "Araba masrafı", "Araba: arıza": "Araba masrafı",
+  "Ev bakımı ve tadilat": "Ev masrafı", "DASK (deprem sigortası)": "Ev masrafı", "Emlak vergisi": "Ev masrafı", "Sağlık sigortası (GSS)": "Sağlık", "Sağlık (cepten)": "Sağlık" };   // raporda birleşen kalemler
+const RAPOR_AL = ["Ev alımı", "Ev satışı", "Araba alımı", "Araba satışı", "Kafe ortaklığı", "Kafe satışı", "Tarla alımı", "Tarla satışı"], RAPOR_FAIZ = ["Vadeli faizi", "Dolar faizi"];
+// o yılın parası, kısa: "35,9 milyon TL"; `tam` ve üstü ondalıksız
+const paraKisa = (v, tam = Infinity) => { const a = Math.abs(v), f = x => x.toLocaleString("tr-TR", { maximumFractionDigits: x >= tam - .05 ? 0 : 1 });
+  return a >= 999.95e9 ? f(a / 1e12) + " trilyon TL" : a >= 999.95e6 ? f(a / 1e9) + " milyar TL" : a >= 999.5e3 ? f(a / 1e6) + " milyon TL" : Math.round(a >= 1e4 ? a / 1e3 : a).toLocaleString("tr-TR") + (a >= 1e4 ? " bin TL" : " TL"); };
+const raporIster = () => !S.raporKapali;
+// "Her yıl göster" anahtarı iki yerde durur: raporun altında ve Gelir Gider'de; her oyun açık başlar
+function raporAyar(y) {
+  S.raporKapali = !y;
+  document.querySelectorAll("#yilSonuHep,#raporKose [role=switch]").forEach(b => { b.setAttribute("aria-checked", y); b.classList.toggle("acik", y); });
+}
+function raporKose() {
+  const son = Object.keys(S.raporlar || {}).pop(), a = raporIster(); $("raporKose").hidden = !!S.bitti;
+  $("raporKose").innerHTML = `<div><h3>Yıl Sonu Raporu</h3>${son ? `<button type="button" class="raporAcK" data-yil="${son}">${son} raporunu aç</button>` : "<small>Yıl bitince çıkar</small>"}</div>`
+    + `<button type="button" class="karar-uyar-btn${a ? " acik" : ""}" role="switch" aria-checked="${a}" title="Yıl Sonu Raporu her yıl kendiliğinden açılsın"><span class="sw-lbl">Her yıl</span><span class="sw-track" aria-hidden="true"><span class="sw-txt sw-on">ON</span><span class="sw-txt sw-off">OFF</span><span class="sw-knob"></span></span></button>`;
+}
+const sifirSayi = () => S.sifirSay || (S.bas <= 2004 ? 0 : 1);   // liradan kaç kez 6 sıfır atıldı (2005 bir sayılır)
+const yilBasiYaz = () => { S.yilBasi = { e: S.endeks, nakit: nakit(), ag: servetAG(), sifir: sifirSayi() }; };
+function raporKur() {   // yıl kapandı, S.yil yeni yıl; tutarlar o yılın parası (6 sıfır atıldıysa yeni parayla)
+  const B = S.sonYil, Y = S.yilBasi, G = S.gecmis[S.gecmis.length - 1], yil = S.yil - 1, e0 = Y.e / Math.pow(1e6, sifirSayi() - Y.sifir), e1 = S.endeks;
+  const top = f => Object.entries(B).filter(([k, v]) => !ENF.includes(k) && f(k, v)).reduce((a, [, v]) => a + v, 0) * e0;
+  const bas = Y.nakit * e0, son = G.nakit * e1, gelir = top((k, v) => v > 0 && !RAPOR_FAIZ.includes(k) && !RAPOR_AL.includes(k)), gider = top((k, v) => v < 0 && !RAPOR_AL.includes(k)), alsat = top(k => RAPOR_AL.includes(k));
+  const yatirim = son - bas - gelir - gider - alsat;   // faiz, kur ve altın: hesaptaki farkın geri kalanı
+  const enf = Math.max(0, bas + alsat) * (e1 / e0 - 1);   // yıl başındaki paranın değerini koruması için gereken artış
+  const ad = t => String(t || "").split(" ")[0], aile = [[ad(S.ad), S.yas - 1, "sen"]];
+  if (S.es) aile.push([ad(S.esAd), S.yas - 1 + S.esFark, "eşin"]);
+  S.cocuklar.forEach((c, i) => aile.push([ad(S.cocukAd[i]) || "Bebek", c < yil ? yil - c : "", c > yil ? "yolda" : c === yil ? "bu yıl doğdu" : "çocuğun", c >= yil]));
+  // kalem kalem: gelen ve giden toplamı banka hesabındaki farka eşittir (bas + gelen − giden = son)
+  const kal = {}, ekle = (k, v) => { kal[k] = (kal[k] || 0) + v; };
+  Object.entries(B).forEach(([k, v]) => { if (!ENF.includes(k) && !RAPOR_FAIZ.includes(k)) ekle(RAPOR_AD[k] || k.replace(/ \(.*\)/, ""), v * e0); });
+  const vf = S.vadeli > 0 ? S.vadeli * e1 * (1 - (1 + S.enfOnce) / (1 + S.faizOnce) * e0 / e1) : 0, artan = (v, a) => v * e1 * (1 - 1 / (1 + a));
+  const dv = S.dolar * D.kur, av = S.altin * D.altinGr, df = (B["Dolar faizi"] || 0) * e0 + artan(Math.max(0, dv), S.kurArtis); let af = artan(Math.max(0, av), S.altinArtis);
+  const borc = (Math.min(0, S.vadesiz) + Math.min(0, S.vadeli)) * (e1 - e0) + artan(Math.min(0, dv), S.kurArtis) + artan(Math.min(0, av), S.altinArtis);   // borç enflasyonla büyür
+  let fark = yatirim - vf - df - af - borc; if (af && Math.abs(fark) < Math.abs(son) * 1e-3) { af += fark; fark = 0; }   // altının alış satış makası
+  if (vf) ekle("Vadeli faizi", vf); if (borc) ekle("Borcun büyümesi", borc); if (df) ekle(df > 0 ? "Dolar getirisi" : "Dolar kaybı", df); if (af) ekle(af > 0 ? "Altın getirisi" : "Altın kaybı", af);
+  if (Math.abs(fark) > Math.max(1, Math.abs(son) * 1e-6)) ekle(fark < 0 ? "Altın alım satım farkı" : "Diğer", fark);
+  const liste = y => Object.entries(kal).filter(([, v]) => v * y > 0).map(([k, v]) => [k, Math.abs(v)]).sort((a, b) => b[1] - a[1]);
+  return S.raporlar[yil] = { yil, yas: S.yas - 1, bas, son, gelen: liste(1), giden: liste(-1), alsat, enf, kar: gelir + gider + yatirim - enf, ag: G.ag, agBas: Y.ag, agF: Y.ag > 0 ? (G.ag / Y.ag - 1) * 100 : 0, biter: bitisYasi(), hedef: S.hedef, aile,
+    cizim: { araba: S.araba, uye: aileUyeleri() } };
+}
+// Servet yolu: şehrin önünde servetin yıl yıl iniş çıkışı, sonunda aile ve paranın bittiği yaşın tabelası. Mavi arttı, kırmızı azaldı; 2065'ten sonra yol sudur.
+function raporYol(r, dar) {
+  const W = dar ? 150 : 204, H = 96, ust = dar ? 6 : 12, fs = dar ? 6 : 5.4, G = S.gecmis.filter(g => g.yas <= r.yas), ilk = S.raporlar[r.yil - G.length + 1] || r;
+  const N = [{ yas: G[0].yas - 1, ag: ilk.agBas }, ...G].slice(dar ? -8 : -11), n = N.length - 1, sol = 8, xe = W - (dar ? 64 : 80), yetmez = r.biter !== null && r.biter < r.hedef;
+  let mx = Math.max(...N.map(g => g.ag)), mn = Math.min(...N.map(g => g.ag)); const pay = Math.max(Math.abs(mx) * .3, 4e4) - (mx - mn);
+  if (pay > 0) { mx += pay / 2; mn -= pay / 2; }   // küçük oynama dağ gibi görünmesin
+  const P = N.map((g, i) => [sol + i / n * (xe - sol), 50 + (mx - g.ag) / (mx - mn) * 24]), ye = P[n][1], yz = p => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`;
+  const { araba, uye } = r.cizim, k = uye.length, su = denizde(r.yil), T = TEKNE_CIZ[araba] || TEKNE_CIZ.orta, bin = (x, s, ic, y = ye) => `<g transform="translate(${x} ${y.toFixed(1)}) scale(${s.toFixed(3)})">${ic}</g>`;
+  const aile = su && araba ? bin(xe + 3, Math.min(.55, 36 / (T.w + 4)), tekneSvg(araba, RENK[araba] || RENK.orta, uye, 0), ye + .6)
+    : su ? bin(xe + 1, Math.min(.8, 38 / (17 * k)), uye.map((u, i) => simitli(8 + i * 17, u.g, (i * 3) % 8, u.sen ? "#c23b2a" : "#1e1a14", 0)).join(""))
+    : araba ? bin(xe + 3, .62, `<g transform="translate(-40 -64.1)">${arabali(0, araba, uye)}</g>`)
+    : bin(xe + 3, Math.min(.8, 38 / (10 * k + 4)), `<g transform="translate(-16 -${ZEMIN})">${uye.map((u, i) => yuruyen(20 + i * 10, u.g, (i * 3 + 2) % 8, u.sen ? "#c23b2a" : "#1e1a14", u.sen ? "#7e2318" : "#3b352c", u.yasli)).join("")}</g>`);
+  const yol = `M0 ${P[0][1].toFixed(1)}L${P.map(yz).join("L")}L${W} ${ye.toFixed(1)}`, alan = `${yol}V${H}H0Z`, [z1, z2] = su ? ["#2f8199", "#1f5c70"] : ["#6f6048", "#54483a"], tw = dar ? 15 : 18;
+  const zemin = r.yil < DENIZ.gorun ? `<rect y="57.5" width="${W}" height="40" fill="#b3a78a"/><path d="M0 57.5H${W}" stroke="#4e5a55" stroke-width=".8"/>` : `<rect y="69.5" width="${W}" height="30" fill="#2f8199"/>`;
+  return `<svg viewBox="0 ${ust} ${W} ${H - ust}" role="img" aria-label="Servetinin son ${n} yılı">
+    <defs>${CAG_DEFS}</defs><g transform="translate(${dar ? -70 : -60} 0)">${CAG_BG[CAG_YIL.findIndex(y => r.yil < y)]}${denizArka(r.yil)}${su ? "" : denizOn(r.yil)}</g>${zemin}
+    <path d="${alan}" fill="${z1}"/><path d="${alan}" fill="${z2}" transform="translate(0 7)"/><path d="${yol}" fill="none" stroke="${su ? "#eaf6f5" : "#2b241b"}" stroke-width="${su ? 3.6 : 3}" stroke-linejoin="round"/>
+    ${P.slice(1).map((p, i) => `<path d="M${yz(P[i])}L${yz(p)}" stroke="${N[i + 1].ag >= N[i].ag ? "#3f86ec" : "#d8432f"}" stroke-width="2.1" stroke-linecap="round"/>`).join("")}
+    ${P.map((p, i) => i && ((n - i) % 2 === 0 || n < 5) ? `<path d="M${p[0].toFixed(1)} ${(p[1] + 2).toFixed(1)}V${H - 9}" stroke="#d9c9a4" stroke-width=".35" opacity=".6"/><text x="${p[0].toFixed(1)}" y="${H - 3.2}" text-anchor="middle" font-size="${i === n ? fs * 1.18 : fs}" font-weight="${i === n ? 900 : 600}" fill="#f3ead4">${N[i].yas}${i === n ? " yaş" : ""}</text>` : "").join("")}
+    <g transform="translate(${W - (dar ? 17 : 20)} ${ye.toFixed(1)})" text-anchor="middle"><path d="M0 0V-17" stroke="#3a2c18" stroke-width="1.4"/><rect x="${-tw}" y="-29.5" width="${tw * 2}" height="14.5" rx="1.5" fill="#f3e3b8" stroke="#3a2c18" stroke-width=".8"/><text y="-23.3" font-size="${dar ? 5 : 4.5}" font-weight="700" fill="#3a2c18">para ${yetmez ? "biter" : "yeter"}</text><text y="-17.3" font-size="${dar ? 6 : 5.8}" font-weight="900" fill="${yetmez ? "#b3261e" : "#1d5fb4"}">${yetmez ? r.biter : r.hedef} yaş</text></g>${aile}</svg>`
+    .replace(/ id="([^"]+)"/g, ' id="yr-$1"').replace(/url\(#/g, "url(#yr-").replace(/href="#/g, 'href="#yr-');   // Durum'daki aynı adlı renk geçişleriyle karışmasın
+}
+let raporKapat = null;
+function raporAc(r, sonra = null) {
+  if (!r || $("yilSonu")) { if (sonra) sonra(); return; }
+  const geri = document.activeElement, dar = innerWidth <= 700, sayi = (x, n = 0) => x.toLocaleString("tr-TR", { maximumFractionDigits: n }), temiz = t => String(t).replace(/[<>&"]/g, "");
+  const top = L => L.reduce((a, [, v]) => a + v, 0), enb = Math.max(1, ...[...r.gelen, ...r.giden].map(([, v]) => v)), gelen = top(r.gelen), giden = top(r.giden), eksi = v => (v < 0 ? "−" : "") + paraKisa(v);
+  const sutun = (ad, L, t, c, y) => { const L2 = L.length > 5 ? [...L.slice(0, 4), [`Diğer ${L.length - 4} kalem`, top(L.slice(4))]] : L;
+    return `<div class="${c}"><h4>${ad}<b>${t ? y : ""}${paraKisa(t)}</b></h4>${L2.map(([a, v]) => `<div class="cubuk"><span>${a}<b>${paraKisa(v)}</b></span><i style="width:${Math.max(.6, v / enb * 100).toFixed(1)}%"></i></div>`).join("") || `<p>Bu yıl yok</p>`}</div>`; };
+  // kimlik kartları: büyükler üst satırda, çocuklar altta; geniş kart tek kalan, dar kart üç çocuk içindir
+  const buyuk = r.aile.filter(([, , kim]) => kim === "sen" || kim === "eşin").length, cocuk = r.aile.length - buyuk, altAlta = buyuk === 2 && !cocuk && !dar;
+  const satir = (altAlta ? 2 : 1) + (cocuk === 3 ? 1 : Math.ceil(cocuk / 2));
+  const bicim = i => i < buyuk ? (buyuk === 1 || altAlta ? " genis" : "") : cocuk === 3 ? " ince" : cocuk % 2 && i === r.aile.length - 1 ? " genis" : "";
+  const kart = ([a, y, kim, yeni], i) => `<div class="kk${bicim(i)}${yeni ? " yeni" : kim === "sen" ? " sen" : kim === "eşin" ? " es" : ""}"><small>${kim === "sen" ? "Sen" : kim === "eşin" ? "Eşin" : kim === "yolda" ? "Yolda" : yeni ? "Bu yıl doğdu" : "Çocuğun"}</small><svg viewBox="0 0 34 42" aria-hidden="true"><rect width="34" height="42" rx="2" fill="#eef3f1"/><g fill="${i ? "#1e1a14" : "#c23b2a"}">${kim === "sen" && S.emoji ? `<text x="17" y="20.6" font-size="15" text-anchor="middle">${S.emoji}</text>` : `<circle cx="17" cy="16" r="8"/>`}<path d="M3 42c0-11 6-15 14-15s14 4 14 15z"/></g></svg><p><b>${temiz(a)}</b>${yeni ? "" : `<span><strong>${y}</strong> yaş</span><em>doğum ${r.yil - y}</em>`}</p></div>`;
+  // banka hesabı basamakları: yıl başı, gelen yukarı, giden aşağı, enflasyonun erittiği, yıl sonu (eriyen kısmı taralı); kesik çizgi yıl başının boyu
+  const degis = r.son - r.bas, guc = degis - r.enf, ust = Math.max(0, r.bas, r.bas + gelen), alt = Math.min(0, r.bas, r.son, r.son - r.enf), yer = v => (v - alt) / (ust - alt || 1) * 100;
+  const kule = dar ? 92 : 86, basamak = (ad, a, b, isaret, c, eriyen = 0) => { const v = Math.abs(b - a), [t, ...birim] = paraKisa(v).split(" "), y1 = yer(Math.min(a, b)), y2 = yer(Math.max(a, b)), ok = !c.startsWith("dolu"), boy = Math.max(ok ? 13 : 3, (y2 - y1) * kule / 100), en = ok ? Math.min(dar ? 40 : 52, boy * 1.7) : dar ? 38 : 50;
+    return `<div class="${c}"><small>${ad}</small><div class="kule" style="height:${kule}px">${v >= 1 ? `<i style="${b < a ? "top" : "bottom"}:${Math.max(0, Math.min(kule - boy, (b < a ? 100 - y2 : y1) * kule / 100)).toFixed(1)}px;height:${boy.toFixed(1)}px;width:${en.toFixed(0)}px">${eriyen >= 1 ? `<s style="height:${((yer(eriyen) - yer(0)) * kule / 100).toFixed(1)}px"></s>` : ""}</i>` : ""}</div><b>${v >= 1 ? isaret : ""}${t}<span>${birim.join(" ")}</span></b></div>`; };
+  const ok = v => `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="${v < 0 ? "M12 23 1 11h6V1h10v10h6z" : "M12 1 1 13h6v10h10V13h6z"}"/></svg>`;
+  const yon = (ad, v) => `<p class="${v < 0 ? "ek" : "ar"}">${ok(v)}<span>${ad} ${v < 0 ? "azaldı" : "arttı"}<b>${v < 0 ? "−" : "+"}${paraKisa(v).replace(" ", " <small>")}</small></b></span></p>`;
+  // önce üç kutu: gelen, giden, alım gücü ve tek satır nedeni; listeler ve banka grafiği Ayrıntı düğmesinde
+  const enCok = (L, yok) => L.length ? "en çok " + (/^.[A-ZÇĞİÖŞÜ]/.test(L[0][0]) ? L[0][0] : L[0][0][0].toLocaleLowerCase("tr") + L[0][0].slice(1)) : yok;
+  const kutu = (ad, v, neden) => `<div class="${v < 0 ? "ek" : "ar"}">${Math.abs(v) >= 1 ? ok(v) : ""}<div><small>${ad}</small><b>${Math.abs(v) < 1 ? "" : v < 0 ? "−" : "+"}${paraKisa(v).replace(" ", " <span>")}</span></b><p>${neden}</p></div></div>`;
+  const ozet = kutu("Gelen", gelen, enCok(r.gelen, "bu yıl gelir yok")) + kutu("Giden", -giden, enCok(r.giden, "bu yıl gider yok"))
+    + kutu("Alım gücün", r.kar, r.son < 0 ? "hesabın ekside" : Math.abs(r.alsat) >= 1 ? "ev ve araba hariç" : r.kar >= 0 ? "enflasyonu geçtin" : `enflasyon ${paraKisa(r.enf).replace(" TL", "")} eritti`);
+  const k = document.createElement("div"); k.id = "yilSonu"; k.setAttribute("role", "dialog"); k.setAttribute("aria-modal", "true"); k.setAttribute("aria-labelledby", "yilSonuBas");
+  k.innerHTML = `<div class="golge"><div class="kagit"><div class="ic"><header><h2 id="yilSonuBas">Yıl Sonu Raporu</h2><div class="yil">${r.yil}</div></header>
+    <div class="ust"><div class="yol">${raporYol(r, dar)}<p>${r.ag < 0 ? "Borcun" : "Servetin"} <b${r.ag < 0 ? ' class="ek"' : ""}>$${sayi(Math.abs(r.ag))}</b>${r.ag < 0 ? "" : ` <span class="${r.agF < 0 ? "ek" : "ar"}">${r.agF < 0 ? "▼" : "▲"} %${sayi(Math.abs(r.agF), 1)}</span>`}</p></div>
+      <div class="kimlikler s${satir}${r.aile.length === 1 ? " tek" : ""}">${r.aile.map(kart).join("")}</div></div>
+    <div class="ozet">${ozet}</div>
+    <div class="detay" hidden><div class="iki">${sutun("Nereden geldi?", r.gelen, gelen, "gel", "+")}${sutun("Nereye gitti?", r.giden, giden, "git", "−")}</div>
+    <div class="banka"><div class="yonler"><h3>Banka Hesabın</h3>${yon("Hesabın", degis)}${yon("Alım gücü", guc)}${Math.abs(r.alsat) >= 1 ? `<p class="not">Ev ve araba hariç ${r.kar < 0 ? "zarar" : "kâr"} <b class="${r.kar < 0 ? "ek" : "ar"}">${paraKisa(r.kar)}</b></p>` : ""}</div>
+      <div class="basamak" style="--bas:${yer(r.bas).toFixed(1)}%;--sifir:${yer(0).toFixed(1)}%">${basamak("Yıl başı", 0, r.bas, r.bas < 0 ? "−" : "", r.bas < 0 ? "dolu borc" : "dolu")}${basamak("Gelen", r.bas, r.bas + gelen, "+", "yukari")}${basamak("Giden", r.bas + gelen, r.son, "−", "asagi")}${basamak("Enflasyon", r.son, r.son - r.enf, "−", "asagi eriyen")}${basamak("Yıl sonu", 0, r.son, r.son < 0 ? "−" : "", r.son < 0 ? "dolu borc" : "dolu", Math.min(r.enf, r.son))}</div></div></div>
+    <footer>${S.bitti ? "" : `<button type="button" id="yilSonuHep" role="switch" aria-checked="${raporIster()}"><i aria-hidden="true"></i><span class="ac">Her yıl göster</span><span class="kap">Kapalı. Gelir Gider'den açılır</span></button>`}<button type="button" id="yilSonuAyr" aria-expanded="false">Ayrıntıyı aç</button><button type="button" id="yilSonuOk">TAMAM</button></footer></div></div></div>`;
+  document.body.append(k); $("app").inert = true;
+  k.querySelectorAll(".kk b").forEach(b => { for (let f = parseFloat(getComputedStyle(b).fontSize); b.scrollWidth > b.clientWidth && f > 9; f -= .5) b.style.fontSize = f - .5 + "px"; });   // uzun ad karta sığana kadar küçülür
+  if (!S.bitti) $("yilSonuHep").onclick = () => raporAyar(!raporIster());   // oyun bitince "her yıl" anahtarı yok
+  $("yilSonuAyr").onclick = e => { const d = k.querySelector(".detay"), a = d.hidden; d.hidden = !a; k.querySelector(".ozet").hidden = a;
+    e.currentTarget.textContent = a ? "Ayrıntıyı kapat" : "Ayrıntıyı aç"; e.currentTarget.setAttribute("aria-expanded", a); if (dar) (a ? d : k.querySelector("header")).scrollIntoView({ block: "start" }); };
+  raporKapat = () => { raporKapat = null; k.remove(); $("app").inert = $("popup").classList.contains("open") || $("mailBox").classList.contains("open");
+    if (geri && geri.isConnected && geri !== document.body) geri.focus(); if (sonra) sonra(); };
+  $("yilSonuOk").onclick = () => raporKapat && raporKapat(); $("yilSonuOk").focus({ preventScroll: true }); sesCal("pencere");
+}
+// rapor açıkken klavye yalnız onundur; Tab alttaki üç düğme arasında gezer
+addEventListener("keydown", e => {
+  if (!raporKapat || e.ctrlKey || e.metaKey || e.altKey) return;
+  const L = [...document.querySelectorAll("#yilSonu footer button")], i = L.indexOf(document.activeElement);
+  if (["Enter", " ", "Escape"].includes(e.key)) { e.preventDefault(); if (!e.repeat) i >= 0 && e.key !== "Escape" ? L[i].click() : raporKapat(); } else if (e.key === "Tab") { e.preventDefault(); L[(i + (e.shiftKey ? L.length - 1 : 1)) % L.length].focus(); }
+  e.stopPropagation();
+}, true);
 function kurallarAc(tur = "hepsi") {   // v3.14: "kural" yalnız kurallar, "kaynak" yalnız kaynakça, "hepsi" oyun içi
   const E = D.emeklilik;
   const kural = `<div style="text-align:left">${KURALLAR.map(([b, m]) => `<h4>${b}</h4><p>${m.replace("{prim}", tl(E.prim)).replace("{yil}", E.yil).replace("{maas}", tl(E.maas))}</p>`).join("")}</div>`;
@@ -612,6 +798,10 @@ function kurallarAc(tur = "hepsi") {   // v3.14: "kural" yalnız kurallar, "kayn
   else popup("Kurallar ve kaynaklar", kural + notlar + kaynak + kunye);
   document.querySelector("#popup .card").classList.add("genis-bilgi");
   $("popup").dataset.disKapat = "1";   // dışına tıklayınca kapanır
+  if (tur !== "kaynak" && !$("start") && !S.bitti) {   // oyun sürerken tanıtım yeniden açılabilir
+    const b = document.createElement("button"); b.type = "button"; b.id = "tanitimDugme"; b.textContent = "Ekranı Tanıt"; b.onclick = () => { $("popOk").click(); setTimeout(tanitimAc); };
+    $("popM").prepend(b);
+  }
 }
 function kaynakHTML() {
   const html = KAYNAKLAR.map(([b, L]) => `<h4>${b}</h4><ul class="kaynak">${L.map(([ad, ac, url]) => `<li>${url ? `<a href="${url}" target="_blank" rel="noopener">${ad}</a>` : `<b>${ad}</b>`}: ${ac}</li>`).join("")}</ul>`).join("");
@@ -659,7 +849,16 @@ const varlikVar = () => !!(S.evler.length || S.araba || S.esAraba || S.kafe || S
 const servetAG = () => servet() / (S.kur2026 || D.kur);
 const harcanabilir =() => nakit() - S.secimler.reduce((a, b) => a + (b._tutar || 0), 0);
 // v3.31: kapalı seçeneklerde "nakdin yetmiyor (nakit: X)"; X o anki harcanabilir nakit (evler sayılmaz, bu yılın bekleyen harcamaları düşülür)
-const nakitYetmez = () => `nakdin yetmiyor (nakit: ${tl(harcanabilir())})`;
+const nakitYetmez = eksik => `<b class="minus">${paraKisa(eksik * S.endeks, 10)} eksik</b>`;   // v3.57: yalnız eksik tutar
+// Seçim kutusu (v3.57): seçenekte `kart` { sinif, ad, on, fiyat, alt } varsa kararlar penceresinde ad, fiyat ve alt şeritle çizilir
+const kartFiyat = n => n * S.endeks < 99.5e6 ? tlTL(n) : paraKisa(n * S.endeks, 100);
+const konforFarki = yap => { const eski = Object.fromEntries(Object.keys(yap).map(k => [k, S[k]])), once = konfor(); Object.assign(S, yap); const f = konfor() - once; Object.assign(S, eski); return f; };
+const konforYaz = f => f ? `Konfor ${f > 0 ? "+" : "−"}${Math.abs(f).toLocaleString("tr-TR")}` : "Konfor aynı";
+function kartIc(s, H, secili) {
+  const K = s.kart, yok = !secili && (s.tutar || 0) > H, alt = secili ? "Seçildi ✓" : yok ? `${paraKisa((s.tutar - H) * S.endeks, 10)} eksik` : K.alt || "";
+  return `<span class="fk-ust">${K.sinif ? `<span class="fk-sinif">${K.sinif}</span>` : ""}<span class="fk-ad">${baslikYap(K.ad || s.t)}</span></span>`
+    + `<span class="fk-para"><span class="fk-fiyat">${K.on ? `<em>${K.on}</em> ` : ""}${kartFiyat(K.fiyat)}</span><span class="fk-usd">${usdK(K.fiyat)}</span></span><span class="fk-alt${alt ? "" : " bos"}">${alt || "&nbsp;"}</span>`;
+}
 
 // faiz gelirdir (vadeli ve dolar, bileşik: faiz hesaba eklenir); enflasyonun ve kurun erittiği ayrı, "Enflasyon karşısında"
 const SABIT_KAZANC = ["Kira geliri", "Emekli maaşı", "Vadeli faizi", "Dolar faizi", "Kafe kârı", "Mezun çocuğun desteği"];
@@ -722,7 +921,8 @@ function gorsel(ad, renk, olcek = 3, baslik = "") {
 }
 // küçük çizgi çizimler (varlık kutularında; kullanıcının çizimleri GORSEL'e gelince onlar kullanılır)
 const kucukEv = kira => GORSEL.ev ? gorsel("ev", null, 2, "ev") : `<svg class="kcz" viewBox="0 0 56 44" width="56" height="44" aria-hidden="true"><path d="M6 21 L28 5 L50 21 Z" fill="${kira ? "#fffaf0" : "#b3261e"}" stroke="#1a1a1a" stroke-width="1.6" stroke-linejoin="round" ${kira ? 'stroke-dasharray="4 3"' : ""}/><rect x="11" y="21" width="34" height="19" fill="#fffaf0" stroke="#1a1a1a" stroke-width="1.6" ${kira ? 'stroke-dasharray="4 3"' : ""}/><rect x="23" y="27" width="10" height="13" fill="#1a1a1a"/></svg>`;
-const kucukAraba = seg => denizde(S.yil) ? kucukTekne(seg, RENK[seg] || RENK.orta) : GORSEL.araba ? gorsel("araba", RENK[seg], 2, "araba") : `<svg class="kcz" viewBox="0 0 56 44" width="56" height="44" aria-hidden="true"><path d="M5 32 v-9 l7 -8 h24 l9 8 h6 v9 Z" fill="${RENK[seg] || "#fffaf0"}" stroke="#1a1a1a" stroke-width="1.6" stroke-linejoin="round"/><circle cx="16" cy="33" r="5" fill="#1a1a1a"/><circle cx="41" cy="33" r="5" fill="#1a1a1a"/></svg>`;
+const kucukAraba = seg => { if (denizde(S.yil)) return kucukTekne(seg, RENK[seg] || RENK.orta); if (GORSEL.araba) return gorsel("araba", RENK[seg], 2, "araba");
+  const A = ARABA_CIZ[seg] || ARABA_CIZ.orta, s = 50 / (A.w + 4); return `<svg class="kcz" viewBox="0 0 56 44" width="56" height="44" aria-hidden="true"><g transform="translate(${(3 + 2 * s).toFixed(1)} ${(35 - A.h * s).toFixed(1)}) scale(${s.toFixed(3)})">${arabaSvg(seg, [], 20, false)}</g></svg>`; };
 const kalp = () => `<svg class="spr" width="14" height="12" viewBox="0 0 7 6" shape-rendering="crispEdges"><title>evlendi</title><path d="M1 0h2v1h1V0h2v1h1v2H6v1H5v1H4v1H3V5H2V4H1V3H0V1h1z" fill="#e63946"/></svg>`;
 const RENK = { ben: "#2e8b57", es: "#d4a72c", cocuk: "#4f86e8", damat: "#b07cc6", ucuz: "#b9ae9c", orta: "#2a6fd1", luks: "#b3261e" };
 // Aile sahnesi (v2.9): mahalle çağa göre (dokuz çağ; maket Gorseller/renk_denemesi/cag_yuruyus.html, şablon "Mahalle BG"),
@@ -735,12 +935,16 @@ const CAG_DEFS = "<linearGradient id=\"linear-gradient-1\" x1=\"20\" y1=\"88\" x
 const AILE_W = 278, ZEMIN = 63.5;
 const EVLI_CERCEVE = '<g transform="translate(-280.202 -300.630)"><polyline points="285.977,306.097 296.049,301.781 306.12,306.097" fill="none" stroke="#3a2a18" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="296.049" cy="301.781" r="1.151" fill="#5a4a2a"/><path d="M281.981 307.796 L309.623 307.796 C309.731 307.796 309.818 307.887 309.818 307.999 L309.818 331.714 C309.818 331.826 309.731 331.917 309.623 331.917 L281.981 331.917 C281.874 331.917 281.787 331.826 281.787 331.714 L281.787 307.999 C281.787 307.887 281.874 307.796 281.981 307.796 Z" fill="#f4efe3" stroke="#b9a37c" stroke-width="0.5" stroke-miterlimit="10"/><path d="M296.118 322.055 C283.868 313.633 290.376 306.742 296.118 312.867 C301.861 306.742 308.369 313.633 296.118 322.055 Z" fill="#c23b2a"/><path d="M295.444 319.576 C295.309 322.108 293.147 324.051 290.615 323.916 C288.083 323.781 286.14 321.619 286.275 319.087 C286.41 316.555 288.572 314.612 291.104 314.747 C293.636 314.882 295.579 317.044 295.444 319.576 Z" fill="#1b1b1b"/><path d="M284.465 331.8 L283.94 327.909 C284.072 325.445 286.175 323.555 288.639 323.686 L292.604 323.898 C295.067 324.03 296.958 326.133 296.826 328.597 L296.193 330.514 Z" fill="#1b1b1b"/><g><path d="M303.192 324.818 C305.657 324.739 307.721 326.673 307.801 329.139 L307.175 333.035 L295.409 331.651 L294.903 329.556 C294.823 327.09 296.757 325.026 299.223 324.947 L300.143 324.917 C300.487 324.987 300.845 325.018 301.211 325.007 C301.578 324.995 301.933 324.94 302.272 324.848 Z" fill="#1b1b1b"/><path d="M303.518 320.858 C303.942 320.841 304.293 321.048 304.304 321.32 C304.315 321.592 303.981 321.826 303.558 321.843 C303.211 321.857 302.912 321.721 302.81 321.521 C302.817 321.511 302.824 321.5 302.831 321.489 L302.795 321.49 L302.795 321.49 C302.782 321.456 302.774 321.419 302.772 321.382 C302.761 321.11 303.095 320.875 303.518 320.858 Z" fill="#96584a"/><path d="M297.499 321.1 C297.922 321.083 298.274 321.29 298.285 321.562 C298.286 321.6 298.281 321.637 298.27 321.672 L298.27 321.672 L298.234 321.674 C298.242 321.684 298.25 321.694 298.258 321.704 C298.172 321.911 297.885 322.071 297.538 322.085 C297.115 322.102 296.763 321.896 296.752 321.624 C296.741 321.352 297.075 321.117 297.499 321.1 Z" fill="#96584a"/><path d="M298.27 321.672 L302.795 321.49 C302.8 321.501 302.804 321.511 302.81 321.521 C301.376 323.656 299.859 323.717 298.258 321.704 C298.263 321.694 298.267 321.683 298.27 321.672 Z" fill="#ecdcca"/><path d="M302.795 321.49 L302.831 321.489 C302.824 321.5 302.817 321.511 302.81 321.521 C302.804 321.511 302.8 321.501 302.795 321.49 Z" fill="#e9a590"/><path d="M298.234 321.674 L298.27 321.672 C298.267 321.683 298.263 321.694 298.258 321.704 C298.25 321.694 298.242 321.684 298.234 321.674 Z" fill="#e9a590"/><path d="M301.097 319.729 C301.696 318.892 302.441 318.862 303.105 319.649 C303.212 319.776 303.196 319.966 303.069 320.073 C302.942 320.18 302.752 320.164 302.645 320.037 C302.441 319.796 302.254 319.676 302.101 319.682 C301.947 319.688 301.771 319.823 301.587 320.08 C301.491 320.215 301.302 320.246 301.167 320.149 C301.032 320.053 301.001 319.864 301.097 319.729 Z" fill="#ecdcca"/><path d="M297.814 319.861 C298.413 319.024 299.157 318.994 299.821 319.78 C299.928 319.908 299.912 320.097 299.785 320.205 C299.658 320.312 299.468 320.296 299.361 320.169 C299.157 319.928 298.971 319.808 298.817 319.814 C298.664 319.82 298.487 319.955 298.304 320.211 C298.207 320.347 298.019 320.378 297.884 320.281 C297.748 320.184 297.717 319.996 297.814 319.861 Z" fill="#ecdcca"/><path d="M300.915 315.829 C303.449 315.747 305.57 317.735 305.652 320.27 C305.722 322.437 304.277 324.303 302.272 324.848 L302.272 324.848 C301.933 324.94 301.578 324.995 301.211 325.007 C300.845 325.018 300.487 324.987 300.143 324.917 C298.107 324.502 296.545 322.734 296.474 320.566 C296.392 318.032 298.38 315.911 300.915 315.829 Z" fill="#1b1b1b"/></g><path d="M280.202 306.454 C280.202 306.266 280.355 306.113 280.543 306.113 L311.442 306.113 C311.631 306.113 311.784 306.266 311.784 306.454 L311.784 332.659 C311.784 332.847 311.631 333 311.442 333 L280.543 333 C280.355 333 280.202 332.847 280.202 332.659 Z M283.882 309.622 C283.787 309.622 283.711 309.698 283.711 309.793 L283.711 329.32 C283.711 329.414 283.787 329.491 283.882 329.491 L308.104 329.491 C308.198 329.491 308.275 329.414 308.275 329.32 L308.275 309.793 C308.275 309.698 308.198 309.622 308.104 309.622 Z" fill="#f4efe3" stroke="#b9a37c" stroke-width="0.5" stroke-miterlimit="10"/></g>';
 let aileUye = [], aileArabali = false, aileDeniz = 0, aileSon = null, aileDt = 0, aileCizilen = "";
+function aileUyeleri() {
+  const L = [{ ad: S.ad || "Sen", g: S.yas >= 70 ? .95 : 1, sen: true, yasli: S.yas >= 70 }];
+  if (S.es) L.push({ ad: S.esAd ? tamAd(S.esAd) : "Eşin", g: S.yas + S.esFark >= 70 ? .95 : 1, yasli: S.yas + S.esFark >= 70 });
+  S.cocuklar.forEach((c, i) => { const y = S.yil - c; if (y < 0 || S.ayrilan[c]) return;
+    L.push({ ad: S.cocukAd[i] ? tamAd(S.cocukAd[i]) : `Çocuk ${i + 1}`, g: y < 6 ? .5 : y < 13 ? .66 : y < 22 ? .86 : 1, cocuk: y < 13 }); });
+  return L;
+}
 function aileSahnesi() {
   const cag = CAG_YIL.findIndex(y => S.yil < y);
-  aileUye = [{ ad: S.ad || "Sen", g: S.yas >= 70 ? .95 : 1, sen: true, yasli: S.yas >= 70 }];
-  if (S.es) aileUye.push({ ad: S.esAd ? tamAd(S.esAd) : "Eşin", g: S.yas + S.esFark >= 70 ? .95 : 1, yasli: S.yas + S.esFark >= 70 });
-  S.cocuklar.forEach((c, i) => { const y = S.yil - c; if (y < 0 || S.ayrilan[c]) return;
-    aileUye.push({ ad: S.cocukAd[i] ? tamAd(S.cocukAd[i]) : `Çocuk ${i + 1}`, g: y < 6 ? .5 : y < 13 ? .66 : y < 22 ? .86 : 1, cocuk: y < 13 }); });
+  aileUye = aileUyeleri();
   aileArabali = !!S.araba; aileDeniz = denizde(S.yil) ? denizY(S.yil) : 0;
   aileUye.forEach((u, i) => { u.fps = u.yasli ? 7 : u.cocuk ? 13 : 8; u.faz = (i * 3) % 8; });
   const evIk = (i, renk) => `<path transform="translate(${6 + i * 11} 5)" d="M0 4 L4.5 0 L9 4 V9 H0 Z M3.4 9 V6 H5.6 V9" fill="${renk}" stroke="#fffaf0" stroke-width=".6"/>`;
@@ -772,18 +976,27 @@ function yuruyen(x, g, n, renk, acik, yasli) {
   return `<g stroke-width="${s.toFixed(2)}" stroke-linecap="round" stroke-linejoin="round" fill="none">${bacak(f + Math.PI, acik)}${kol(f + Math.PI, acik)}${baston}<path d="M${x.toFixed(1)} ${hy.toFixed(1)} L${sx.toFixed(1)} ${sy.toFixed(1)}" stroke="${renk}"/>${bacak(f, renk)}${kol(f, renk)}${bas}</g>`;
 }
 // Araba: aile biner, tekerlek döner; camlarda baş siluetleri, sen önde kırmızı.
-// v3.20: araba sınıfına göre (VC "Arabalar · 3 klasman", bob.ai): ucuz kutu sedan, orta hatchback, lüks uzun sedan; renk sınıfın rengi (RENK)
-const ARABA_CIZ = {"ucuz":{"w":58.0,"h":25.0,"govde":"M0 20 L0 10 L12 10 L16 0 L40 0 L45 10 L58 10 L58 20 Z","cam":"M15.4 8.4 L18.2 1.6 L27 1.6 L27 8.4 Z M29 8.4 L29 1.6 L38.8 1.6 L42 8.4 Z","krom":null,"teker":[[11.0,20.0,5.0],[47.0,20.0,5.0]],"cam0":15.4,"cam1":42.0,"camUst":1.6,"camAlt":8.4},"orta":{"w":63.0,"h":30.0,"govde":"M0 25 L0 13 C0 10.333 1 8 3 6 L7 1 C7.667 0.333 9 0 11 0 L36 0 C38 0 39.667 0.667 41 2 L49 9 L59 11 C61.667 11.533 63 13.2 63 16 L63 25 Z","cam":"M4.6 9 L8.6 2 L21.6 2 L21.6 9 Z M23.6 9 L23.6 2 L36.2 2 C37.4 2 38.467 2.467 39.4 3.4 L44.6 9 Z","krom":null,"teker":[[12.0,24.5,5.5],[51.0,24.5,5.5]],"cam0":4.6,"cam1":44.6,"camUst":2.0,"camAlt":9.0},"luks":{"w":77.0,"h":26.0,"govde":"M0 20 L0 14 C0 12 1 10.833 3 10.5 L17 9 L26 1 C27.333 0.333 29 0 31 0 L49 0 C51 0 52.667 0.5 54 1.5 L61 8.5 L74 10 C76 10.333 77 11.667 77 14 L77 20 Z","cam":"M20.6 7.8 L27.4 2.2 C28.2 1.8 29.2 1.6 30.4 1.6 L38.6 1.6 L38.6 7.8 Z M40.6 7.8 L40.6 1.6 L48.8 1.6 C50.267 1.6 51.467 2 52.4 2.8 L57.6 7.8 Z","krom":[4.0,14.8,73.0],"teker":[[15.0,20.5,5.5],[63.0,20.5,5.5]],"cam0":20.6,"cam1":57.6,"camUst":1.6,"camAlt":7.8}};
-function arabali(n) {
-  const A = ARABA_CIZ[S.araba] || ARABA_CIZ.orta, s = 0.72, x = 40, y = 64.1 - A.h * s, a = n * 24;
-  const teker = ([cx, cy, rr]) => `<g transform="rotate(${a} ${cx} ${cy})"><circle cx="${cx}" cy="${cy}" r="${rr}" fill="#1e1a14"/><path d="M${cx - rr * .62} ${cy} H${cx + rr * .62} M${cx} ${cy - rr * .62} V${cy + rr * .62}" stroke="#9e9478" stroke-width="1"/></g>`;
-  const uye = aileUye.slice(0, 4), ad = (A.cam1 - A.cam0) / (uye.length + 1);
-  const baslar = uye.map((u, i) => `<circle cx="${(A.cam1 - ad * (i + 1)).toFixed(1)}" cy="${(A.camUst + (A.camAlt - A.camUst) * .62).toFixed(1)}" r="${((u.cocuk ? 1.6 : 2.1) / s).toFixed(2)}" fill="${u.sen ? "#c23b2a" : "#1e1a14"}"/>`).join("");
-  return `<g transform="translate(${x} ${y.toFixed(2)}) scale(${s})"><path d="${A.govde}" fill="${RENK[S.araba] || "#c23b2a"}" stroke="#1e1a14" stroke-width="1.2" stroke-linejoin="round"/>`
-    + `<path d="${A.cam}" fill="#dfe8ea" stroke="#1e1a14" stroke-width=".7"/>${baslar}`
-    + (A.krom ? `<line x1="${A.krom[0]}" y1="${A.krom[1]}" x2="${A.krom[2]}" y2="${A.krom[1]}" stroke="#d9dcdc" stroke-width="1.4" stroke-linecap="round"/>` : "")
-    + A.teker.map(teker).join("") + `</g>`;
+// Araba sınıfına göre: ucuz sedan, orta hatchback, lüks uzun sedan; renk sınıfın rengi (RENK). Burun sağda: önde sarı far ve huzmesi, arkada kırmızı stop.
+// Yer çizgisi y = h; kafa: baş siluetlerinin [ilk x, son x, y] yeri; far: huzmenin başı; ek: far, stop, ayna, kapı kolu, tampon.
+const ARABA_CIZ = {
+  ucuz: { w: 62, h: 26, kafa: [15, 39.5, 6.2], far: [61, 14.4], teker: [[13, 21, 5], [48, 21, 5]],
+    govde: "M.8 21V12.4Q.8 10 3 9.8L11.5 9.2 16.6 1.4Q17.2.6 18.4.6H32.6Q33.8.6 34.6 1.4L42.6 9.2 58.6 11Q61.2 11.4 61.2 13.8V21Z", cam: "M14.8 8.8 18.6 2.6H25.4V8.8ZM27.2 8.8V2.6H32.6L39 8.8Z",
+    ek: r => `<rect x="56.4" y="12.4" width="4.6" height="4" rx=".8" fill="#ffd447" stroke-width=".8"/><rect x=".9" y="12.2" width="3" height="4.4" rx=".6" fill="#e0261b" stroke-width=".6"/><path d="M-1.4 18.6H6M55.5 18.6H63" stroke="#8f8a7c" stroke-width="2" stroke-linecap="round"/><path d="M42.6 9.4v-2.6h2.6v2.2" fill="${r}" stroke-width=".7"/><path d="M27.8 13H31"/>` },
+  orta: { w: 60, h: 30, kafa: [6, 38.5, 6.6], far: [59.4, 16.2], teker: [[12, 24.5, 5.5], [47, 24.5, 5.5]],
+    govde: "M.8 25V12Q.8 9.4 2.4 7L6 1.9Q7 .6 8.8.6H28.6Q31 .6 32.8 2.2L41.6 10 55 12.4Q59.4 13.2 59.4 17.4V25Z", cam: "M5.4 9.8 9 3.4Q9.4 2.8 10.4 2.8H18.6V9.8ZM20.6 9.8V2.8H28.4Q30 2.8 31.4 4L38 9.8Z",
+    ek: r => `<path d="M50.6 13.2 57.4 14.6Q59.2 15.2 59.2 17.6L53.4 16.8Z" fill="#ffd447" stroke-width=".8"/><path d="M1 9.6H4V16.4H1Z" fill="#e0261b" stroke-width=".6"/><path d="M41.4 10.4v-2.8h2.8v2.6" fill="${r}" stroke-width=".7"/><path d="M21.6 14H25"/><path d="M53 21.6H59" stroke-width="1.6"/>` },
+  luks: { w: 84, h: 26, kafa: [17, 49, 6], far: [83, 14.2], teker: [[15.5, 20.5, 5.5], [66.5, 20.5, 5.5]],
+    govde: "M.8 20.5V13.4Q.8 10.6 3.6 10.2L11.6 8.8 21 1.7Q22.6.6 25 .6H38Q40.8.6 42.8 2L53 9.2 77 11Q83.2 11.6 83.2 15.6V20.5Z", cam: "M16 8.5 23.2 3Q24.2 2.3 25.6 2.3H32V8.5ZM34 8.5V2.3H38Q39.8 2.3 41.2 3.3L48.6 8.5Z",
+    ek: r => `<path d="M73.6 12 80.6 12.8Q82.6 13.2 82.8 15L75.6 14.6Z" fill="#ffd447" stroke-width=".7"/><path d="M1 11.6 9 11.2 8 13.6H1Z" fill="#e0261b" stroke-width=".6"/><path d="M12 15.2H71" stroke="#e6e6e2" stroke-width="1.3" stroke-linecap="round"/><path d="M52.4 9.4v-2.4h2.8v2.4" fill="${r}" stroke-width=".7"/><path d="M76 17.8H82.8" stroke="#e6e6e2" stroke-width="1.4"/>` }
+};
+function arabaSvg(seg, uyeler, aci, isik = true) {
+  const A = ARABA_CIZ[seg] || ARABA_CIZ.orta, r = RENK[seg] || RENK.orta, [k0, k1, ky] = A.kafa, uye = uyeler.slice(0, 4), ad = (k1 - k0) / (uye.length + 1), [fx, fy] = A.far;
+  const huzme = isik ? [6, 11, 16].map(b => `<path d="M${fx} ${fy - 1.5}L${fx + b} ${(fy - 1.5 - b * .13).toFixed(1)}Q${fx + b + 1.6} ${(fy + b * .13).toFixed(1)} ${fx + b} ${(fy + 1.6 + b * .34).toFixed(1)}L${fx} ${fy + 1.6}Z" fill="#ffe27a" opacity=".34" stroke="none"/>`).join("") : "";
+  const baslar = uye.map((u, i) => `<circle cx="${(k1 - ad * (i + 1)).toFixed(1)}" cy="${ky}" r="${u.cocuk ? 2.2 : 2.9}" fill="${u.sen ? "#c23b2a" : "#1e1a14"}" stroke="none"/>`).join("");
+  const teker = A.teker.map(([x, y, q]) => `<g transform="rotate(${aci} ${x} ${y})"><circle cx="${x}" cy="${y}" r="${q}" fill="#1e1a14" stroke="none"/><circle cx="${x}" cy="${y}" r="${q / 2}" fill="#cfc6ab" stroke="none"/><path d="M${x - q / 2} ${y}H${x + q / 2}M${x} ${y - q / 2}V${y + q / 2}" stroke-width=".9"/></g>`).join("");
+  return `<g stroke="#1e1a14" stroke-width="1" stroke-linejoin="round" fill="none">${huzme}<path d="${A.govde}" fill="${r}" stroke-width="1.3"/><path d="${A.cam}" fill="#dfe8ea" stroke-width=".7"/>${baslar}${A.ek(r)}${teker}</g>`;
 }
+const arabali = (n, seg = S.araba, uyeler = aileUye) => `<g transform="translate(40 ${(64.1 - (ARABA_CIZ[seg] || ARABA_CIZ.orta).h * .72).toFixed(2)}) scale(.72)">${arabaSvg(seg, uyeler, n * 24)}</g>`;
 function aileKare(t) {
   requestAnimationFrame(aileKare);
   const g = $("yurur"); if (!g || document.hidden) { aileSon = null; return; }
@@ -799,7 +1012,7 @@ function aileKare(t) {
     const n = Math.floor(aileDt * 8), s = .82, T = TEKNE_CIZ[S.araba] || TEKNE_CIZ.orta, sal = Math.sin(aileDt * 1.9);
     const son = aileArabali ? 40 + T.w * s + 16 : 30 + aileUye.length * 17;
     if (String(n) !== aileCizilen) { aileCizilen = String(n);
-      g.innerHTML = aileArabali ? `<g transform="translate(40 ${(aileDeniz + .8).toFixed(1)}) scale(${s})">${tekneSvg(S.araba, RENK[S.araba] || RENK.orta, aileUye, n % 15)}</g>`
+      g.innerHTML = aileArabali ? `<g transform="translate(40 ${(aileDeniz + .8).toFixed(1)}) scale(${s})">${tekneSvg(S.araba, RENK[S.araba] || RENK.orta, aileUye, n % 15, true)}</g>`
         : aileUye.map((u, i) => simitli(24 + i * 17, u.g, (n + i * 3) % 8, u.sen ? "#c23b2a" : "#1e1a14", aileDeniz)).join(""); }
     g.setAttribute("transform", aileArabali ? `translate(0 ${(sal * .5).toFixed(2)}) rotate(${(sal * .8).toFixed(2)} ${40 + T.w * s / 2} ${aileDeniz.toFixed(1)})` : "");
     const yz = $("yuzer"); if (yz) yz.innerHTML = S.hayvan ? denizHayvan(S.hayvan.k, son, aileDt, aileDeniz) : "";
@@ -826,7 +1039,7 @@ function bitisYasi() {
 function cetvel() {
   if (document.body.classList.contains("sahne")) return cetvelSahne();
   const H = S.hedef, yuzde = a => Math.min(100, Math.max(0, (a - 18) / (H - 18) * 100)), b = bitisYasi();   // cetvel 18'den tahmin edilen yaşa (S.hedef)
-  const risk = b !== null && b < H, sonda = !risk && yuzde(S.yas) >= 63;   // sona yaklaşınca "H ✓" yaş etiketine katılır, üst üste binmesin
+  const risk = b !== null && b < H, sonda = !risk && yuzde(S.yas) >= 60;   // sona yaklaşınca "H ✓" yaş etiketine katılır, üst üste binmesin
   $("cetvel").style.setProperty("--on", 1000 / (H - 18) + "%");   // her 10 yaşa bir çentik
   $("cetvel").innerHTML = `<span class="ad">Yaş cetveli</span><div class="ct-bar" title="${risk ? `Geçen yılın harcama hızıyla paran ${b} yaşında biter (tahmin)` : `Geçen yılın hızıyla paran ${H} yaşına yetiyor (tahmin)`}">`
     + `<div class="ct-dolu" style="width:${yuzde(S.yas)}%"></div>${risk ? `<div class="ct-risk" style="left:${yuzde(b)}%"></div>` : ""}`
@@ -834,8 +1047,11 @@ function cetvel() {
     + (risk ? (b > S.yas ? `<span class="ct-bit" style="left:${Math.max(Math.min(yuzde(b), 80), Math.min(yuzde(S.yas), 72) + 16)}%">para biter: ${b}</span>` : "") : sonda ? "" : `<span class="ct-ucu">${H} ✓</span>`) + `</div>`;
   // dar ekranda "para biter" yaş etiketine binerse önce sağ uca yaslanır, yine binerse yaş etiketine katılır
   const sen = $("cetvel").querySelector(".ct-sen"), bit = $("cetvel").querySelector(".ct-bit"), binme = () => bit.getBoundingClientRect().left < sen.getBoundingClientRect().right + 4;
-  if (sen && bit && binme()) { bit.style.left = "auto"; bit.style.right = "4px";
-    if (binme()) { bit.remove(); sen.textContent += ` · biter: ${b}`; } }
+  const sigdir = (e, bosluk) => { if (e.offsetLeft + e.offsetWidth > e.parentNode.clientWidth - bosluk) { e.style.left = "auto"; e.style.right = bosluk + "px"; } };   // etiket sağdan kesilmesin
+  sigdir(sen, 3); if (!bit) return;
+  sigdir(bit, 4); if (!binme()) return;
+  bit.style.left = "auto"; bit.style.right = "4px";
+  if (binme()) { bit.remove(); sen.textContent += ` · biter: ${b}`; sigdir(sen, 3); }
 }
 
 // v3.0 Sahne: ömür cetveli şablondaki gibi (yarık 180-1196, 18'den hedef yaşa; dişli yaşla ilerler, "para biter" kırmızı ibre, hedef yeşil lamba)
@@ -853,20 +1069,32 @@ function cetvelSahne() {
     if (ana && a > 18 && a < H && Math.abs(X(a) - etX) > 40 && !(risk && b > S.yas && Math.abs(X(a) - X(b)) < 8)) c += `<text x="${x}" y="214" text-anchor="middle" font-size="10" font-weight="700" fill="#5a4f3c">${a}</text>`; }
   c += `<text x="${x1}" y="214" text-anchor="middle" font-size="10" font-weight="700" fill="#5a4f3c">${H}</text>`;
   const xRaySol = 171.5;
-  c += `<rect x="${xRaySol}" y="191.95" width="${Math.max(4, xs - xRaySol).toFixed(1)}" height="3" rx="1.5" fill="#c9a24a" opacity=".85"/>`;
+  c += `<rect class="ct-dolu" x="${xRaySol}" y="191.95" width="${Math.max(4, xs - xRaySol).toFixed(1)}" height="3" rx="1.5" fill="#c9a24a" opacity=".85"/>`;
   if (risk) c += `<rect x="${X(b).toFixed(1)}" y="190.9" width="${(x1 - X(b)).toFixed(1)}" height="4.2" fill="#b5452e" opacity=".38"/>`;
   const bitti = risk && b <= S.yas;
   const etiket = `yaşın ${S.yas}${bitti ? " · para bitti" : ""}`, ew = 12 + etiket.length * 5.6;
-  c += `<g class="ip"><title>${risk ? `Geçen yılın harcama hızıyla paran ${b} yaşında biter (tahmin)` : `Geçen yılın hızıyla paran ${H} yaşına yetiyor (tahmin)`}</title>`
+  c += `<g class="ip ct-im"><title>${risk ? `Geçen yılın harcama hızıyla paran ${b} yaşında biter (tahmin)` : `Geçen yılın hızıyla paran ${H} yaşına yetiyor (tahmin)`}</title>`
     + `<defs><linearGradient id="cetvelOk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1d58a"/><stop offset=".55" stop-color="#c9a24a"/><stop offset="1" stop-color="#8a6527"/></linearGradient><filter id="cetvelGolge" x="-60%" y="-60%" width="220%" height="220%"><feDropShadow dx="1" dy="1.6" stdDeviation="1.1" flood-color="#000" flood-opacity=".45"/></filter></defs>`
     + `<g filter="url(#cetvelGolge)"><path d="M${(xs - 5.8).toFixed(1)} 176.5 H${(xs + 5.8).toFixed(1)} L${xs.toFixed(1)} 192.5 Z" fill="url(#cetvelOk)" stroke="#6e5426" stroke-width=".7" stroke-linejoin="round"/><path d="M${(xs - 3.6).toFixed(1)} 178.4 H${(xs + 3.6).toFixed(1)}" stroke="#fff6d8" stroke-width=".8" opacity=".7"/></g>`   // v3.16: çark yerine pirinç üçgen (maket 1, %80)
     + `<rect x="${(etX - ew / 2).toFixed(1)}" y="202" width="${ew.toFixed(1)}" height="13" rx="2" fill="#263832"/><text x="${etX.toFixed(1)}" y="212.5" text-anchor="middle" font-size="10" font-weight="700" fill="#e6e0cc">${etiket}</text></g>`;
   if (risk && !bitti) { const xb = X(b), sag = xb + 92 > x1 - 20;
-    c += `<g class="ip"><title>Geçen yılın harcama hızıyla paran ${b} yaşında biter (tahmin)</title><line x1="${xb.toFixed(1)}" x2="${xb.toFixed(1)}" y1="180" y2="199" stroke="#b5452e" stroke-width="2"/><polygon points="${(xb - 5).toFixed(1)},178 ${(xb + 5).toFixed(1)},178 ${xb.toFixed(1)},185" fill="#b5452e"/>`
+    c += `<g class="ip ct-biter" data-x="${xb}"><title>Geçen yılın harcama hızıyla paran ${b} yaşında biter (tahmin)</title><line x1="${xb.toFixed(1)}" x2="${xb.toFixed(1)}" y1="180" y2="199" stroke="#b5452e" stroke-width="2"/><polygon points="${(xb - 5).toFixed(1)},178 ${(xb + 5).toFixed(1)},178 ${xb.toFixed(1)},185" fill="#b5452e"/>`
       + `<text x="${(sag ? xb - 8 : xb + 8).toFixed(1)}" y="187" ${sag ? 'text-anchor="end" ' : ""}font-size="12" font-weight="700" fill="#b5452e">para biter ${b}</text></g>`; }
   c += `<g class="ip"><title>Hedef: ${H} yaş (oyunun başındaki tahminin)</title><circle cx="${x1}" cy="193" r="10" fill="${risk ? "#e3a23b" : "#7fbf6a"}" opacity=".25"/><circle cx="${x1}" cy="193" r="5.6" fill="#1b1f1d" stroke="#6b706b" stroke-width=".6"/><circle cx="${x1}" cy="193" r="4" fill="${risk ? "#e3a23b" : "#5fae4a"}"/><circle cx="1194.8" cy="191.6" r="1.1" fill="#fff" opacity=".8"/>`
     + `<text x="1208" y="197" font-size="12" font-weight="700" fill="#3d6b2f">Hedef</text></g>`;
   $("cetvel").innerHTML = `<svg class="ctS" viewBox="0 0 1280 800" font-family="'Atkinson Hyperlegible Next', sans-serif"><defs><linearGradient id="sahneDisli" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9b46c"/><stop offset="1" stop-color="#8a6527"/></linearGradient><linearGradient id="mkRay" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a6527"/><stop offset=".7" stop-color="#e2bd68"/><stop offset="1" stop-color="#fff1c4"/></linearGradient></defs><g transform="translate(0 ${GOSTERGE_DY})">${c}</g></svg>`;
+  // "para biter" oku eski yerinden yenisine kayar; araya yeni çizim girerse kaldığı yerden sürer
+  const be = $("cetvel").querySelector(".ct-biter"), bx = be ? +be.dataset.x : null, simdi = performance.now();
+  if (bx !== biterYol.x) biterYol = { x: bx, once: biterYol.x, t: simdi };
+  if (be && biterYol.once !== null && simdi - biterYol.t < 900 && !window.ANIM_YOK && !matchMedia("(prefers-reduced-motion: reduce)").matches)
+    be.animate([{ transform: `translateX(${biterYol.once - bx}px)` }, { transform: "none" }], { duration: 900, easing: "cubic-bezier(.3, 0, .2, 1)" }).currentTime = simdi - biterYol.t;
+}
+let biterYol = { x: null, once: null, t: 0 };
+// yıl akarken imleç bir sonraki yaşa kayar (k: yılın geçen kısmı, 0-1)
+function cetvelKay(k) {
+  const im = $("cetvel").querySelector(".ct-im, .ct-sen"), dolu = $("cetvel").querySelector(".ct-dolu"), y = (S.yas - 18 + k) / (S.hedef - 18); if (!im || !dolu) return;
+  if (im.classList.contains("ct-im")) { const x = 1016 * k / (S.hedef - 18); im.style.transform = `translateX(${x}px)`; dolu.setAttribute("width", 8.5 + 1016 * y); }
+  else { dolu.style.width = y * 100 + "%"; if (im.style.right === "") im.style.left = Math.min(y * 100, 72) + "%"; }
 }
 // v3.0 Sahne: başlıklardaki lambalar (Zorunlu Soru sarı: zorunlu soru penceresi açık ya da sırada; Kriz Yılı kırmızı: kriz; Zarardasın kırmızı: geçen yıl gider gelirden çok) ve 6 gösterge kadran ibresi
 let sahneKar = 0, zorunluBekliyor = false;
@@ -874,23 +1102,17 @@ const GOSTERGE_DY = -4, ORTA_DY = -9;   // v3.49: Göstergeler panosunun ve orta
 function lambalar(kar) {
   if (kar !== undefined) sahneKar = kar;
   const lamba = (x, renk, yanik) => yanik ? `<circle cx="${x}" cy="${265.5 + ORTA_DY}" r="10" fill="${renk}" opacity=".28"/><circle cx="${x}" cy="${265.5 + ORTA_DY}" r="4.1" fill="${renk}"/><circle cx="${x - 1.3}" cy="${264.1 + ORTA_DY}" r="1.1" fill="#fff" opacity=".85"/>` : "";
-  const ibre = (cx, cy, deg) => {
-    const a = Math.max(-72, Math.min(72, deg || 0)) * Math.PI / 180;
-    const x2 = (cx + 10.6 * Math.sin(a)).toFixed(2), y2 = (cy - 10.6 * Math.cos(a)).toFixed(2);
-    return `<line x1="${cx}" y1="${cy}" x2="${x2}" y2="${y2}" stroke="#2b2a26" stroke-width="1.7" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="1.8" fill="#2b2a26"/>`;
-  };
+  // ibreler bir kez çizilir; yeni değere yaylanarak döner, arada hafifçe titrer (stil: .ibre)
+  const iy = 145 + GOSTERGE_DY;
+  if (!$("ibreG")) $("sahneUst").innerHTML = `<g id="lambaG"></g><g id="ibreG">${[182, 358, 534, 710, 886, 1062].map((x, i) => `<g class="ibre" style="transform-origin:${x}px ${iy}px;--s:${(4.3 + i * .7 % 2.3).toFixed(1)}s;--g:${-1.3 * i}s"><line x1="${x}" y1="${iy}" x2="${x}" y2="${iy - 10.6}" stroke="#2b2a26" stroke-width="1.7" stroke-linecap="round"/><circle cx="${x}" cy="${iy}" r="1.8" fill="#2b2a26"/></g>`).join("")}</g>`;
   const dAsg = S.asgReelOnce != null && S.asgReelOnce > 0 ? asgariReel(S.yil) / S.asgReelOnce - 1 : 0;
   const dEnf = S.enfOnce != null ? S.eko.enf - S.enfOnce : 0;
   const dFaiz = S.faizOnce != null ? S.eko.faiz - S.faizOnce : 0;
   const dReel = S.reelOnce != null ? reel() - S.reelOnce : 0;
-  $("sahneUst").innerHTML = lamba(319, "#e3a23b", zorunluBekliyor)
-    + lamba(905, "#e62a17", !!(S.gecmis && krizde())) + lamba(1243, "#e62a17", S.gecmis && S.gecmis.length > 0 && sahneKar < 0)
-    + ibre(182, 145 + GOSTERGE_DY, (S.kurArtis || 0) * 140)
-    + ibre(358, 145 + GOSTERGE_DY, (S.altinArtis || 0) * 140)
-    + ibre(534, 145 + GOSTERGE_DY, dAsg * 450)
-    + ibre(710, 145 + GOSTERGE_DY, dEnf * 260)
-    + ibre(886, 145 + GOSTERGE_DY, dFaiz * 260)
-    + ibre(1062, 145 + GOSTERGE_DY, dReel * 260);
+  $("lambaG").innerHTML = lamba(319, "#e3a23b", zorunluBekliyor)
+    + lamba(905, "#e62a17", !!(S.gecmis && krizde())) + lamba(1243, "#e62a17", S.gecmis && S.gecmis.length > 0 && sahneKar < 0);
+  [(S.kurArtis || 0) * 140, (S.altinArtis || 0) * 140, dAsg * 450, dEnf * 260, dFaiz * 260, dReel * 260]
+    .forEach((a, i) => { $("ibreG").children[i].style.transform = `rotate(${Math.max(-72, Math.min(72, a || 0)).toFixed(1)}deg)`; });
 }
 // v3.0 Sahne: yüzeyi ekrana sığdırır; geniş ve yatay ekranda açılır, dar ya da dik ekranda eski düzen
 function sahneOlcek() {
@@ -954,6 +1176,8 @@ function postaAc() {
   $("mailBox").classList.add("open");
 }
 $("mailBtn").onclick = () => { sesCal("arsiv_ac"); postaAc(); };
+$("mailList").addEventListener("click", e => { const b = e.target.closest(".raporAc"); if (b) raporAc(S.raporlar[b.dataset.yil]); });
+$("raporKose").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.yil) raporAc(S.raporlar[b.dataset.yil]); else raporAyar(!raporIster()); });
 $("mailFilt").onclick = e => { const b = e.target.closest("button"); if (b) { S.postaFiltre = b.dataset.f; postaAc(); b.focus(); } };
 function yilListesi(tur, e0) {                 // yıl sonu: gelir ya da harcama kalemleri, o yılın parasıyla
   const L = Object.entries(S.buYil).filter(([k, v]) => !ENF.includes(k) && (tur === "gelir" ? v > 0 : v < 0)).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]));
@@ -994,7 +1218,7 @@ document.addEventListener("keydown", e => { if ((e.key === "f" || e.key === "F")
 window.addEventListener("beforeunload", e => { if (S.ad && !S.bitti && !$("start")) { e.preventDefault(); e.returnValue = ""; } });
 let popGeri = null;   // pencere açılmadan önce odaktaki öğe: KAPAT ile odak oraya döner
 function popup(baslik, metin, dugme = "TAMAM", is = null) { const alt = document.querySelector("#popup .mkAlt"); if (alt) { alt.before($("popOk")); alt.remove(); }   // v3.51: önceki pencerenin alt sırası
-  const fl = document.querySelector("#popup .film"); if (fl) { fl.before($("popOk")); fl.remove(); } document.querySelectorAll("#popup .card > .opt.ikinci").forEach(x => x.remove()); if ($("app").contains(document.activeElement)) popGeri = document.activeElement; const pi = $("popIptal"); if (pi) pi.remove(); delete $("popup").dataset.disKapat; const kart_ = document.querySelector("#popup .card"); kart_.classList.remove("ozel", "v5", "gzt", "acil-gzt", "son", "mirasKart", "mirasVeraset", "karar1c", "varlik-kasa", "genis-bilgi", "v6-genis", "v6-orta"); kart_.classList.add("v5"); delete kart_.dataset.donem; $("popT").textContent = baslikYap(baslik); $("popM").innerHTML = metin; $("popM").classList.toggle("uzun", metin.replace(/<[^>]+>/g, "").length > 140); $("popOk").textContent = dugme; $("popOk").disabled = false; $("popOk").hidden = false; popIs = is; $("popup").classList.add("open"); $("popOk").focus(); sesCal("pencere"); }
+  const fl = document.querySelector("#popup .film"); if (fl) { fl.before($("popOk")); fl.remove(); } document.querySelectorAll("#popup .card > .opt.ikinci").forEach(x => x.remove()); if (document.activeElement.closest("#app, #bitis")) popGeri = document.activeElement; const pi = $("popIptal"); if (pi) pi.remove(); delete $("popup").dataset.disKapat; const kart_ = document.querySelector("#popup .card"); kart_.classList.remove("ozel", "v5", "gzt", "acil-gzt", "son", "mirasKart", "vezne", "karar1c", "varlik-kasa", "genis-bilgi", "v6-genis", "v6-orta"); kart_.classList.add("v5"); delete kart_.dataset.donem; $("popT").textContent = baslikYap(baslik); $("popM").innerHTML = metin; $("popM").classList.toggle("uzun", metin.replace(/<[^>]+>/g, "").length > 140); $("popOk").textContent = dugme; $("popOk").disabled = false; $("popOk").hidden = false; popIs = is; $("popup").classList.add("open"); $("popOk").focus({ preventScroll: true }); kart_.scrollTop = 0; sesCal("pencere"); }
 $("popOk").onclick = () => { if (popIs) return popIs(); $("popup").classList.remove("open"); if (popSonra) { const f = popSonra; popSonra = null; return f(); } setTimeout(() => $("go").focus()); };
 $("mailClose").onclick = () => { sesCal("arsiv_kapa"); $("mailBox").classList.remove("open"); };
 $("popup").addEventListener("click", e => { if (e.target.id === "yeniHayvan") { $("popOk").click(); yeniHayvanAc(); } });   // hayvan öldü: sahiplen penceresi hemen açılır
@@ -1010,7 +1234,7 @@ function yeniHayvanAc() {
 }
 // pencere ya da Arşiv açıkken arkadaki ekran kilitli: Tab oraya geçemez, tıklanmaz (inert); pencere Arşiv'in de önündedir
 new MutationObserver(() => { const pop = $("popup").classList.contains("open"), ars = $("mailBox").classList.contains("open");
-  $("app").inert = pop || ars; $("mailBox").inert = pop; }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ["class"] });
+  $("app").inert = pop || ars || !!$("tanitim") || !!$("yilSonu"); $("mailBox").inert = pop; }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ["class"] });
 $("mailBox").onclick = e => { if (e.target.id === "mailBox") { sesCal("arsiv_kapa"); $("mailBox").classList.remove("open"); } };
 // pencere dışına tıklamak KAPAT (ya da VAZGEÇ) gibidir; KAPAT'ı olmayan pencereler (zorunlu seçim, duyuru) böyle kapanmaz
 $("popup").addEventListener("click", e => { if (e.target.id !== "popup") return; if ($("popIptal")) $("popIptal").click(); else if ($("popup").dataset.disKapat && $("popup").dataset.disKapat !== "0") $("popOk").click(); });
@@ -1029,7 +1253,7 @@ function zorunluSor(who, txt, secenekler, src, opt = {}) {
     const b = document.createElement("button"); b.className = "opt" + (s.cls ? " " + s.cls : "");
     b.innerHTML = s.t + (s.s ? `<small>${s.s}</small>` : "");
     if (s.kapali) b.disabled = true;
-    b.onclick = () => { [...box.children].forEach(x => x.classList.remove("chosen")); b.classList.add("chosen"); secilen = s; $("popOk").disabled = false; $("popOk").focus(); };
+    b.onclick = () => { [...box.children].forEach(x => x.classList.remove("chosen")); b.classList.add("chosen"); secilen = s; $("popOk").textContent = s.tutar > 0 || s.ode ? "ÖDE" : "TAMAM"; $("popOk").disabled = false; $("popOk").focus(); };   // para gidecekse düğme ÖDE olur
     box.appendChild(b);
   });
   popup(who, txt, "TAMAM", () => {
@@ -1497,24 +1721,30 @@ function digerPencere() {
 }
 // Hayvan kartı portre ikonları (viewBox="0 0 70 88"): VC "19 - aile kartları" resmi hayvan ikonlarından senkronize.
 const HAYVAN_IKON = {
-  balik: `<path fill-rule="evenodd" fill="#2d5a34" d="M39.00 29.36 C48.50 28.86 58.50 34.86 63.50 46.86 C58.50 58.86 48.50 64.86 38.80 64.36 C28.50 76.49 29.87 67.46 28.50 63.36 C23.50 61.06 19.50 56.86 17.00 52.86 L8.00 62.86 C7.00 63.86 6.00 62.86 6.50 61.36 L10.90 49.75 L6.50 32.36 C6.00 30.86 7.00 29.86 8.00 30.86 L17.00 40.86 C19.50 36.86 23.50 32.66 28.50 30.36 C28.50 19.60 32.87 21.07 39.00 29.36 Z M51.00 39.66 C49.07 39.66 47.50 41.23 47.50 43.16 C47.50 45.09 49.07 46.66 51.00 46.66 C52.93 46.66 54.50 45.09 54.50 43.16 C54.50 41.23 52.93 39.66 51.00 39.66 Z"/>`,
-  kus: `<path fill-rule="evenodd" fill="#2d5a34" d="M29.80 38.86 C29.80 28.86 35.00 22.36 41.50 22.36 C48.00 22.36 52.80 26.86 53.30 31.86 C53.30 31.86 56.98 33.57 56.98 38.36 C54.43 37.31 53.32 37.95 52.50 38.36 C51.80 48.86 45.50 58.36 36.50 62.36 L36.50 75.86 L33.50 75.86 L33.50 63.36 C32.30 63.66 31.20 63.86 30.00 63.86 L30.00 75.86 L27.00 75.86 L27.00 63.86 C25.00 63.86 23.00 63.56 21.50 63.16 L12.50 72.36 C11.50 73.36 10.00 72.36 10.50 70.86 L17.00 58.86 C16.50 50.86 22.00 42.86 29.80 38.86 Z M45.50 30.66 C43.95 30.66 42.70 31.92 42.70 33.46 C42.70 35.01 43.95 36.26 45.50 36.26 C47.04 36.26 48.30 35.01 48.30 33.46 C48.30 31.92 47.04 30.66 45.50 30.66 Z"/><path fill-rule="evenodd" fill="#2d5a34" d="M16.25 75.36 L51.75 75.36 C52.99 75.36 54.00 76.37 54.00 77.61 L54.00 77.61 C54.00 78.86 52.99 79.86 51.75 79.86 L16.25 79.86 C15.01 79.86 14.00 78.86 14.00 77.61 L14.00 77.61 C14.00 76.37 15.01 75.36 16.25 75.36 Z"/>`,
-  kedi: `<path fill-rule="evenodd" fill="#2d5a34" d="M12.50 88.00 L12.50 80.00 C12.50 66.00 20.50 54.00 32.00 54.00 L38.00 54.00 C48.50 54.00 56.00 64.50 57.20 77.50 C60.50 76.00 62.50 71.00 61.50 64.00 C61.00 60.50 63.50 58.00 65.50 59.00 C68.00 60.50 68.00 67.00 66.50 73.00 C64.80 79.50 60.80 83.50 57.50 84.80 L57.50 88.00 Z"/><path fill-rule="evenodd" fill="#2d5a34" d="M43.75 20.33 C44.83 19.25 46.46 19.25 47.00 20.88 C48.08 25.21 49.17 36.05 48.63 43.64 C49.17 54.49 41.58 62.61 31.28 62.61 C20.98 62.61 13.39 54.49 13.93 43.64 C13.39 36.05 14.47 25.21 15.56 20.88 C16.10 19.25 17.72 19.25 18.81 20.33 L26.40 28.46 C29.65 27.70 32.90 27.70 36.16 28.46 Z M23.15 40.93 C21.41 40.93 20.00 42.34 20.00 44.08 C20.00 45.81 21.41 47.22 23.15 47.22 C24.88 47.22 26.29 45.81 26.29 44.08 C26.29 42.34 24.88 40.93 23.15 40.93 Z M39.41 40.93 C37.67 40.93 36.26 42.34 36.26 44.08 C36.26 45.81 37.67 47.22 39.41 47.22 C41.14 47.22 42.56 45.81 42.56 44.08 C42.56 42.34 41.14 40.93 39.41 40.93 Z M28.24 48.52 L31.28 52.31 L34.31 48.52 Z"/>`,
-  kopek: `<path fill-rule="evenodd" fill="#2d5a34" d="M14.00 88.00 L14.00 84.50 C10.50 83.00 7.00 78.50 5.80 72.50 C4.50 66.50 5.00 60.50 7.50 59.00 C9.50 58.00 12.00 60.00 11.50 63.50 C10.70 70.00 12.50 75.00 14.70 77.00 C16.00 64.50 23.00 54.00 33.50 54.00 L39.50 54.00 C51.00 54.00 59.00 66.00 59.00 80.00 L59.00 88.00 Z"/><path fill-rule="evenodd" fill="#2d5a34" d="M17.00 28.13 C19.90 21.16 26.87 16.51 36.74 16.51 C46.62 16.51 53.59 21.16 56.49 28.13 C60.56 31.03 65.21 40.33 64.04 49.04 C63.23 54.85 58.23 56.01 54.75 53.10 C53.59 51.94 53.01 49.62 52.43 48.45 C50.10 55.43 44.30 59.49 36.74 59.49 C29.20 59.49 23.39 55.43 21.07 48.45 C20.49 49.62 19.90 51.94 18.74 53.10 C15.26 56.01 10.26 54.85 9.45 49.04 C8.29 40.33 12.93 31.03 17.00 28.13 Z M29.20 32.78 C27.46 32.78 26.06 34.18 26.06 35.91 C26.06 37.65 27.46 39.05 29.20 39.05 C30.93 39.05 32.33 37.65 32.33 35.91 C32.33 34.18 30.93 32.78 29.20 32.78 Z M44.30 32.78 C42.56 32.78 41.16 34.18 41.16 35.91 C41.16 37.65 42.56 39.05 44.30 39.05 C46.03 39.05 47.43 37.65 47.43 35.91 C47.43 34.18 46.03 32.78 44.30 32.78 Z M36.74 40.91 C33.50 40.91 31.52 42.65 31.52 44.74 C31.52 46.95 34.42 49.04 36.74 49.04 C39.07 49.04 41.97 46.95 41.97 44.74 C41.97 42.65 40.00 40.91 36.74 40.91 Z"/>`
+  balik: `<path fill-rule="evenodd" fill="#4b3a78" d="M39.00 29.36 C48.50 28.86 58.50 34.86 63.50 46.86 C58.50 58.86 48.50 64.86 38.80 64.36 C28.50 76.49 29.87 67.46 28.50 63.36 C23.50 61.06 19.50 56.86 17.00 52.86 L8.00 62.86 C7.00 63.86 6.00 62.86 6.50 61.36 L10.90 49.75 L6.50 32.36 C6.00 30.86 7.00 29.86 8.00 30.86 L17.00 40.86 C19.50 36.86 23.50 32.66 28.50 30.36 C28.50 19.60 32.87 21.07 39.00 29.36 Z M51.00 39.66 C49.07 39.66 47.50 41.23 47.50 43.16 C47.50 45.09 49.07 46.66 51.00 46.66 C52.93 46.66 54.50 45.09 54.50 43.16 C54.50 41.23 52.93 39.66 51.00 39.66 Z"/>`,
+  kus: `<path fill-rule="evenodd" fill="#4b3a78" d="M29.80 38.86 C29.80 28.86 35.00 22.36 41.50 22.36 C48.00 22.36 52.80 26.86 53.30 31.86 C53.30 31.86 56.98 33.57 56.98 38.36 C54.43 37.31 53.32 37.95 52.50 38.36 C51.80 48.86 45.50 58.36 36.50 62.36 L36.50 75.86 L33.50 75.86 L33.50 63.36 C32.30 63.66 31.20 63.86 30.00 63.86 L30.00 75.86 L27.00 75.86 L27.00 63.86 C25.00 63.86 23.00 63.56 21.50 63.16 L12.50 72.36 C11.50 73.36 10.00 72.36 10.50 70.86 L17.00 58.86 C16.50 50.86 22.00 42.86 29.80 38.86 Z M45.50 30.66 C43.95 30.66 42.70 31.92 42.70 33.46 C42.70 35.01 43.95 36.26 45.50 36.26 C47.04 36.26 48.30 35.01 48.30 33.46 C48.30 31.92 47.04 30.66 45.50 30.66 Z"/><path fill-rule="evenodd" fill="#4b3a78" d="M16.25 75.36 L51.75 75.36 C52.99 75.36 54.00 76.37 54.00 77.61 L54.00 77.61 C54.00 78.86 52.99 79.86 51.75 79.86 L16.25 79.86 C15.01 79.86 14.00 78.86 14.00 77.61 L14.00 77.61 C14.00 76.37 15.01 75.36 16.25 75.36 Z"/>`,
+  kedi: `<path fill-rule="evenodd" fill="#4b3a78" d="M12.50 88.00 L12.50 80.00 C12.50 66.00 20.50 54.00 32.00 54.00 L38.00 54.00 C48.50 54.00 56.00 64.50 57.20 77.50 C60.50 76.00 62.50 71.00 61.50 64.00 C61.00 60.50 63.50 58.00 65.50 59.00 C68.00 60.50 68.00 67.00 66.50 73.00 C64.80 79.50 60.80 83.50 57.50 84.80 L57.50 88.00 Z"/><path fill-rule="evenodd" fill="#4b3a78" d="M43.75 20.33 C44.83 19.25 46.46 19.25 47.00 20.88 C48.08 25.21 49.17 36.05 48.63 43.64 C49.17 54.49 41.58 62.61 31.28 62.61 C20.98 62.61 13.39 54.49 13.93 43.64 C13.39 36.05 14.47 25.21 15.56 20.88 C16.10 19.25 17.72 19.25 18.81 20.33 L26.40 28.46 C29.65 27.70 32.90 27.70 36.16 28.46 Z M23.15 40.93 C21.41 40.93 20.00 42.34 20.00 44.08 C20.00 45.81 21.41 47.22 23.15 47.22 C24.88 47.22 26.29 45.81 26.29 44.08 C26.29 42.34 24.88 40.93 23.15 40.93 Z M39.41 40.93 C37.67 40.93 36.26 42.34 36.26 44.08 C36.26 45.81 37.67 47.22 39.41 47.22 C41.14 47.22 42.56 45.81 42.56 44.08 C42.56 42.34 41.14 40.93 39.41 40.93 Z M28.24 48.52 L31.28 52.31 L34.31 48.52 Z"/>`,
+  kopek: `<path fill-rule="evenodd" fill="#4b3a78" d="M14.00 88.00 L14.00 84.50 C10.50 83.00 7.00 78.50 5.80 72.50 C4.50 66.50 5.00 60.50 7.50 59.00 C9.50 58.00 12.00 60.00 11.50 63.50 C10.70 70.00 12.50 75.00 14.70 77.00 C16.00 64.50 23.00 54.00 33.50 54.00 L39.50 54.00 C51.00 54.00 59.00 66.00 59.00 80.00 L59.00 88.00 Z"/><path fill-rule="evenodd" fill="#4b3a78" d="M17.00 28.13 C19.90 21.16 26.87 16.51 36.74 16.51 C46.62 16.51 53.59 21.16 56.49 28.13 C60.56 31.03 65.21 40.33 64.04 49.04 C63.23 54.85 58.23 56.01 54.75 53.10 C53.59 51.94 53.01 49.62 52.43 48.45 C50.10 55.43 44.30 59.49 36.74 59.49 C29.20 59.49 23.39 55.43 21.07 48.45 C20.49 49.62 19.90 51.94 18.74 53.10 C15.26 56.01 10.26 54.85 9.45 49.04 C8.29 40.33 12.93 31.03 17.00 28.13 Z M29.20 32.78 C27.46 32.78 26.06 34.18 26.06 35.91 C26.06 37.65 27.46 39.05 29.20 39.05 C30.93 39.05 32.33 37.65 32.33 35.91 C32.33 34.18 30.93 32.78 29.20 32.78 Z M44.30 32.78 C42.56 32.78 41.16 34.18 41.16 35.91 C41.16 37.65 42.56 39.05 44.30 39.05 C46.03 39.05 47.43 37.65 47.43 35.91 C47.43 34.18 46.03 32.78 44.30 32.78 Z M36.74 40.91 C33.50 40.91 31.52 42.65 31.52 44.74 C31.52 46.95 34.42 49.04 36.74 49.04 C39.07 49.04 41.97 46.95 41.97 44.74 C41.97 42.65 40.00 40.91 36.74 40.91 Z"/>`
 };
 const hayvanIkon = k => HAYVAN_IKON[k] || HAYVAN_IKON.kopek;
 
+// yıl ve yaş tamburu: yalnız değişen hane döner, artışta yukarı, azalışta aşağı kayar
+function tamburYaz(el, n) {
+  const yeni = String(n), eski = el.dataset.n || ""; if (yeni === eski) return;
+  el.dataset.n = yeni; el.classList.toggle("uc", el.id === "ageN" && yeni.length > 2);   // 100 yaşından sonra üç hane
+  if (window.ANIM_YOK || eski.length !== yeni.length) { el.innerHTML = [...yeni].map(c => `<b>${c}</b>`).join(""); return; }
+  [...yeni].forEach((c, i) => { if (c !== eski[i]) { el.children[i].className = +yeni > +eski ? "" : "asagi"; el.children[i].innerHTML = `<em>${eski[i]}</em><em>${c}</em>`; } });
+}
 // Kontrol ekranı
 function ciz() {
   dengele();
   document.body.classList.toggle("bitti", !!S.bitti);
-  const tambur = n => String(n).split("").map(c => `<b>${c}</b>`).join("");   // yıl ve yaş pirinç tamburlu sayaçta
-  $("ageN").innerHTML = tambur(S.yas); $("yearN").innerHTML = tambur(S.yil); $("ageN").setAttribute("aria-label", "Yaş " + S.yas); $("yearN").setAttribute("aria-label", "Yıl " + S.yil);
+  tamburYaz($("ageN"), S.yas); tamburYaz($("yearN"), S.yil); $("ageN").setAttribute("aria-label", "Yaş " + S.yas); $("yearN").setAttribute("aria-label", "Yıl " + S.yil);
   // alım gücü göstergesi: paran kaç aylık asgari ücret (bir asgari ücretlinin kaç aylık maaşı)
   const asgN = Math.round(servet() / asgariReel(S.yil));
   $("yilLine").innerHTML = `<span class="asg" title="Bir asgari ücretlinin kaç aylık maaşı. Bu yıl net asgari ücret ${tlTL(asgariReel(S.yil))}."><b>${asgN.toLocaleString("tr-TR")}</b>asgari ücret</span>${tlKisa(servet())}`;
-  const milyon = Math.max(0, servetAG() / 1e6); if (!$("kadran")) $("money").insertAdjacentHTML("beforeend", `<div class="kadran" id="kadran"></div>`);
-  $("kadran").style.setProperty("--p", Math.min(1, milyon)); $("kadran").innerHTML = `<i></i>milyondan %${Math.round(milyon * 100)}`; $("kadran").title = "Servetin bugünün 1 milyon dolarına oranı";
+  const milyon = Math.max(0, servetAG() / 1e6); if (!$("kadran")) $("money").insertAdjacentHTML("beforeend", `<div class="kadran" id="kadran"><i></i><span></span></div>`);
+  $("kadran").style.setProperty("--p", Math.min(1, milyon)); $("kadran").lastChild.textContent = `milyondan %${Math.round(milyon * 100)}`; $("kadran").title = "Servetin bugünün 1 milyon dolarına oranı";
   $("usd").title = `Servetin (nakit ve evler) bugünün doları kadar alım gücü. Bu yılın kuruyla $${Math.round(servet() / D.kur).toLocaleString("tr-TR")}.`;
   const kf = n => n.toLocaleString("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const nom = D.kur * S.endeks, altinNom = D.altinGr * S.endeks;   // nominal kur ve gram altın
@@ -1532,10 +1762,10 @@ function ciz() {
     const eskiOlcek = S.bas < 2005 && !S.sifirSay ? 1e6 : 1;
     const enf = TARIH[y][0] / 100, faiz = TARIH[y][1] / 100, kurNom = TARIH[y][2] * eskiOlcek;
     const altinNom = (ALTIN_ONS[y] || ALTIN_ONS[2026]) * kurNom / ONS_GR;
-    tarihGecmis.push({ kurNom, altinNom, asgR: asgariReel(y), enf, faiz, reelF: (1 + faiz) / (1 + enf) - 1, sifir: S.sifirSay || 0 });
+    tarihGecmis.push({ kurNom, altinNom, asgR: asgariReel(y), enf, faiz, reelF: (1 + faiz) / (1 + enf) - 1, sifir: sifirSayi() });
   }
   const sonG = tarihGecmis.concat(gecmisDilim), asgSimdi = asgariReel(S.yil), rSimdi = reel();
-  const olcekFark = g => Math.pow(1e6, (S.sifirSay || 0) - (g.sifir || 0));
+  const olcekFark = g => Math.pow(1e6, sifirSayi() - g.sifir);
   const sKur = sonG.map(g => (g.kurNom || nom) / olcekFark(g)).concat(nom);
   const sAltin = sonG.map(g => (g.altinNom || altinNom) / olcekFark(g)).concat(altinNom);
   const sAsg = sonG.map(g => g.asgR || asgSimdi).concat(asgSimdi);
@@ -1561,7 +1791,7 @@ function ciz() {
   if ($("mobilKriz")) $("mobilKriz").classList.toggle("yanik", !!(S.gecmis && krizde()));
   const kutu = (b, t, cls = "") => `<div class="box ${cls}"><b>${baslikYap(b)}</b>${t}</div>`;
   const adBoySinif = ad => ad.length > 18 ? "cok-uzun" : ad.length > 14 ? "uzun" : ad.length > 11 ? "orta-uzun" : "";
-  const kisiKart = (dataK, ust, ad, yas, renk, title, adsiz = false, emoji = "") => `<div class="box kisi kimlik tikla" data-k="${dataK}" title="${title}"><svg class="kfoto" viewBox="0 0 70 88" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><path d="M8.03 88 L8.03 83.64 C8.03 73.32 18.30 57.29 28.62 57.29 L41.38 57.29 C51.70 57.29 61.97 73.32 61.97 83.64 L61.97 88 Z" fill="${renk}"/>${emoji ? `<text x="35" y="49" font-size="34" text-anchor="middle">${emoji}</text>` : `<circle cx="35" cy="38.62" r="19.19" fill="${renk}"/>`}</svg><span class="kad"><small>${ust}</small><b class="${adBoySinif(ad)}${adsiz ? " adsiz" : ""}">${ad}</b></span><b class="kyas">${yas}</b></div>`;
+  const kisiKart = (dataK, ust, ad, yas, renk, title, adsiz = false, emoji = "", tur = "") => `<div class="box kisi kimlik tikla ${tur}" data-k="${dataK}" title="${title}"><svg class="kfoto" viewBox="0 0 70 88" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><path d="M8.03 88 L8.03 83.64 C8.03 73.32 18.30 57.29 28.62 57.29 L41.38 57.29 C51.70 57.29 61.97 73.32 61.97 83.64 L61.97 88 Z" fill="${renk}"/>${emoji ? `<text x="35" y="49" font-size="34" text-anchor="middle">${emoji}</text>` : `<circle cx="35" cy="38.62" r="19.19" fill="${renk}"/>`}</svg><span class="kad"><small>${ust}</small><b class="${adBoySinif(ad)}${adsiz ? " adsiz" : ""}">${ad}</b></span><b class="kyas">${yas}</b></div>`;
   const hayvanKart = h => {
     const H = D.hayvanlar[h.k], ad = h.ad || H.ad;
     return `<div class="box hayvan kimlik tikla" data-h="${h.k}" title="${H.ad}: ${h.yil} yıldır seninle (dokununca isim değişir)">`
@@ -1569,13 +1799,13 @@ function ciz() {
       + `<span class="kad"><small>${H.ad}</small><b class="${adBoySinif(ad)}">${ad}</b></span>`
       + `<b class="kyas">${h.yil}</b></div>`;
   };
-  let p = kisiKart("ben", "Kimlik", S.ad || "?", S.yas, "#c23b2a", "Karakter: dokununca isim değişir", false, S.emoji || "");
-  if (S.es) { if (!S.esAd) S.esAd = ailedenYeniAd(true); const evlN = S.yas - S.yasEvlilik; p += kisiKart("es", evlN > 0 ? `${evlN} yıllık eşi` : "Yeni eşi", tamAd(S.esAd), S.yas + S.esFark, "#1a1a1a", "Eşin: dokununca isim değişir", false); }
+  let p = kisiKart("ben", "Kimlik", S.ad || "?", S.yas, "#c23b2a", "Karakter: dokununca isim değişir", false, S.emoji || "", "sen");
+  if (S.es) { if (!S.esAd) S.esAd = ailedenYeniAd(true); const evlN = S.yas - S.yasEvlilik; p += kisiKart("es", evlN > 0 ? `${evlN} yıllık eşi` : "Yeni eşi", tamAd(S.esAd), S.yas + S.esFark, "#1a1a1a", "Eşin: dokununca isim değişir", false, "", "es"); }
   S.cocuklar.forEach((c, i) => {
     if (!S.cocukAd[i]) S.cocukAd[i] = ailedenYeniAd();
     const y = S.yil - c, ub = S.uniBas[c] ?? 18;
     const hal = y < 0 ? "yolda" : S.ayrilan[c] ? "evli" : S.isci[c] ? (S.isci[c] === "sanayi" ? "sanayi" : "işte") : S.mezun[c] ? (S.mezun[c] === "yurtdisi" ? "yd mezun" : "mezun") : S.uni[c] !== undefined && y >= ub && y < ub + 4 ? (S.uniTur[c] === "yurtdisi" ? "yd üni" : "üni") : S.dershane[c] === S.yil ? "dershane" : "";
-    p += kisiKart("c" + i, `Çocuk ${i + 1}${hal ? " · " + hal : ""}`, tamAd(S.cocukAd[i]), y < 0 ? "…" : y, "#1a1a1a", `Çocuk ${i + 1}: dokununca isim değişir`, false);
+    p += kisiKart("c" + i, `Çocuk ${i + 1}${hal ? " · " + hal : ""}`, tamAd(S.cocukAd[i]), y < 0 ? "…" : y, "#1a1a1a", `Çocuk ${i + 1}: dokununca isim değişir`, false, "", y <= 0 ? "yeni" : "");
   });
   const sgkKutu = kutu("Sigorta:", S.emekli ? ` Emekli<br><small>${emekliKural().ad}</small>` : S.sigortali ? ` ${S.primYil >= D.emeklilik.yil ? "Prim tamam, GSS ödüyor" : `Prim ${S.primYil}/${D.emeklilik.yil} yıl`}<br><small>${emekliKural().ad}: tahmini ${tahminiEmekli()} yaş</small>` : ` Yalnız GSS${S.yil <= 1999 ? "<br><small>1999'dan önce başlarsan EYT</small>" : ""}`, "thing sgk tikla");
   if (S.hayvan) p += hayvanKart(S.hayvan);
@@ -1584,10 +1814,10 @@ function ciz() {
   const banka = `<div class="m2a-nakit${S.bitti ? "" : " tikla"}"${S.bitti ? ' aria-disabled="true"' : ' tabindex="0" role="button" title="Dokun: Yatırım ve gelir yönü"'}>`
     + `<div class="m2a-nakit-bas"><b>Banka Hesabı</b><span>Yatırım ›</span></div>`
     + `<div class="m2a-tablo">`
-    + `<div class="m2a-satir"><span>${terim("Vadesiz")}</span><b>${bilancoPara(S.vadesiz)}</b></div>`
-    + `<div class="m2a-satir"><span>${terim("Vadeli")} <small>(%${Math.round(S.eko.faiz * 100)})</small></span><b>${bilancoPara(S.vadeli)}</b></div>`
-    + `<div class="m2a-satir"><span>${terim("Dolar")} <small>($${Math.round(S.dolar).toLocaleString("tr-TR")})</small></span><b>${bilancoPara(S.dolar * D.kur)}</b></div>`
-    + `<div class="m2a-satir" title="Alış: ${bilancoPara(altinAlis())} · Satış: ${bilancoPara(altinSatis())}"><span>${terim("Altın")} <small>(${altinGrStr})</small></span><b>${bilancoPara(S.altin * D.altinGr)}</b></div>`
+    + `<div class="m2a-satir y-vds"><span>${terim("Vadesiz")}</span><b>${bilancoPara(S.vadesiz)}</b></div>`
+    + `<div class="m2a-satir y-vad"><span>${terim("Vadeli")} <small>(%${Math.round(S.eko.faiz * 100)})</small></span><b>${bilancoPara(S.vadeli)}</b></div>`
+    + `<div class="m2a-satir y-dol"><span>${terim("Dolar")} <small>($${Math.round(S.dolar).toLocaleString("tr-TR")})</small></span><b>${bilancoPara(S.dolar * D.kur)}</b></div>`
+    + `<div class="m2a-satir y-alt" title="Alış: ${bilancoPara(altinAlis())} · Satış: ${bilancoPara(altinSatis())}"><span>${terim("Altın")} <small>(${altinGrStr})</small></span><b>${bilancoPara(S.altin * D.altinGr)}</b></div>`
     + `</div>`
     + `<div class="m2a-toplam"><span>Nakit Toplam</span><b>${bilancoPara(nakit())}</b></div></div>`;
   const varAltEl = document.querySelector(".varAlt");
@@ -1665,7 +1895,7 @@ function ciz() {
   const tlYilGrid = n => `<span class="tlYil">${tlTL(n)}/yıl</span><small class="usdAlt">(${usdK(n)})</small>`;
   $("gainTot").innerHTML = S.gecmis.length ? tlYilGrid(gelirT) : "";
   $("costTot").innerHTML = S.gecmis.length ? tlYilGrid(giderT) : "";
-  isaret("karTot", kar);
+  isaret("karTot", kar); raporKose();
   $("facts").innerHTML = `<button type="button" class="kitap" onclick="kurallarAc('kural')"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3.2C3.8 2.4 5.8 2.4 8 3.6V13.6C5.8 12.4 3.8 12.4 2 13.2Z M14 3.2C12.2 2.4 10.2 2.4 8 3.6V13.6C10.2 12.4 12.2 12.4 14 13.2Z"/></svg>Kurallar</button><button type="button" class="kaynak" onclick="kurallarAc('kaynak')"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 12.2V3.5 M8 5.8C6.2 2.7 3.5 3.1 3 5.8 M8 5.8C9.8 2.7 12.5 3.1 13 5.8 M3.6 11.2c1.4.9 3 .9 4.4 0c1.4.9 3 .9 4.4 0 M2.5 13.6h11"/></svg>Kaynaklar</button><button type="button" class="sesK${sesAcik ? " acik" : ""}" onclick="sesDegis()" aria-label="Ses" aria-pressed="${sesAcik}" title="${sesAcik ? "Ses açık (M)" : "Ses kapalı (M)"}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="dalga" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/><path class="carpi" d="M16 9l5 6M21 9l-5 6"/></svg></button>`;   // v3.21: iki ayrı içerik
   if (S.kur2026) { const asg = Math.round(Math.abs(sv) / asgariReel(S.yil)).toLocaleString("tr-TR");
     $("servet26").textContent = sv >= 0 ? `Alım gücü ${asg} asgari ücret · 2026 parasıyla $${Math.round(sv / S.kur2026).toLocaleString("tr-TR")}` : `Borç: ${asg} asgari ücret`;
@@ -2003,7 +2233,7 @@ tikla("btn-zarf-ac", zarfiAc, "Zarfı aç");
 tikla("btn-test", () => onamSor(() => { girisGoster("s-test"); $("yil-gir").focus(); }), "Algı testini çöz");
 $("bozdur-kapali").addEventListener("click", () => gDurum("Önce testi cevapla."));
 
-// 4 · Algı Testi (makale verisi): 1) para kaç yıl yeter (10-82; kutuya yaz ya da kaydır), 2) bin ile 1 milyar arası cetvelde 1 milyonun yeri (v3.54; kapalı konumda yalnız 1. soru)
+// 4 · Algı Testi (makale verisi): 1) para kaç yıl yeter (10-100; kutuya yaz ya da kaydır), 2) bin ile 1 milyar arası cetvelde 1 milyonun yeri (v3.54; kapalı konumda yalnız 1. soru)
 const Q1 = { x: 24, w: 270, y: 242 }, Q2 = { x: 24, w: 270, y: 382 };
 let aSure = null, aIsaret = null;
 function testSayac() {
@@ -2031,9 +2261,11 @@ surukle($("q2-cubuk"), e => { const p = svgNokta($("s-test"), e); isaretKoy((p.x
 $("q1-ray").addEventListener("keydown", e => { const d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key]; if (d) { e.preventDefault(); sureKoy((aSure ?? TAHMIN.enAz) + d); } });
 $("q2-cubuk").addEventListener("keydown", e => { const a = e.shiftKey ? .001 : .01, d = { ArrowRight: a, ArrowUp: a, ArrowLeft: -a, ArrowDown: -a }[e.key]; if (d) { e.preventDefault(); isaretKoy((aIsaret ?? 0) + d); } });
 $("yil-gir").addEventListener("input", e => {
-  const v = e.target.value.replace(/\D/g, ""); e.target.value = v; const n = +v;
-  const ok = v.length === 2 && n >= TAHMIN.enAz && n <= TAHMIN.enCok; e.target.classList.toggle("hata", v.length === 2 && !ok);
-  if (ok) sureKoy(n, true); else if (v.length === 2) gDurum(`${TAHMIN.enAz} ile ${TAHMIN.enCok} arası bir sayı yaz.`);
+  const v = e.target.value.replace(/\D/g, ""); e.target.value = v; const n = +v, tam = v.length > 1;
+  const ok = tam && n >= TAHMIN.enAz && n <= TAHMIN.enCok; e.target.classList.toggle("hata", tam && !ok);
+  if (ok) return sureKoy(n, true);
+  aSure = null; $("q1-topuz").setAttribute("opacity", 0); $("q1-dolu").setAttribute("opacity", 0); testSayac();   // yarım ya da sınır dışı sayı cevap sayılmaz
+  if (tam) gDurum(`${TAHMIN.enAz} ile ${TAHMIN.enCok} arası bir sayı yaz.`);
 });
 $("yil-gir").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); $("q2-cubuk").focus(); } });
 tikla("btn-gonder", () => {
@@ -2137,6 +2369,7 @@ function basla(miras) {
   S.dolar = miras;   // miras dolar olarak gelir; kazanç değildir, deftere yazılmaz
   note("Banka", `Dolar hesabınıza <b class="plus">$${Math.round(miras).toLocaleString("tr-TR")}</b> (${tl(tlMiras)}) geçti. Dolar hesabı az da olsa faiz alır (bu yıl ${yuz(dolarFaiz())}), değeri kura bağlı.`, { src: S.bas < 2026 ? TARIH_SRC : D.kurSrc, tur: "gelir" });   // Gelirler sekmesinin ilk notu: miras
   const v = kademe(Math.max(0, tlMiras - D.veraset.istisna), D.veraset.dilim);
+  S.raporlar = {}; yilBasiYaz();   // ilk raporun yıl başı: vergi kesilmeden önceki miras
   ode("Veraset vergisi", v);
   const vm = `Dedenin mirasından veraset ve intikal vergisi kesildi: <b class="minus">−${tl(v)}</b>, dolar hesabından bozduruldu.<br><small>Yasal oran: alt soya ${tl(D.veraset.istisna)} istisna, kalanına kademeli %1, %3, %5, %7, %10. Mirasının %${(v / tlMiras * 100).toLocaleString("tr-TR", { maximumFractionDigits: 1 })}'i gitti.</small>`;
   note("Maliye", vm, { src: D.veraset.src, tur: "gider" });   // Giderler sekmesinin ilk notu: veraset
@@ -2147,14 +2380,16 @@ function basla(miras) {
   const yilEki = y => { const d = y % 10, o = y % 100; return d === 0 ? (o === 90 || o === 10 ? "'a" : o === 20 ? "'ye" : "'e") : d === 6 ? "'ya" : d === 2 || d === 7 ? "'ye" : d === 9 ? "'a" : "'e"; };
   const verasetAc = () => {
     sesCal("veraset");
-    popup("Veraset ve İntikal Vergisi",
-      `<p class="mk-giris">Mirastan vergi kesildi.</p><p class="aciklama">Dedenin mirasından veraset ve intikal vergisi kesildi, dolar hesabından bozduruldu.</p>`
-      + `<table class="mk-tablo"><tr><td>Miras</td><td>${usd(mirasR)}</td></tr><tr><td>Veraset vergisi</td><td class="minus">−${usd(vUsdR)}</td></tr><tr class="top"><td>Hesabında</td><td>${usd(kalanUsdR)}</td></tr></table>`
-      + `<p class="aciklama">Mirasının %${vYuzde}'i gitti. Gerisi senin. Bol şans!</p>`
-      + `<p class="mk-kaynak">Yasal oran: alt soya istisna, kalanına<br><em>kademeli %1, %3, %5, %7, %10. Kaynak: GİB 2026</em></p>`,
-      "DEVAM");
-    document.querySelector("#popup .card").classList.add("mirasKart", "mirasVeraset");
-    $("popT").innerHTML = `<span class="mk-bas">Veraset ve İntikal<br>Vergisi</span>`;
+    const satir = (ad, v) => `<div class="vz-satir"><span>${ad}</span><b>${v}</b></div>`;
+    let x = 0; const barkod = Array.from({ length: 46 }, (_, i) => { const w = 1 + (i * 7 + i * i) % 3, c = `<rect x="${x}" width="${w}" height="34"/>`; x += w + 1 + i * 5 % 3; return c; }).join("");
+    popup("Vezne Makbuzu", satir("MİRAS", usd(mirasR)) + satir("VERGİ ORANI", "%" + vYuzde)
+      + `<div class="vz-ode"><span>ÖDENECEK</span><b>${usd(vUsdR)}</b></div>` + satir("KALAN PARAN", usd(kalanUsdR))
+      + `<svg class="vz-barkod" viewBox="0 0 ${x} 34" preserveAspectRatio="none" aria-hidden="true">${barkod}</svg>`
+      + `<p class="aciklama">Dedenin mirasından veraset ve intikal vergisi kesildi, dolar hesabından bozduruldu. Gerisi senin. Bol şans!</p>`
+      + `<p class="mk-kaynak">Yasal oran: alt soya istisna, kalanına kademeli %1, %3, %5, %7, %10. Kaynak: GİB 2026</p>`,
+      "ÖDE");
+    document.querySelector("#popup .card").classList.add("vezne");   // yazarkasa makbuzu
+    $("popT").innerHTML = `<span class="vz-bas">VEZNE MAKBUZU</span><span class="vz-ad">Veraset ve İntikal Vergisi</span><span class="vz-kisi">${(S.ad || "Deniz").replace(/[<>&"]/g, "")} · ${S.yil}</span>`;
   };
   if (iki) {
     popup(fark < 0 ? "Dolar Kuru Kaybı" : "Dolar Kuru Kazancı",
@@ -2174,10 +2409,15 @@ function basla(miras) {
 function turBasla() {
   feed.innerHTML = "";
   gazeteKupuru();
-  if (!window.ANIM_YOK && S.yas > 18) {
-    S.bekleyen.push(function yillikGazete() {
-      if ($("popup").classList.contains("open")) { const once = popSonra; popSonra = () => { if (once) once(); yillikGazete(); }; return; }
-      haberSayfasi(sonraki);
+  if (S.yas === 18 && !window.ANIM_YOK) S.bekleyen.unshift(function ilkGazete() {   // ilk sayı tanıtım için yılın başında; sonrakiler yıl ortasında
+    if ($("popup").classList.contains("open")) { const once = popSonra; popSonra = () => { if (once) once(); ilkGazete(); }; return; }
+    haberSayfasi(sonraki);
+  });
+  const rapor = S.raporlar[S.yil - 1];   // kapanan yılın raporu; Ömür Postası yıl ortasında çıkar (DEVAM)
+  if (rapor && !window.ANIM_YOK && raporIster()) {
+    S.bekleyen.push(function yilSonuRaporu() {
+      if ($("popup").classList.contains("open")) { const once = popSonra; popSonra = () => { if (once) once(); yilSonuRaporu(); }; return; }
+      raporAc(rapor, sonraki);
     });
   }
   for (const c of S.cocuklar) {
@@ -2188,13 +2428,13 @@ function turBasla() {
       S.ayrilan[c] = true;
       soru("Çocuğun", `${y} yaşındaki çocuğun evleniyor ve evden ayrılıyor! Düğüne katkı?`, [
         { t: "Katkı yok", s: "0 TL", f: () => {} },
-        { t: "Normal", s: tl(D.dugun.ort / 2) + "<br>konfor +0,5", f: () => { al("Çocuğun düğünü", D.dugun.ort / 2); S.cocukDugun = { yil: S.yil, k: D.konforPuan.cocukDugun[1] }; } },
-        { t: "Cömert", s: tl(D.dugun.max / 2) + "<br>konfor +1", f: () => { al("Çocuğun düğünü", D.dugun.max / 2); S.cocukDugun = { yil: S.yil, k: D.konforPuan.cocukDugun[2] }; } }], "yarısı senden, tutarlar örnek", { degisir: true, zorunlu: true });
+        { t: "Normal", ode: true, s: tl(D.dugun.ort / 2) + "<br>konfor +0,5", f: () => { al("Çocuğun düğünü", D.dugun.ort / 2); S.cocukDugun = { yil: S.yil, k: D.konforPuan.cocukDugun[1] }; } },
+        { t: "Cömert", ode: true, s: tl(D.dugun.max / 2) + "<br>konfor +1", f: () => { al("Çocuğun düğünü", D.dugun.max / 2); S.cocukDugun = { yil: S.yil, k: D.konforPuan.cocukDugun[2] }; } }], "yarısı senden, tutarlar örnek", { degisir: true, zorunlu: true });
     });
     if (y === 6 && S.okul[c] === undefined) S.bekleyen.push(() => soru("Okul", "Çocuğun 6 yaşında. Hangi okul? (yıllık)", [
-      { t: "Devlet", s: tl(D.okul.min), f: () => { S.okul[c] = D.okul.min; } },
-      { t: "Özel", s: tl(D.okul.ort), f: () => { S.okul[c] = D.okul.ort; } },
-      { t: "Seçkin özel", s: tl(D.okul.max), f: () => { S.okul[c] = D.okul.max; } }], D.okul.src, { degisir: true, zorunlu: true }));
+      { t: "Devlet", ode: true, s: tl(D.okul.min), f: () => { S.okul[c] = D.okul.min; } },
+      { t: "Özel", ode: true, s: tl(D.okul.ort), f: () => { S.okul[c] = D.okul.ort; } },
+      { t: "Seçkin özel", ode: true, s: tl(D.okul.max), f: () => { S.okul[c] = D.okul.max; } }], D.okul.src, { degisir: true, zorunlu: true }));
     if (S.uni[c] === undefined && !S.isci[c] && (y === 18 || (y > 18 && S.dershane[c] === S.yil - 1))) S.bekleyen.push(() => uniSor(c));
   }
   if (S.dugunBekle) { S.dugunBekle = false; S.bekleyen.push(dugun); }
@@ -2214,6 +2454,7 @@ function turBasla() {
       popup("Kaza kurşunu!", "Planlamadınız ama gelecek yıl aile büyüyor.", "TAMAM", () => { $("popup").classList.remove("open"); sonraki(); }); });
   const olay = hayatOlayi(); if (olay) S.bekleyen.push(olay);
   S.bekleyen.push(anaSoru);
+  if (S.yas === 18) S.bekleyen[S.bekleyen.length - 1] = () => { anaSoru(); setTimeout(() => { if (tanitimGerek()) tanitimAc(); }, 60); };   // ilk oyun tanıtımı, ilk yılın soruları bitince
   sonraki();
 }
 // Her yılın başında ekonomi haberi (Gelir Gider sütununda): manşet ekonomiden, altında kısa haberler ve lahmacun köşesi (lahmacun hesaba girmez)
@@ -2539,7 +2780,7 @@ function haberSayfasi(sonra) {
       [terim("Reel faiz"), `<span class="${rSimdi >= 0 ? "plus" : "minus"}">${yuz(rSimdi)}</span>${S.reelOnce != null ? deg(dReel, true, true) : ""}`, TERIM["Reel faiz"]],
     ];
     if (krizde()) satirlar.unshift([terim("KRİZ"), `<span class="minus">Vadeli reel ${yuz(rSimdi)}</span>`, TERIM["KRİZ"]]);
-    bilgiPenceresi(`Göstergeler · ${S.yil}`, `<div class="ledger ayrinti">${satirlar.map(([a, d, ac]) => `<div class="line"><span><b>${a}</b><span class="y">${ac}</span></span><span class="v">${d}</span></div>`).join("")}</div>`);
+    bilgiPenceresi(`Göstergeler · ${S.yil}`, `<div class="ledger ayrinti gosterge-liste">${satirlar.map(([a, d, ac]) => `<div class="line"><b>${a}</b><span class="v">${d}</span><span class="y">${ac}</span></div>`).join("")}</div>`);
   };
 }
 // "Düşünmüyorum" dediysen fikrini değiştirmek için menüde Evlen ya da Çocuk yap çıkar (pencere bir daha açılmaz)
@@ -2555,6 +2796,75 @@ function fikirSecenekleri() {
 // Değişen 2 yer: önce fikir değiştirme (Evlen, Çocuk yap), kalan yer her yıl Araba, Gez/Tatil, Hayvan sahiplen arasından rastgele.
 // Karar menüsü (Maket 1C): Durum sütununda kompakt tetikleyici kart, tıklanınca Çift Kanatlı Pop-up (karar1CAc) açılır.
 // Erişilebilir/test uyumlu .sr-only .opts.bes düğmeleri doğrudan ilgili kategoriyi sağ kanatta açık şekilde 1C'yi açar.
+// Yatırım bölümü (v3.57): Bazı Kararlar > Yatırım ile Varlıklar > Yatırım aynı çizimi ve aynı hesabı kullanır.
+// Taslak: paylar (%5 adım), gelirin yönü (gh); `bol` yalnız paylar değişince true olur, yalnız gelir yönü değişince birikime dokunulmaz.
+function yatBakiye() {
+  dengele();
+  const vds = Math.max(0, S.vadesiz), vad = vds + Math.max(0, S.vadeli), dol = Math.max(0, S.dolar * D.kur), alt = Math.max(0, S.altin * D.altinGr);
+  return { vds, vad, dol, alt, top: vad + dol + alt };
+}
+function yatTaslakKur() {
+  const B = yatBakiye(), y = v => B.top ? Math.round(v / B.top * 20) * 5 : 0, pDol = y(B.dol), pAlt = Math.min(y(B.alt), 100 - pDol);
+  const T = { pVad: 100 - pDol - pAlt, pDol, pAlt, gh: S.gelirHesap, bol: false }; T.ilk = yatPay(T); return T;
+}
+const yatPay = T => [T.pVad, T.pDol, T.pAlt].join("/");
+const yatDegisti = T => T.bol || T.gh !== S.gelirHesap;
+const yatKesinti = (T, B) => T.bol ? Math.max(0, B.top * T.pAlt / 100 - B.alt) * (1 - altinSatis() / altinAlis()) : 0;   // yalnız altın alırken
+function yatBolumu(kok, T, degisti = () => {}) {
+  const GELIR = [["vadesiz", "Vadesiz"], ["vadeli", "Vadeli"], ["dolar", "Dolar"], ["altin", "Altın"]], var0 = yatBakiye().top > 0;
+  const satir = (id, ad, alt, uzun) => `<div class="y-sat y-${id}"><div class="y-ust${uzun ? " uzun" : ""}"><i></i><span>${ad}</span><small>${alt}</small><span class="p"></span><span class="t"></span></div><input type="range" min="0" max="100" step="5" aria-label="${ad} payı"></div>`;
+  kok.innerHTML = `<div class="yat"><div class="y-hd"><h4>Şimdiki birikimin</h4>${var0 ? `<span class="y-top"></span>` : ""}</div>`
+    + (var0 ? `<p class="y-acik">Bugünkü paranı böl. Sen değiştirmedikçe yeniden bölünmez.</p><div class="y-serit" aria-hidden="true"><i class="y-vad"></i><i class="y-dol"></i><i class="y-alt"></i></div>`
+      + satir("vad", "Vadeli", `reel ${yuz(reel())}`) + satir("dol", "Dolar", `faiz ${yuz(dolarFaiz())}`) + satir("alt", "Altın", `gr<span class="y-uz">amı</span> ${kartFiyat(altinAlis())}`, altinAlis() * S.endeks >= 1e5) + `<div class="y-son" aria-live="polite"></div>`
+      : `<p class="y-acik">Bölünecek birikim yok.</p>`)
+    + `<div class="y-iki"><div class="y-hd"><h4>Bundan sonraki gelirin</h4></div><p class="y-acik">Kira ve emekli maaşın her yıl buraya yatar. Birikimin yerinde kalır.</p>`
+    + `<div class="opts four gh">${GELIR.map(([v, t]) => `<button type="button" class="opt${T.gh === v ? " chosen" : ""}" data-v="${v}">${t}</button>`).join("")}</div></div></div>`;
+  const R = {}; ["vad", "dol", "alt"].forEach(k => R[k] = kok.querySelector(`.y-sat.y-${k}`));
+  const AD = { vad: "pVad", dol: "pDol", alt: "pAlt" };
+  const yaz = () => {
+    if (!var0) return;
+    const B = yatBakiye(), k = yatKesinti(T, B);
+    kok.querySelector(".y-top").innerHTML = `<b>${kartFiyat(B.top)}</b> <small>${usdK(B.top)}</small>`;
+    for (const id in R) {
+      const p = T[AD[id]], r = R[id].querySelector("input"), tutar = T.bol ? B.top * p / 100 : B[id], pay = T.bol ? p : Math.round(B[id] / B.top * 100);
+      r.value = p; r.style.setProperty("--v", p / 100);
+      R[id].querySelector(".p").textContent = "%" + pay; R[id].querySelector(".t").textContent = kartFiyat(tutar);
+      kok.querySelector(`.y-serit .y-${id}`).style.flexGrow = pay;
+    }
+    kok.querySelector(".y-son").innerHTML = (B.vds >= 1 ? `<span>Vadesizden taşınacak</span><b>${kartFiyat(B.vds)}</b>` : "")
+      + `<span>Altın alım satım farkı (${yuz(D.altinMakas).replace(",0", "")})</span>` + (k * S.endeks >= .5 ? `<b class="eksi">−${kartFiyat(k)}</b>` : `<b>kesinti yok</b>`)
+      + `<span>Uygulayınca birikimin</span><b>${kartFiyat(B.top - k)}</b>`;
+  };
+  // bir pay değişince kalan önce dolar ve vadeli arasında paylaşılır
+  const oynat = kim => {
+    const v = +R[kim].querySelector("input").value, k = 100 - v;
+    if (kim === "vad") { T.pVad = v; if (T.pDol + T.pAlt > k) { T.pDol = Math.min(T.pDol, k); T.pAlt = k - T.pDol; } else T.pDol = k - T.pAlt; }
+    else if (kim === "dol") { T.pDol = v; if (T.pVad + T.pAlt > k) { T.pVad = Math.min(T.pVad, k); T.pAlt = k - T.pVad; } else T.pVad = k - T.pAlt; }
+    else { T.pAlt = v; if (T.pVad + T.pDol > k) { T.pDol = Math.min(T.pDol, k); T.pVad = k - T.pDol; } else T.pVad = k - T.pDol; }
+    T.bol = yatPay(T) !== T.ilk; yaz(); degisti();
+  };
+  if (var0) for (const k in R) R[k].querySelector("input").oninput = () => oynat(k);
+  const gh = kok.querySelector(".gh");
+  gh.onclick = e => { const b = e.target.closest(".opt"); if (!b) return; [...gh.children].forEach(x => x.classList.toggle("chosen", x === b)); T.gh = b.dataset.v; degisti(); };
+  yaz();
+  return yaz;
+}
+// dugme: UYGULA düğmesine basıldı; pay değişmese de vadesizde bekleyen para vadeliye geçer
+function yatUygula(T, dugme) {
+  if (T.gh !== S.gelirHesap) { S.gelirHesap = T.gh; note("Banka", GELIR_NOT[T.gh]); }
+  const B = yatBakiye(), tasi = !T.bol && dugme && B.vds >= 1;   // v3.54: bakiye her basışta yeniden okunur, makas iki kez kesilmez
+  if (T.bol && B.top) {
+    const kesinti = yatKesinti(T, B), yeniAlt = B.top * T.pAlt / 100;
+    S.vadesiz = 0; S.vadeli = B.top * T.pVad / 100; S.dolar = B.top * T.pDol / 100 / D.kur;
+    S.altin = yeniAlt > B.alt ? S.altin + (yeniAlt - B.alt) / altinAlis() : yeniAlt / altinSatis();
+    if (kesinti > 1) kaydet("Altın: değer − enflasyon", -kesinti);
+  } else if (tasi) { S.vadeli += S.vadesiz; S.vadesiz = 0; }
+  if (T.bol || tasi) {
+    const grStr = (S.altin >= 10 ? Math.round(S.altin) : +S.altin.toFixed(1)).toLocaleString("tr-TR");
+    note("Banka", `Vadeli ${tl(S.vadeli)} (reel ${yuz(reel())}), dolar $${Math.round(S.dolar).toLocaleString("tr-TR")}${S.altin > 0.05 ? `, altın ${grStr} gr (${tl(S.altin * D.altinGr)})` : ""}.`);
+  }
+  T.bol = false; T.ilk = yatPay(T); S.yatirimYapti = true;
+}
 function kararOzetGuncelle() {
   const ozetEl = $("kararOzetList"), acBtn = document.querySelector("#feed .karar-ac-btn");
   if (!ozetEl) return;
@@ -2570,42 +2880,16 @@ function kararOzetGuncelle() {
 function karar1CAc(aktifId) {
   const menu = S.kararMenu; if (!menu || !menu.length) return;
   let seciliKat = menu.some(k => k.id === aktifId) ? aktifId : menu[0].id;
-  dengele();
-  const eskiVad = Math.max(0, S.vadeli), eskiDol = Math.max(0, S.dolar * D.kur), eskiAlt = Math.max(0, S.altin * D.altinGr);
-  const yatTop = Math.max(0, S.vadesiz) + eskiVad + eskiDol + eskiAlt;
-  const yatTaslak = {
-    pDol: yatTop ? Math.round(eskiDol / yatTop * 20) * 5 : 0,
-    pAlt: yatTop ? Math.round(eskiAlt / yatTop * 20) * 5 : 0,
-    pVad: 100,
-    gh: S.gelirHesap,
-    degisti: false
-  };
-  if (yatTaslak.pDol + yatTaslak.pAlt > 100) yatTaslak.pAlt = 100 - yatTaslak.pDol;
-  yatTaslak.pVad = 100 - yatTaslak.pDol - yatTaslak.pAlt;
+  const yatTaslak = yatTaslakKur();
   const duz = t => (t || "").replace(/<small class="usdAlt">.*?<\/small>/g, "").replace(/<[^>]+>/g, "");
   const secimBul = katId => S.secimler.find(x => x._menu && x._katId === katId);
-  const yatUygula = () => {
-    if (yatTaslak.gh !== S.gelirHesap) { S.gelirHesap = yatTaslak.gh; note("Banka", GELIR_NOT[yatTaslak.gh]); }
-    if (yatTop) {
-      // v3.54: bakiye her basışta yeniden okunur; pencere açılışındaki değerle tekrar basınca altın yeniden ekleniyordu
-      dengele();
-      const altNow = Math.max(0, S.altin * D.altinGr), top = Math.max(0, S.vadesiz) + Math.max(0, S.vadeli) + Math.max(0, S.dolar * D.kur) + altNow;
-      S.vadesiz = 0; S.vadeli = top * (yatTaslak.pVad / 100); S.dolar = top * (yatTaslak.pDol / 100) / D.kur;
-      const yeniAltTL = top * (yatTaslak.pAlt / 100);
-      if (yeniAltTL > altNow) {
-        const fark = yeniAltTL - altNow, makasKayip = fark * (1 - altinSatis() / altinAlis());
-        S.altin += fark / altinAlis();
-        if (makasKayip > 1) kaydet("Altın: değer − enflasyon", -makasKayip);
-      } else S.altin = yeniAltTL / altinSatis();
-      const grStr = (S.altin >= 10 ? Math.round(S.altin) : +S.altin.toFixed(1)).toLocaleString("tr-TR");
-      note("Banka", `Vadeli ${tl(S.vadeli)} (reel ${yuz(reel())}), dolar $${Math.round(S.dolar).toLocaleString("tr-TR")}${S.altin > 0.05 ? `, altın ${grStr} gr (${tl(S.altin * D.altinGr)})` : ""}.`);
-    }
-    yatTaslak.degisti = false; S.yatirimYapti = true;
+  const yatirimYap = dugme => {
+    yatUygula(yatTaslak, dugme);
     const yKat = menu.find(k => k.id === "yatirim"); if (yKat && yKat.dugme) yKat.dugme.classList.add("chosen");
     ciz(); kararOzetGuncelle();
   };
   popup("Bazı Kararlar Verilmeli", `<div class="kanat-govde"><div class="kanat-sol"></div><div class="kanat-sag"></div></div>`, "TAMAM", () => {
-    if (yatTaslak.degisti) yatUygula();
+    if (yatDegisti(yatTaslak)) yatirimYap(false);
     $("popup").classList.remove("open"); const pi = $("popIptal"); if (pi) pi.remove();
     setTimeout(() => $("go").focus());
   });
@@ -2627,47 +2911,30 @@ function karar1CAc(aktifId) {
     const kat = menu.find(k => k.id === seciliKat);
     if (!kat) return;
     if (kat.id === "yatirim") {
-      const GELIR = [["vadesiz", "Vadesiz"], ["vadeli", "Vadeli"], ["dolar", "Dolar"], ["altin", "Altın"]];
-      sagEl.innerHTML = `<h4 class="kanat-sag-baslik">${kat.t}</h4>`
-        + `<p class="kanat-sag-soru">${yatTop ? `Birikimin <b>${tl(yatTop)}</b>` : "Bölünecek birikim yok."}</p>`
-        + `<div class="yat">`
-        + (yatTop ? `<h4>Birikimin nerede dursun?</h4>`
-          + `<div class="yatSatir"><div class="uclar"><span>Vadeli <small>(reel ${yuz(reel())})</small></span><b id="yVadLbl">%${yatTaslak.pVad}</b></div><input type="range" id="yVad" min="0" max="100" step="5" value="${yatTaslak.pVad}" aria-label="Vadeli payı"></div>`
-          + `<div class="yatSatir"><div class="uclar"><span>Dolar <small>(faiz ${yuz(dolarFaiz())})</small></span><b id="yDolLbl">%${yatTaslak.pDol}</b></div><input type="range" id="yDol" min="0" max="100" step="5" value="${yatTaslak.pDol}" aria-label="Dolar payı"></div>`
-          + `<div class="yatSatir"><div class="uclar"><span>Altın <small>(alış ${tlTL(altinAlis())} · makas %1)</small></span><b id="yAltLbl">%${yatTaslak.pAlt}</b></div><input type="range" id="yAlt" min="0" max="100" step="5" value="${yatTaslak.pAlt}" aria-label="Altın payı"></div>`
-          + `<div class="oran"></div>` : "")
-        + `<h4>Gelirin her yıl nereye gitsin?</h4><div class="opts four gh">${GELIR.map(([v, t]) => `<button type="button" class="opt${yatTaslak.gh === v ? " chosen" : ""}" data-v="${v}">${t}</button>`).join("")}</div>`
-        + `<button type="button" class="opt yat-uygula" id="yatUygulaBtn">YATIRIMI UYGULA</button></div>`;
-      const rVad = $("yVad"), rDol = $("yDol"), rAlt = $("yAlt"), lb = sagEl.querySelector(".yat .oran"), ghKutu = sagEl.querySelector(".yat .gh");
-      const guncelle = kim => {
-        if (kim === "vad") { yatTaslak.pVad = +rVad.value; const k = 100 - yatTaslak.pVad; if (yatTaslak.pDol + yatTaslak.pAlt > k) { yatTaslak.pDol = Math.min(yatTaslak.pDol, k); yatTaslak.pAlt = k - yatTaslak.pDol; } else yatTaslak.pDol = k - yatTaslak.pAlt; }
-        else if (kim === "dol") { yatTaslak.pDol = +rDol.value; const k = 100 - yatTaslak.pDol; if (yatTaslak.pVad + yatTaslak.pAlt > k) { yatTaslak.pVad = Math.min(yatTaslak.pVad, k); yatTaslak.pAlt = k - yatTaslak.pVad; } else yatTaslak.pVad = k - yatTaslak.pAlt; }
-        else if (kim === "alt") { yatTaslak.pAlt = +rAlt.value; const k = 100 - yatTaslak.pAlt; if (yatTaslak.pVad + yatTaslak.pDol > k) { yatTaslak.pDol = Math.min(yatTaslak.pDol, k); yatTaslak.pVad = k - yatTaslak.pDol; } else yatTaslak.pVad = k - yatTaslak.pDol; }
-        rVad.value = yatTaslak.pVad; rDol.value = yatTaslak.pDol; rAlt.value = yatTaslak.pAlt;
-        $("yVadLbl").textContent = "%" + yatTaslak.pVad; $("yDolLbl").textContent = "%" + yatTaslak.pDol; $("yAltLbl").textContent = "%" + yatTaslak.pAlt;
-        lb.textContent = `%${yatTaslak.pVad} vadeli · %${yatTaslak.pDol} dolar · %${yatTaslak.pAlt} altın`;
-        if (kim) { yatTaslak.degisti = true; $("yatUygulaBtn").textContent = "YATIRIMI UYGULA"; }
-      };
-      if (rDol) { guncelle(); rVad.oninput = () => guncelle("vad"); rDol.oninput = () => guncelle("dol"); rAlt.oninput = () => guncelle("alt"); }
-      ghKutu.onclick = e => { const b = e.target.closest(".opt"); if (!b) return; [...ghKutu.children].forEach(x => x.classList.remove("chosen")); b.classList.add("chosen"); yatTaslak.gh = b.dataset.v; yatTaslak.degisti = true; $("yatUygulaBtn").textContent = "YATIRIMI UYGULA"; };
-      $("yatUygulaBtn").onclick = () => { if (yatTaslak.degisti) { yatUygula(); solCiz(); } $("yatUygulaBtn").textContent = "UYGULANDI ✓"; };   // v3.54: ayar değişmeden basınca bir şey olmaz, makas yeniden kesilmez
+      const yaz = yatBolumu(sagEl, yatTaslak, () => { uygulaBtn.textContent = "YATIRIMI UYGULA"; });
+      sagEl.querySelector(".yat").insertAdjacentHTML("beforeend", `<button type="button" class="opt yat-uygula" id="yatUygulaBtn">YATIRIMI UYGULA</button>`);
+      const uygulaBtn = $("yatUygulaBtn");
+      uygulaBtn.onclick = () => { if (yatDegisti(yatTaslak) || S.vadesiz >= 1) { yatirimYap(true); solCiz(); yaz(); } uygulaBtn.textContent = "UYGULANDI ✓"; };   // v3.54: ayar değişmeden basınca bir şey olmaz
       return;
     }
     const mevcut = secimBul(kat.id);
     const oncekiSecimler = S.secimler;
     if (mevcut) S.secimler = S.secimler.filter(x => x !== mevcut);
-    const secenekler = kat.secenekler();
+    const secenekler = kat.secenekler(), H = harcanabilir(), fk = secenekler.some(s => s.kart), takas = (secenekler.find(s => s.takas) || {}).takas;
     S.secimler = oncekiSecimler;
-    const sinif = secenekler.length === 4 ? "" : secenekler.length === 3 ? (secenekler.some(x => duz(x.s).length > 22 || duz(x.t).length > 24) ? "" : "three") : "one";
-    sagEl.innerHTML = `<h4 class="kanat-sag-baslik">${kat.t}</h4><p class="kanat-sag-soru">${kat.soru}</p><div class="opts${sinif ? " " + sinif : ""}"></div>`
+    const sinif = secenekler.length === 4 ? "" : secenekler.length === 3 ? (!fk && secenekler.some(x => duz(x.s).length > 22 || duz(x.t).length > 24) ? "" : "three") : "one";
+    sagEl.innerHTML = `<h4 class="kanat-sag-baslik">${kat.t}</h4><p class="kanat-sag-soru">${kat.soru}</p>`
+      + (fk ? `<div class="fk-elde"><span>Harcayabileceğin</span><span><b>${H * S.endeks < 1e10 ? tlTL(H) : (H < 0 ? "−" : "") + paraKisa(H * S.endeks)}</b> <small>${usdK(H)}</small></span>${takas ? `<span class="fk-takas">Eski araban takasta</span><span class="fk-takas">+${kartFiyat(takas)}</span>` : ""}</div>` : "")
+      + `<div class="opts${sinif ? " " + sinif : ""}${fk ? " fk" : ""}"></div>`
       + (kat.src ? `<div class="src">(Kaynak: ${kat.src})</div>` : "");
     const box = sagEl.querySelector(".opts");
     secenekler.forEach((s, idx) => {
       const b = document.createElement("button"); b.type = "button";
       const seciliBu = !!(mevcut && mevcut._optIdx === idx);
-      b.className = "opt" + (s.cls ? " " + s.cls : "") + (seciliBu ? " chosen" : "");
-      b.innerHTML = s.t + (s.s ? `<small>${s.s}</small>` : "");
-      if (s.kapali && !seciliBu) b.disabled = true;
+      b.className = "opt" + (s.cls ? " " + s.cls : "") + (s.kart ? " fk-k" : "") + (seciliBu ? " chosen" : "");
+      b.innerHTML = s.kart ? kartIc(s, H, seciliBu) : s.t + (s.s ? `<small>${s.s}</small>` : "");
+      if (s.kart) b.setAttribute("aria-pressed", seciliBu);
+      if ((s.kapali || s.kart && (s.tutar || 0) > H) && !seciliBu) b.disabled = true;
       b.onclick = () => {
         if (seciliBu) {
           S.secimler = S.secimler.filter(x => x !== mevcut);
@@ -2769,7 +3036,7 @@ function anaSoru() {
 function sigortaSoru() {
   const E = D.emeklilik;
   soru("SGK", `Prim yatırmaya ne kadar erken başlarsan o kadar iyi.<div class="aciklama">Çalışmadan emekli olabilirsin: isteğe bağlı sigorta başlatırsan ${E.yil} yıl ve yaş şartından sonra emekli maaşı alırsın (aylık ${tl(E.maas)}).${kuralSatiri()}</div>`, [
-    { t: "Yatırmaya Başla", s: `aylık ${tl(E.prim)}`, f: () => { sigortaBasla(); note("SGK", sgkDurum(), { src: E.src }); } },
+    { t: "Yatırmaya Başla", ode: true, s: `aylık ${tl(E.prim)}`, f: () => { sigortaBasla(); note("SGK", sgkDurum(), { src: E.src }); } },
     { t: "Şimdilik hayır", s: `yalnız GSS, aylık ${tl(D.gss)}`, f: () => note("SGK", sgkDurum(), { src: E.src }) }], "", { zorunlu: true, cls: "iki" });   // v3.26: pencerede; veraset penceresi kapanınca hemen açılır (zorunluSor açık pencereyi bekler)
 }
 // Emeklilik kuralı sigortanın başladığı yıla bağlıdır, doğum yılına değil (GDD > Oyun Datası > EYT). Oyuncu erkek tablosuyla:
@@ -2810,56 +3077,18 @@ function sgkDurum() {
     : `Sigortalısın: prim ${S.primYil}/${E.yil} yıl (aylık ${tl(E.prim)}, GSS dahil). Kesintisiz ödersen ${tahminiEmekli()} yaşında emekli maaşı alırsın (aylık ${tl(E.maas)}).${kuralSatiri()}`;
   return `Sigortasızsın: yalnız GSS ödüyorsun (aylık ${tl(D.gss)}). İsteğe bağlı sigorta başlatırsan (aylık ${tl(E.prim)}) ${E.yil} yıl ve yaş şartından sonra emekli maaşı alırsın (aylık ${tl(E.maas)}).${kuralSatiri()}`;
 }
-function vadeliYuzde() {                     // birikim: vadeli, dolar ve altın arasında dağılım, altında gelirin yönü
+function vadeliYuzde() {                     // Varlıklar > Yatırım: aynı bölüm ayrı pencerede
   if (S.bitti) return;
-  dengele();
-  const eskiVad = Math.max(0, S.vadeli), eskiDol = Math.max(0, S.dolar * D.kur), eskiAlt = Math.max(0, S.altin * D.altinGr);
-  const top = Math.max(0, S.vadesiz) + eskiVad + eskiDol + eskiAlt;
-  let pDol = top ? Math.round(eskiDol / top * 20) * 5 : 0;
-  let pAlt = top ? Math.round(eskiAlt / top * 20) * 5 : 0;
-  if (pDol + pAlt > 100) pAlt = 100 - pDol;
-  let pVad = 100 - pDol - pAlt;
-  const sahip = S.altSahip; S.altSahip = null;
-  popup("Yatırım", top ? `Birikimin <b>${tl(top)}</b>` : "Bölünecek birikim yok.", "UYGULA", () => uygula());
-  const d = $("popM");
-  const GELIR = [["vadesiz", "Vadesiz"], ["vadeli", "Vadeli"], ["dolar", "Dolar"], ["altin", "Altın"]];
-  d.insertAdjacentHTML("beforeend", `<div class="yat">`
-    + (top ? `<h4>Birikimin nerede dursun?</h4>`
-      + `<div class="yatSatir"><div class="uclar"><span>Vadeli <small>(reel ${yuz(reel())})</small></span><b id="yVadLbl">%${pVad}</b></div><input type="range" id="yVad" min="0" max="100" step="5" value="${pVad}" aria-label="Vadeli payı"></div>`
-      + `<div class="yatSatir"><div class="uclar"><span>Dolar <small>(faiz ${yuz(dolarFaiz())})</small></span><b id="yDolLbl">%${pDol}</b></div><input type="range" id="yDol" min="0" max="100" step="5" value="${pDol}" aria-label="Dolar payı"></div>`
-      + `<div class="yatSatir"><div class="uclar"><span>Altın <small>(alış ${tlTL(altinAlis())} · makas %1)</small></span><b id="yAltLbl">%${pAlt}</b></div><input type="range" id="yAlt" min="0" max="100" step="5" value="${pAlt}" aria-label="Altın payı"></div>`
-      + `<div class="oran"></div>` : "")
-    + `<h4>Gelirin her yıl nereye gitsin?</h4><div class="opts four gh">${GELIR.map(([v, t]) => `<button class="opt${S.gelirHesap === v ? " chosen" : ""}" data-v="${v}">${t}</button>`).join("")}</div></div>`);
-  kapatDugmesi();
-  const rVad = $("yVad"), rDol = $("yDol"), rAlt = $("yAlt"), lb = d.querySelector(".yat .oran"), ghKutu = d.querySelector(".yat .gh");
-  const guncelle = (kim) => {
-    if (kim === "vad") { pVad = +rVad.value; const k = 100 - pVad; if (pDol + pAlt > k) { pDol = Math.min(pDol, k); pAlt = k - pDol; } else pDol = k - pAlt; }
-    else if (kim === "dol") { pDol = +rDol.value; const k = 100 - pDol; if (pVad + pAlt > k) { pVad = Math.min(pVad, k); pAlt = k - pVad; } else pVad = k - pAlt; }
-    else if (kim === "alt") { pAlt = +rAlt.value; const k = 100 - pAlt; if (pVad + pDol > k) { pDol = Math.min(pDol, k); pVad = k - pDol; } else pVad = k - pDol; }
-    rVad.value = pVad; rDol.value = pDol; rAlt.value = pAlt;
-    $("yVadLbl").textContent = "%" + pVad; $("yDolLbl").textContent = "%" + pDol; $("yAltLbl").textContent = "%" + pAlt;
-    lb.textContent = `%${pVad} vadeli · %${pDol} dolar · %${pAlt} altın`;
-  };
-  if (rDol) { guncelle(); rVad.oninput = () => guncelle("vad"); rDol.oninput = () => guncelle("dol"); rAlt.oninput = () => guncelle("alt"); rDol.focus(); }
-  ghKutu.onclick = e => { const b = e.target.closest(".opt"); if (!b) return; [...ghKutu.children].forEach(x => x.classList.remove("chosen")); b.classList.add("chosen"); };
-  const uygula = () => {
-    const gh = (ghKutu.querySelector(".chosen") || {}).dataset?.v || S.gelirHesap;
-    if (gh !== S.gelirHesap) { S.gelirHesap = gh; note("Banka", GELIR_NOT[gh]); }
-    if (rDol) {
-      S.vadesiz = 0; S.vadeli = top * (pVad / 100); S.dolar = top * (pDol / 100) / D.kur;
-      const yeniAltTL = top * (pAlt / 100);
-      if (yeniAltTL > eskiAlt) {
-        const fark = yeniAltTL - eskiAlt, makasKayip = fark * (1 - altinSatis() / altinAlis());
-        S.altin += fark / altinAlis();
-        if (makasKayip > 1) kaydet("Altın: değer − enflasyon", -makasKayip);
-      } else S.altin = yeniAltTL / altinSatis();
-      const grStr = (S.altin >= 10 ? Math.round(S.altin) : +S.altin.toFixed(1)).toLocaleString("tr-TR");
-      note("Banka", `Vadeli ${tl(S.vadeli)} (reel ${yuz(reel())}), dolar $${Math.round(S.dolar).toLocaleString("tr-TR")}${S.altin > 0.05 ? `, altın ${grStr} gr (${tl(S.altin * D.altinGr)})` : ""}.`);
-    }
+  const T = yatTaslakKur(), sahip = S.altSahip; S.altSahip = null;
+  popup("Yatırım", "", "UYGULA", () => {
+    yatUygula(T, true);
     $("popup").classList.remove("open"); const pi = $("popIptal"); if (pi) pi.remove();
-    S.yatirimYapti = true; if (sahip) sahip.b.classList.add("chosen");
+    if (sahip) sahip.b.classList.add("chosen");
     ciz(); setTimeout(() => $("go").focus());
-  };
+  });
+  yatBolumu($("popM"), T);
+  kapatDugmesi();
+  const ilk = $("popM").querySelector("input[type=range]"); if (ilk) ilk.focus();
 }
 // Değiştir: araba için yeni model (eskisi takasta), ev için başka bir ev (bu ev satılır); seçim DEVAM'da uygulanır
 const SEG = { ucuz: "Ucuz", orta: "Orta", luks: "Lüks" };
@@ -2871,7 +3100,7 @@ function degistir(id) {
   const i = +id.slice(2), eskiAd = evAdi(i), eskiSemt = evB(i).ad, sd = satisDegeri(id), surum = S.evSurum;
   zorunluSor("Emlakçı", `${eskiAd} evini satıp hangisine geçeceksin? (harç %2 dahil)`, ["ucuz", "orta", "luks"].map(k => {
     const E = D.evler[k], yeni = evSecenegi(k, eskiSemt), f = yeni.fiyat * (1 + D.harc), yetmez = harcanabilir() + sd < f;
-    return { t: `${SEG[k]} · ${yeni.ad} ${yeni.tip}`, s: tl(f) + (yetmez ? "<br>" + nakitYetmez() : ""), kapali: yetmez, tutar: f - sd, f: () => {
+    return { t: `${SEG[k]} · ${yeni.ad} ${yeni.tip}`, s: tl(f) + (yetmez ? "<br>" + nakitYetmez(f - sd - harcanabilir()) : ""), kapali: yetmez, tutar: f - sd, f: () => {
       // arada bir ev satıldıysa ya da değiştirildiyse liste kaymıştır: yanlış evi satmamak için iptal
       if (S.evSurum !== surum || S.evler[i] === undefined) return note("Emlakçı", `Ev listen değişti, ${eskiAd} evini değiştirme iptal edildi.`);
       if (nakit() + satisDegeri("ev" + i) < f) return note("Emlakçı", `Paran yetmedi, ${eskiAd} evini değiştiremedin.`);
@@ -2886,7 +3115,8 @@ function evSecenekler() {
   return ["ucuz", "orta", "luks"].map(k => {
     const E = D.evler[k], yeni = evSecenegi(k), f = yeni.fiyat * (1 + D.harc), ad = `${yeni.ad} ${yeni.tip}`;
     const yetmez = harcanabilir() < f;
-    return { t: `${SEG[k]} · ${ad}`, ad: ilk ? "Ev" : "Kiralık ev", s: tl(f) + (yetmez ? "<br>" + nakitYetmez() : ilk ? "" : `<br>kira ${tl(yeni.kira)}`), kapali: yetmez, tutar: f, f: () => {
+    return { t: `${SEG[k]} · ${ad}`, ad: ilk ? "Ev" : "Kiralık ev", s: tl(f) + (yetmez ? "<br>" + nakitYetmez(f - harcanabilir()) : ilk ? "" : `<br>kira ${tl(yeni.kira)}`), kapali: yetmez, tutar: f,
+      kart: { sinif: SEG[k], ad, fiyat: f, alt: !ilk ? `Kira ${kartFiyat(yeni.kira)}/ay` : S.oturulanEv === -1 ? konforYaz(konforFarki({ evler: [k], evBilgi: [yeni], oturulanEv: 0 })) : "" }, f: () => {
       if (nakit() < f) return note("Emlakçı", `Paran yetmedi, ${ad} evini alamadın.`);
       const yerles = ilk && S.oturulanEv === -1;
       S.evler.push(k); S.evYas[S.evler.length - 1] = 0; S.evBilgi[S.evler.length - 1] = yeni; S.alEv++; al("Ev alımı", f);
@@ -2911,7 +3141,8 @@ function arabaSecenek(yenile) {
     const A = D.arabalar[k];   // listede yalnız fiyat; yıllık masraf alınca Araba kutusunda
     const takas = yenile && S.araba ? satisDegeri("araba") : 0, yetmez = harcanabilir() + takas < A.fiyat;
     const model = S.arabaTeklif.m[k];
-    return { k, ad: "Araba", t: { ucuz: "Ucuz", orta: "Orta", luks: "Lüks" }[k] + " · " + model + (A.yas0 ? ` (${A.yas0} yaşında)` : " (sıfır)"), s: tl(A.fiyat) + (yetmez ? " · " + nakitYetmez() : ""), kapali: yetmez, tutar: A.fiyat - takas, f: () => {
+    return { k, ad: "Araba", t: { ucuz: "Ucuz", orta: "Orta", luks: "Lüks" }[k] + " · " + model + (A.yas0 ? ` (${A.yas0} yaşında)` : " (sıfır)"), s: tl(A.fiyat) + (yetmez ? " · " + nakitYetmez(A.fiyat - takas - harcanabilir()) : ""), kapali: yetmez, tutar: A.fiyat - takas, takas,
+      kart: { sinif: `${SEG[k]} · ${A.yas0 ? A.yas0 + " yaşında" : "sıfır"}`, ad: model, fiyat: A.fiyat, alt: konforYaz(konforFarki({ araba: k })) }, f: () => {
       if (nakit() + (yenile && S.araba ? satisDegeri("araba") : 0) < A.fiyat) return note("Galeri", `Paran yetmedi, ${model} alınamadı.`);
       if (yenile && S.araba) { const d = satisDegeri("araba"); gelir("Araba satışı", d); note("Galeri", `Eski araban takasta ${tl(d)}'ye gitti.`); }
       S.araba = k; S.arabaAd = model; S.arabaYil = 0; S.alAraba++; al("Araba alımı", A.fiyat); note("Galeri", `${model} aldın: <b class="minus">−${tl(A.fiyat)}</b>`, { src: A.src + "; model adı süs, fiyat segmentin" });
@@ -2924,7 +3155,8 @@ function esArabaSecenek() {
   }
   return ["ucuz", "orta", "luks"].map(k => {
     const A = D.arabalar[k], model = S.esArabaTeklif.m[k], yetmez = harcanabilir() < A.fiyat;
-    return { ad: "Eşine araba", t: SEG[k] + " · " + model + (A.yas0 ? ` (${A.yas0} yaşında)` : " (sıfır)"), s: tl(A.fiyat) + (yetmez ? " · " + nakitYetmez() : ""), kapali: yetmez, tutar: A.fiyat, f: () => {
+    return { ad: "Eşine araba", t: SEG[k] + " · " + model + (A.yas0 ? ` (${A.yas0} yaşında)` : " (sıfır)"), s: tl(A.fiyat) + (yetmez ? " · " + nakitYetmez(A.fiyat - harcanabilir()) : ""), kapali: yetmez, tutar: A.fiyat,
+      kart: { sinif: `${SEG[k]} · ${A.yas0 ? A.yas0 + " yaşında" : "sıfır"}`, ad: model, fiyat: A.fiyat, alt: konforYaz(konforFarki({ esAraba: { k, ad: model, yil: 0 } })) }, f: () => {
       if (nakit() < A.fiyat) return note("Galeri", `Paran yetmedi, ${model} alınamadı.`);
       S.esAraba = { k, ad: model, yil: 0 }; S.alAraba++; al("Araba alımı", A.fiyat); note("Galeri", `Eşine ${model} aldın: <b class="minus">−${tl(A.fiyat)}</b>`, { src: A.src + "; model adı süs, fiyat segmentin" });
     } };
@@ -2937,9 +3169,9 @@ function esArabaSec() {
 function eglenSecenekler() {
   const k = S.es ? D.tatil : D.eglence, ad = S.es ? "Tatil" : "Gezme ve eğlence", kisa = S.es ? " Tatil" : " Eğlence";
   return [
-    { t: "Ekonomik", ad: "Ekonomik" + kisa, s: tl(k.min), tutar: k.min, f: () => { S.gezdi = true; S.gez[S.yas] = 1; S.alTatil++; al(ad, k.min); } },
-    { t: "Normal", ad: "Normal" + kisa, s: tl(k.ort), tutar: k.ort, f: () => { S.gezdi = true; S.gez[S.yas] = 2; S.alTatil++; al(ad, k.ort); } },
-    { t: "Lüks", ad: "Lüks" + kisa, s: tl(k.max), tutar: k.max, f: () => { S.gezdi = true; S.gez[S.yas] = 3; S.alTatil++; al(ad, k.max); } }];
+    { t: "Ekonomik", ad: "Ekonomik" + kisa, s: tl(k.min), tutar: k.min, kart: { fiyat: k.min, alt: "2 yıl konfor +1" }, f: () => { S.gezdi = true; S.gez[S.yas] = 1; S.alTatil++; al(ad, k.min); } },
+    { t: "Normal", ad: "Normal" + kisa, s: tl(k.ort), tutar: k.ort, kart: { fiyat: k.ort, alt: "2 yıl konfor +2" }, f: () => { S.gezdi = true; S.gez[S.yas] = 2; S.alTatil++; al(ad, k.ort); } },
+    { t: "Lüks", ad: "Lüks" + kisa, s: tl(k.max), tutar: k.max, kart: { fiyat: k.max, alt: "2 yıl konfor +3" }, f: () => { S.gezdi = true; S.gez[S.yas] = 3; S.alTatil++; al(ad, k.max); } }];
 }
 function eglen() {
   soru(S.es ? "Tatile çık" : "Gez, eğlen", "Bütçen ne olsun?", eglenSecenekler(), "", { degisir: true, tek: true });
@@ -2997,9 +3229,9 @@ function hayatOlayi() {
     return () => soru("Galeri", `${arabaAdi()} ${arabaYas()} yaşında, arızalar artıyor. Ne yapacaksın? (yenilerken eskisi takasta gider)`, [{ t: "İdare et", s: "", f: () => {} },
       { t: "Arabanı sat", s: `+${tl(sd)}`, f: () => { if (S.araba) sat("araba"); } }, ...L], "", { degisir: true, zorunlu: true, cls: "v6-karma", kartCls: "v6-genis" });
   }
-  if (!S.sigortali && !S.emekli && !S.sgkSorma && a < KO.primYas && Math.random() < KO.prim)
+  if (a > 18 && !S.sigortali && !S.emekli && !S.sgkSorma && a < KO.primYas && Math.random() < KO.prim)   // ilk yıl sigortaSoru zaten sorar
     return () => soru("SGK", 'Prim yatırmaya ne kadar erken başlarsan o kadar iyi.<div class="aciklama">' + sgkDurum() + "</div>", [
-      { t: "Yatırmaya Başla", s: `aylık ${tl(D.emeklilik.prim)}`, f: () => { sigortaBasla(); note("SGK", sgkDurum(), { src: D.emeklilik.src }); } },
+      { t: "Yatırmaya Başla", ode: true, s: `aylık ${tl(D.emeklilik.prim)}`, f: () => { sigortaBasla(); note("SGK", sgkDurum(), { src: D.emeklilik.src }); } },
       { t: "Hayır", s: "", f: () => {} },
       { t: "Bir daha sorma", s: "kutudan yine başlarsın", f: () => { S.sgkSorma = true; } }], "", { degisir: true, zorunlu: true, cls: "three" });
   return null;
@@ -3016,13 +3248,12 @@ function duyuru(baslik, metin, dugme = "TAMAM", gazete = false, sonra = null) {
   if (sonra) popSonra = sonra;
   if (gazete) gazeteSayfasi();
 }
-// Haber penceresi gazete sayfası olur: ilk gazete (18 yaş) 80'ler, öteki tüm yıllar 90'lar şablonu; geniş ekran 394 px (çift kolon), dar ekran 340 px (tek kolon).
-function gazeteDonem(y) { return y < 1990 ? "80" : y < 2000 ? "90" : y < 2010 ? "00" : y < 2020 ? "10" : y < 2030 ? "20" : y < 2040 ? "30" : y < 2050 ? "40" : y < 2060 ? "50" : "60"; }
+// Haber penceresi gazete sayfası olur, bütün sayılar aynı şablon; geniş ekran 394 px (çift kolon), dar ekran 340 px (tek kolon).
 function gazeteSayfasi() {
   sesCal("gazete");
   const k = document.querySelector("#popup .card");
   delete k.dataset.tema; k.querySelectorAll(".mkVida").forEach(v => v.remove());   // v3.54: önceki pencerenin teması gazeteye geçmesin
-  k.classList.remove("v5"); k.classList.add("gzt"); k.dataset.donem = S.yas === 18 ? "80" : "90";
+  k.classList.remove("v5"); k.classList.add("gzt"); k.dataset.donem = "90";
   delete k.dataset.ust;
   $("popup").dataset.disKapat = "1";
   const sayi = Math.max(1, S.yas - 17);
@@ -3049,29 +3280,29 @@ function sacmalaSecenekler() {
   if (!S.sacmalaTeklif || S.sacmalaTeklif.yil !== S.yil) {
     const bahis = Math.round((Z.bahis[0] + Math.random() * (Z.bahis[1] - Z.bahis[0])) / 1000) * 1000;
     const tumu = [
-      () => ({ t: "Sayısal Loto: 100 kolon", s: tl(LOTO.kolon * LOTO.fiyat), f: loto }),
-      () => ({ t: "Kuzenine borç ver", s: tl(250000), tutar: 250000, f: () => { al("Kuzene borç", 250000); S.kuzenBorc = (S.kuzenBorc || 0) + 250000; note("Kuzen", "\"Ay sonu kesin veririm.\" Bakalım."); } }),
-      () => ({ t: "Dünya turuna çık", s: tl(1500000), tutar: 1500000, f: () => { S.gezdi = true; S.gez[S.yas] = 3; S.tur = S.yas; S.alTatil++; al("Dünya turu", 1500000); note("Pasaport", "Dünyayı gördün. (tutar örnek)"); } }),
-      () => ({ t: "Bungee jumping yap", s: tl(6000) + (S.yas >= 55 ? " · yaşın ilerledi, risklidir" : ""), f: () => { al("Bungee jumping", 6000);
+      () => ({ t: "Sayısal Loto: 100 kolon", s: tl(LOTO.kolon * LOTO.fiyat), tutar: LOTO.kolon * LOTO.fiyat, kart: { fiyat: LOTO.kolon * LOTO.fiyat }, f: loto }),
+      () => ({ t: "Kuzenine borç ver", s: tl(250000), tutar: 250000, kart: { fiyat: 250000 }, f: () => { al("Kuzene borç", 250000); S.kuzenBorc = (S.kuzenBorc || 0) + 250000; note("Kuzen", "\"Ay sonu kesin veririm.\" Bakalım."); } }),
+      () => ({ t: "Dünya turuna çık", s: tl(1500000), tutar: 1500000, kart: { fiyat: 1500000, alt: `2 yıl konfor +${3 + D.konforPuan.tur}` }, f: () => { S.gezdi = true; S.gez[S.yas] = 3; S.tur = S.yas; S.alTatil++; al("Dünya turu", 1500000); note("Pasaport", "Dünyayı gördün. (tutar örnek)"); } }),
+      () => ({ t: "Bungee jumping yap", s: tl(6000) + (S.yas >= 55 ? " · yaşın ilerledi, risklidir" : ""), tutar: 6000, kart: { fiyat: 6000, alt: S.yas >= 55 ? "Yaşın ilerledi, riskli" : "" }, f: () => { al("Bungee jumping", 6000);
         const B = D.olasilik, olum = S.yas < B.bungeeYas ? 0 : S.yas <= B.bungeeYas + 10 ? B.bungeeIlk + (S.yas - B.bungeeYas) * B.bungeeArtis : B.bungeeUst;
         if (Math.random() < olum) S.olum = "bungee"; else note("Köprü", S.yas >= 60 ? "Atladın. İp dayandı, kalbin de bu sefer dayandı. (tutar örnek)" : "Atladın, çığlığın vadiye yayıldı. İp dayandı. (tutar örnek)"); } }),
-      () => ({ t: "Kriptoya yatır", s: tl(100000), f: () => { al("Kripto", 100000); const r = Math.random(), k = r < .55 ? .2 : r < .80 ? 2 : r < .84 ? 3 : 1;
+      () => ({ t: "Kriptoya yatır", s: tl(100000), tutar: 100000, kart: { fiyat: 100000 }, f: () => { al("Kripto", 100000); const r = Math.random(), k = r < .55 ? .2 : r < .80 ? 2 : r < .84 ? 3 : 1;
         if (k > 0) gelir("Kripto satışı", 100000 * k);
         note("Borsa", k < 1 ? `Coin %80 düştü, ${tl(100000 * k)} kaldı.` : k === 1 ? "Bir yıl inip çıktı, aynı yere geldi." : `Coin ${k} katına çıktı: ${tl(100000 * k)}. Şanslısın, bir dahakine bu kadar olmayabilir.`); } }),
-      () => ({ t: "Falcıya git", s: tl(Z.falci), f: () => { al("Falcı", Z.falci); note("Falcı", "Fincanı çevirdi: \"Üç vakte kadar para gelecek veya gidecek.\" (tutar örnek)"); } }),
-      () => ({ t: "Bahis oyna", s: tl(bahis), tutar: bahis, f: () => { al("Şans oyunları", bahis); note("Bayi", `Kuponu yatırdın: <b class="minus">−${tl(bahis)}</b>. Tabi ki kaybettin.`); } }),
-      !S.kafe && (() => ({ t: "Arkadaşının kafesine ortak ol", s: tl(Z.kafe), tutar: Z.kafe, f: () => { al("Kafe ortaklığı", Z.kafe); S.kafe = { para: Z.kafe, yil: 0 };
+      () => ({ t: "Falcıya git", s: tl(Z.falci), tutar: Z.falci, kart: { fiyat: Z.falci }, f: () => { al("Falcı", Z.falci); note("Falcı", "Fincanı çevirdi: \"Üç vakte kadar para gelecek veya gidecek.\" (tutar örnek)"); } }),
+      () => ({ t: "Bahis oyna", s: tl(bahis), tutar: bahis, kart: { fiyat: bahis }, f: () => { al("Şans oyunları", bahis); note("Bayi", `Kuponu yatırdın: <b class="minus">−${tl(bahis)}</b>. Tabi ki kaybettin.`); } }),
+      !S.kafe && (() => ({ t: "Arkadaşının kafesine ortak ol", s: tl(Z.kafe), tutar: Z.kafe, kart: { fiyat: Z.kafe }, f: () => { al("Kafe ortaklığı", Z.kafe); S.kafe = { para: Z.kafe, yil: 0 };
         note("Arkadaşın", "\"Bu iş patlar abi.\" Kafe ortaklığın Varlıklar'da. İlk yıllar az kazandırır, sonra... göreceğiz. (tutar örnek)"); } })),
-      !S.halka && (() => ({ t: "Fenomen olmak için ışık halkası al", s: tl(Z.halka), f: () => { S.halka = true; al("Işık halkası", Z.halka); note("Telefon", "Üç video çektin. 12 takipçin oldu, üçü annen. (tutar örnek)"); } })),
-      !S.estetik && (() => ({ t: "Saç ektir veya göğüs diktir", s: `${tl(Z.estetik)} · konfor +1`, tutar: Z.estetik, f: () => { S.estetik = true; al("Estetik", Z.estetik); note("Klinik", "Aynaya bakınca keyfin yerine geldi. Konfor kalıcı olarak +1. (tutar örnek)"); } })),
-      () => ({ t: "Komşunun düğününe çeyrek altın tak", s: tl(Z.ceyrek), f: () => { al("Düğün takısı", Z.ceyrek); note("Komşu", "Takı töreninde adın anons edildi: \"Bir çeyrek!\" Alkışlar biraz cılız.", { src: D.ceyrekSrc }); } }),
+      !S.halka && (() => ({ t: "Fenomen olmak için ışık halkası al", s: tl(Z.halka), tutar: Z.halka, kart: { fiyat: Z.halka }, f: () => { S.halka = true; al("Işık halkası", Z.halka); note("Telefon", "Üç video çektin. 12 takipçin oldu, üçü annen. (tutar örnek)"); } })),
+      !S.estetik && (() => ({ t: "Saç ektir veya göğüs diktir", s: `${tl(Z.estetik)} · konfor +1`, tutar: Z.estetik, kart: { fiyat: Z.estetik, alt: konforYaz(D.konforPuan.estetik) }, f: () => { S.estetik = true; al("Estetik", Z.estetik); note("Klinik", "Aynaya bakınca keyfin yerine geldi. Konfor kalıcı olarak +1. (tutar örnek)"); } })),
+      () => ({ t: "Komşunun düğününe çeyrek altın tak", s: tl(Z.ceyrek), tutar: Z.ceyrek, kart: { fiyat: Z.ceyrek }, f: () => { al("Düğün takısı", Z.ceyrek); note("Komşu", "Takı töreninde adın anons edildi: \"Bir çeyrek!\" Alkışlar biraz cılız.", { src: D.ceyrekSrc }); } }),
       S.es && (() => { const E = D.evler.ucuz, ev = evSecenegi("ucuz", null, true), f = ev.fiyat * (1 + D.harc), yetmez = harcanabilir() < f, semt = `${ev.ad} ${ev.tip}`;
-        return { t: "Kayınvalideye ev al", s: `${tl(f)} · ${semt}${yetmez ? " · " + nakitYetmez() : ""}`, kapali: yetmez, tutar: f, f: () => {
+        return { t: "Kayınvalideye ev al", s: `${tl(f)} · ${semt}${yetmez ? " · " + nakitYetmez(f - harcanabilir()) : ""}`, kapali: yetmez, tutar: f, kart: { fiyat: f, alt: semt }, f: () => {
           if (nakit() < f) return note("Emlakçı", "Paran yetmedi, kayınvalideye ev alamadın.");
           al("Kayınvalideye ev", f); note("Kayınvalide", `Semt: ${semt}. Artık her bayram sizde. Ev onun, senin varlığın değil.`, { src: E.src }); } }; }),
-      !S.tarla && (() => ({ t: "Köyde organik tarım için arazi al", s: tl(Z.tarla), tutar: Z.tarla, f: () => { al("Tarla alımı", Z.tarla); S.tarla = { para: Z.tarla, deger: Z.tarla, yil: 0 };
+      !S.tarla && (() => ({ t: "Köyde organik tarım için arazi al", s: tl(Z.tarla), tutar: Z.tarla, kart: { fiyat: Z.tarla }, f: () => { al("Tarla alımı", Z.tarla); S.tarla = { para: Z.tarla, deger: Z.tarla, yil: 0 };
         note("Muhtar", `Tarla senin. Domatesler organik, masraflar da: yılda ${tl(Z.tarlaMasraf)}. Tarlanın değeri yıldan yıla iner çıkar. (tutar örnek)`); } })),
-      !S.es && (() => ({ t: "Pavyona git", s: tl(25000), f: () => { al("Pavyon", 25000); note("Garson", "Hesap geldi. Aynı şarkıyı dört kez istemişsin. (tutar örnek)"); } }))
+      !S.es && (() => ({ t: "Pavyona git", s: tl(25000), tutar: 25000, kart: { fiyat: 25000 }, f: () => { al("Pavyon", 25000); note("Garson", "Hesap geldi. Aynı şarkıyı dört kez istemişsin. (tutar örnek)"); } }))
     ].filter(Boolean);
     for (let i = tumu.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [tumu[i], tumu[j]] = [tumu[j], tumu[i]]; }
     S.sacmalaTeklif = { yil: S.yil, secilen: tumu.slice(0, 4) };
@@ -3090,7 +3321,7 @@ function hayvanPencere() {
   $("hayvanTeslim").onclick = () => { note("Barınak", `${h.ad} barınakta. Seni kapıda bekliyor olabilir.`); S.hayvan = null; $("popup").classList.remove("open"); const pi = $("popIptal"); if (pi) pi.remove(); ciz(); };
 }
 function hayvanSecenek() {
-  return Object.entries(D.hayvanlar).map(([k, H]) => ({ t: `${H.ad} sahiplen`, ad: H.ad, s: `yılda ${tl(H.yil)}`, tutar: H.ilk, f: () => {
+  return Object.entries(D.hayvanlar).map(([k, H]) => ({ t: `${H.ad} sahiplen`, ad: H.ad, s: `yılda ${tl(H.yil)}`, tutar: H.ilk, kart: { on: "yılda", fiyat: H.yil, alt: `İlk masraf ${kartFiyat(H.ilk)}` }, f: () => {
     const ad = pick(H.isimler), omur = H.omur[0] + Math.floor(Math.random() * (H.omur[1] - H.omur[0] + 1));
     S.hayvan = { k, yil: 0, ad, omur }; S.alHayvan++; al("Hayvan sahiplenme", H.ilk); sesCal("hayvan_" + k);
     note(ad, `${H.ses} Adı ${ad}. İlk masraf ${tl(H.ilk)}, sonra yılda ${tl(H.yil)}. ${H.ad} ${H.omur[0]}-${H.omur[1]} yıl yaşar. Konfor +1; Durum'da kutusuna dokunup ismini değiştirebilirsin.`, { src: D.hayvanSrc });
@@ -3122,17 +3353,17 @@ function uniSor(c) {
     return burs();
   }
   if (kazandi) return soru("Üniversite", `${ad} üniversiteyi kazandı. Hangisi? (yıllık)`, [
-    { t: "Devlet", s: tl(D.uni.min), f: () => { S.uni[c] = D.uni.min; S.uniTur[c] = "devlet"; S.uniBas[c] = y; } },
-    { t: "Vakıf", s: tl(vf), f: () => { S.uni[c] = vf; S.uniTur[c] = "vakif"; S.uniBas[c] = y; } },
-    { t: "Yurt dışı", s: tl(yd), f: () => { S.uni[c] = yd; S.uniTur[c] = "yurtdisi"; S.uniBas[c] = y; } }], D.uni.src, { degisir: true, zorunlu: true });
+    { t: "Devlet", ode: true, s: tl(D.uni.min), f: () => { S.uni[c] = D.uni.min; S.uniTur[c] = "devlet"; S.uniBas[c] = y; } },
+    { t: "Vakıf", ode: true, s: tl(vf), f: () => { S.uni[c] = vf; S.uniTur[c] = "vakif"; S.uniBas[c] = y; } },
+    { t: "Yurt dışı", ode: true, s: tl(yd), f: () => { S.uni[c] = yd; S.uniTur[c] = "yurtdisi"; S.uniBas[c] = y; } }], D.uni.src, { degisir: true, zorunlu: true });
   const reelNot = Math.abs(S.endeks - 1) > 0.05
     ? `<small>Yıllık reel maliyet (2026 parasıyla): Vakıf ${tlR(vf)} · Yurt dışı ${tlR(yd)} (kur: ${tlR(D.kur * S.endeks)}). Dershane: gelecek yıl yeniden dener.</small>`
     : `<small>Dershane: gelecek yıl yeniden dener. Vakıf asgari ücrete, yurt dışı dolara ($${D.uni.usd.toLocaleString("tr-TR")}) bağlıdır; mezuniyetle konfor ve gelir katkısı getirir.</small>`;
   soru("Üniversite", `${ad} üniversiteye yerleşemedi.${reelNot}`, [
     { t: "Sanayiye Ver", s: `masrafı yok<span class="uni-alt">Konfor −2</span>`, f: () => { S.isci[c] = "sanayi"; note("Üniversite", `${ad} sanayide çırak oldu.`); } },
     { t: "Dershaneye Gönder", s: `1 yıl · ${tl(D.dershane)}`, tutar: D.dershane, f: () => { al("Dershane", D.dershane); S.dershane[c] = S.yil; } },
-    { t: "Vakıf Üniversitesi", s: `${tlTL(vf)}/yıl<span class="uni-alt"><small class="usdAlt">(${usdK(vf)})</small> Konfor +1</span>`, f: () => { S.uni[c] = vf; S.uniTur[c] = "vakif"; S.uniBas[c] = y; note("Üniversite", `${ad} vakıf üniversitesine başladı (yıllık ${tl(vf)}).`); } },
-    { t: "Yurtdışında Okut", s: `${tlTL(yd)}/yıl<span class="uni-alt"><small class="usdAlt">(${usdK(yd)})</small> Konfor +2</span>`, f: () => { S.uni[c] = yd; S.uniTur[c] = "yurtdisi"; S.uniBas[c] = y; note("Üniversite", `${ad} yurt dışında üniversiteye başladı (yıllık ${tl(yd)}).`); } }],
+    { t: "Vakıf Üniversitesi", ode: true, s: `${tlTL(vf)}/yıl<span class="uni-alt"><small class="usdAlt">(${usdK(vf)})</small> Konfor +1</span>`, f: () => { S.uni[c] = vf; S.uniTur[c] = "vakif"; S.uniBas[c] = y; note("Üniversite", `${ad} vakıf üniversitesine başladı (yıllık ${tl(vf)}).`); } },
+    { t: "Yurtdışında Okut", ode: true, s: `${tlTL(yd)}/yıl<span class="uni-alt"><small class="usdAlt">(${usdK(yd)})</small> Konfor +2</span>`, f: () => { S.uni[c] = yd; S.uniTur[c] = "yurtdisi"; S.uniBas[c] = y; note("Üniversite", `${ad} yurt dışında üniversiteye başladı (yıllık ${tl(yd)}).`); } }],
     D.uni.src, { degisir: true, zorunlu: true, cls: "v6-iki", kartCls: "v6-genis" });
 }
 // Yıl sonu
@@ -3307,7 +3538,7 @@ function yilKapat() {
     const m = `1 Ocak 2005: Yeni Türk Lirası! Liradan 6 sıfır atıldı, 1.000.000 TL artık 1 YTL.<br>1 $ = ${(D.kur * S.endeks).toLocaleString("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} YTL.`;
     note("Merkez Bankası", m, { src: "TCMB, 5083 sayılı Kanun" }); popup("Merkez Bankası", m);
   } else if (!tarih && D.kur * S.endeks >= 1e6) {
-    const once = D.kur * S.endeks; S.endeks /= 1e6; S.sifirSay = (S.sifirSay || (S.bas <= 2004 ? 0 : 1)) + 1; S.sifirHaber = true;
+    const once = D.kur * S.endeks; S.endeks /= 1e6; S.sifirSay = sifirSayi() + 1; S.sifirHaber = true;
     const m = `Liradan 6 sıfır atıldı! 1.000.000 TL artık 1 TL.<br>1 $ ${tlR(once)} idi, şimdi ${(D.kur * S.endeks).toLocaleString("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} TL.<br><small>Türkiye bunu 2005'te de yaptı: 1 $ = 1.350.000 TL idi.</small>`;
     note("Merkez Bankası", m, { src: "TCMB, 1 Ocak 2005 Yeni Türk Lirası" }); popup("Merkez Bankası", m);
   }
@@ -3350,9 +3581,10 @@ $("go").onclick = () => {
   const gid = Object.entries(S.buYil).filter(([k, v]) => v < 0 && !VARLIK.includes(k)).reduce((a, [, v]) => a - v, 0);
   const AL = ["Ev alımı", "Araba alımı", "Kafe ortaklığı", "Tarla alımı"], SAT = ["Ev satışı", "Araba satışı", "Kafe satışı", "Tarla satışı"];
   const hacim = L => L.reduce((a, k) => a + Math.abs(S.buYil[k] || 0), 0);
-  S.gecmis.push({ alim: hacim(AL), satim: hacim(SAT), gelirY: hacim(SABIT_KAZANC), giderY: hacim(SABIT_GIDER), yas: S.yas, kaz, gid, servet: servet(), nakit: nakit(), nakitAg: nakit() / (S.kur2026 || D.kur), nom: servet() * S.endeks, sifir: S.sifirSay || 0, ag: servetAG(), asg: servet() / asgariReel(S.yil + 1),   /* tepedeki gibi: yıl sonu servet, yeni yılın asgari ücreti */ konfor: konfor(), kurNom: D.kur * S.endeks, altinNom: D.altinGr * S.endeks, asgR: asgariReel(S.yil), enf: S.enfOnce, faiz: S.faizOnce, reelF: S.reelOnce });   // nom: o yılın TL'si, ag: alım gücü $
+  S.gecmis.push({ alim: hacim(AL), satim: hacim(SAT), gelirY: hacim(SABIT_KAZANC), giderY: hacim(SABIT_GIDER), yas: S.yas, kaz, gid, servet: servet(), nakit: nakit(), nakitAg: nakit() / (S.kur2026 || D.kur), nom: servet() * S.endeks, sifir: sifirSayi(), ag: servetAG(), asg: servet() / asgariReel(S.yil + 1),   /* tepedeki gibi: yıl sonu servet, yeni yılın asgari ücreti */ konfor: konfor(), kurNom: D.kur * S.endeks, altinNom: D.altinGr * S.endeks, asgR: asgariReel(S.yil), enf: S.enfOnce, faiz: S.faizOnce, reelF: S.reelOnce });   // nom: o yılın TL'si, ag: alım gücü $
   S.sonYil = S.buYil; S.buYil = {};
   S.yas++; S.yil++;
+  raporKur(); yilBasiYaz();
   if (S.yil === DENIZ.tekne) {   // v3.54: taşıtlar suya iner; fiyat, yaş ve gider değişmez
     if (S.araba) { const eski = arabaAdi(); S.arabaAd = modelSec(S.araba); note("Galeri", `Yollar su altında. ${eski} gitti, yerine ${S.arabaAd} geldi.`); }
     if (S.esAraba) S.esAraba.ad = modelSec(S.esAraba.k);
@@ -3362,7 +3594,7 @@ $("go").onclick = () => {
   const ps = v => `<b class="${v >= 0 ? "plus" : "minus"}">${v >= 0 ? "+" : "−"}${tl(Math.abs(v))}</b>`;
   const servetS = nakit() + evDeger(), asg = Math.round(servetS / asgariReel(S.yil)), asgOnce = S.asgOnce;
   S.asgOnce = asg;
-  note("Yıl sonu", `Yaş: ${S.yas}. Geçen yıl gelir − gider: ${ps(nakitNet)}. Paranın alım gücü (kur ve enflasyon etkisi): ${ps(enfNet)}.<br>${asg >= 0 ? "Servetin" : "Borcun"} <b>${Math.abs(asg).toLocaleString("tr-TR")} aylık asgari ücret</b> ediyor${asgOnce !== undefined ? ` (geçen yıl ${asgOnce.toLocaleString("tr-TR")})` : ""}. Asgari ücret bu yıl ${tlTL(asgariReel(S.yil))}.<br>SGK: ${sgkDurum()}`, { cls: "year", src: ASGARI_SRC });
+  note("Yıl sonu", `Yaş: ${S.yas}. Geçen yıl gelir − gider: ${ps(nakitNet)}. Paranın alım gücü (kur ve enflasyon etkisi): ${ps(enfNet)}.<br>${asg >= 0 ? "Servetin" : "Borcun"} <b>${Math.abs(asg).toLocaleString("tr-TR")} aylık asgari ücret</b> ediyor${asgOnce !== undefined ? ` (geçen yıl ${asgOnce.toLocaleString("tr-TR")})` : ""}. Asgari ücret bu yıl ${tlTL(asgariReel(S.yil))}.<br>SGK: ${sgkDurum()}<br><button type="button" class="raporAc" data-yil="${S.yil - 1}">Yıl Sonu Raporu</button>`, { cls: "year", src: ASGARI_SRC });
   ciz(); if (nakitNet < 0) sesCal(nakit() < gid ? "az_para" : "kesinti");   // v3.16: yıl bitti sesi kalktı
   if (S.yas >= S.hedef && nakit() >= 0) return son(true, `Tahminin tuttu: para ${S.hedef - 18} yıl yetti, hiç çalışmadan ${S.hedef} yaşına kadar yaşadın.`);
   if (nakit() < 0) {
@@ -3403,13 +3635,21 @@ $("go").onclick = () => {
     $("popOk").after(devBtn);
     return;
   }
-  if (window.ANIM_YOK || matchMedia("(prefers-reduced-motion: reduce)").matches) return devamYil();
+  if (window.ANIM_YOK) return devamYil();
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return S.yas > 18 ? haberSayfasi(devamYil) : devamYil();
   devamAkiyor = true; sesCal("yil_isle");
   const go = $("go"), u = go.querySelector(".ust"), g = go.querySelector("small"), eski = g.textContent, k = go.querySelector(".kanal b"), yil = S.yil;
   document.body.classList.add("kumAkar"); go.classList.add("isliyor"); g.textContent = "yıl işleniyor";
   let ay = 0;
+  const yilOrtasi = () => {
+    if ($("popup").classList.contains("open") || $("mailBox").classList.contains("open")) return setTimeout(yilOrtasi, 200);
+    document.body.classList.remove("kumAkar");
+    haberSayfasi(() => { document.body.classList.add("kumAkar"); setTimeout(adim, 85); });
+  };
   const adim = () => {
-    ay++; k.style.width = ay / 12 * 100 + "%"; u.textContent = `${AYLAR[ay - 1]} ${yil}`;
+    ay++; k.style.width = ay / 12 * 100 + "%"; u.textContent = `${AYLAR[ay - 1]} ${yil}`; cetvelKay(ay / 12);
+    if (ay === 12) { tamburYaz($("yearN"), yil + 1); tamburYaz($("ageN"), S.yas + 1); }
+    if (ay === 7 && S.yas > 18) return yilOrtasi();   // temmuz: Ömür Postası çıkar, kapanınca yıl kaldığı yerden akar
     if (ay < 12) return setTimeout(adim, 85);
     setTimeout(() => { go.classList.replace("isliyor", "yeniYil"); u.textContent = yil + 1; g.textContent = "yeni yıl"; }, 120);
     setTimeout(() => { devamAkiyor = false; document.body.classList.remove("kumAkar"); go.classList.remove("yeniYil"); k.style.width = "0"; u.textContent = "DEVAM"; g.textContent = eski; devamYil(); }, 700);
@@ -3445,7 +3685,7 @@ function rakamKisalt(kok) {
 const IKON = {
   yatirim: `<circle cx="8" cy="8" r="3.4" class="bas-d"/><path d="M8 12 L8 24 M8 24 L4 33 M8 24 L12 33 M8 16 L15 12"/><path d="M19 32 L25 24 L29 27 L37 15 M37 15 L32.5 15 M37 15 L37 19.5"/><line x1="18" x2="39" y1="34" y2="34" class="ince"/>`,
   gayrimenkul: `<circle cx="8" cy="8" r="3.4" class="bas-d"/><path d="M8 12 L8 24 M8 24 L4 33 M8 24 L12 33"/><line x1="8" x2="14" y1="17" y2="20"/><path d="M19 20 L28 11.5 L37 20 M21 18.5 L21 34 L35 34 L35 18.5 M26 34 L26 27 L30 27 L30 34"/>`,
-  araba: `<polygon points="3 29 6 22 12 21 16 15 27 15 32 21 37 23 37 30 3 30"/><path d="M17 16.5 L17 21 M12.5 21 L31 21" class="ince"/><circle cx="23" cy="18.4" r="2.6" class="bas-d"/><circle cx="10.5" cy="30.5" r="3.4"/><circle cx="29.5" cy="30.5" r="3.4"/>`,
+  araba: `<polygon points="3 29 6 22 12 21 16 15 27 15 32 21 37 23 37 30 3 30"/><path d="M17 16.5 L17 21 M12.5 21 L31 21" class="ince"/><circle cx="23" cy="18.4" r="2.6" class="bas-d"/><path d="M33.6 23.4H39V27H33.6Z" style="fill:#ffd447;stroke:none"/><path d="M1.8 23.4H6.2V27.4H1.8Z" style="fill:#e0261b;stroke:none"/><circle cx="10.5" cy="30.5" r="3.4"/><circle cx="29.5" cy="30.5" r="3.4"/>`,
   gez: `<circle cx="13" cy="6" r="3.4" class="bas-d"/><path d="M13 10 L13 22 M13 22 L8.5 32 M13 22 L18 31 M13 14 L7 7.5 M13 14 L19 7.5"/><path d="M25 22 L36 22 L36 33 L25 33 Z M28 22 L28 19.5 L33 19.5 L33 22"/><path d="M30 5 L30 8 M26 8 L28 10 M34 8 L32 10" class="ince"/>`,
   sacmala: `<circle cx="20" cy="29.5" r="3.4" class="bas-d"/><line x1="8" x2="32" y1="34.5" y2="34.5" class="ince"/><path d="M20 26 L20 15 M20 15 L14 7 M20 15 L27 9 M20 24 L15 34 M20 24 L25 34"/><path d="M31 13 C33 10 37 12 35 15 C33.5 17 32.5 17 32.5 19 M32.5 22 L32.5 22.1" class="ince"/>`,
   ucuz: `<circle cx="8" cy="9" r="3.4" class="bas-d"/><path d="M8 13 L8 25 M8 25 L4 34 M8 25 L12 34"/><path d="M21 23 L28 17 L35 23 M22.5 22 L22.5 34 L33.5 34 L33.5 22 M26.5 34 L26.5 29 L29.5 29 L29.5 34"/>`,
@@ -3500,7 +3740,7 @@ function acilGoster(bas) {
     `<p class="gz-spot">${bas}: <b class="minus">${tl(nakit())}</b>.${L.length ? " Bir varlığını sat; açık kapanmadan yıl ilerlemez." : ""}</p><div class="ilan-grid">${L.map(ilan).join("")}${borc}</div>`);
   const kart_ = document.querySelector("#popup .card");
   delete kart_.dataset.tema; kart_.querySelectorAll(".mkVida").forEach(v => v.remove());
-  kart_.classList.remove("v5"); kart_.classList.add("gzt", "acil-gzt"); kart_.dataset.donem = S.yas === 18 ? "80" : "90";
+  kart_.classList.remove("v5"); kart_.classList.add("gzt", "acil-gzt"); kart_.dataset.donem = "90";
   $("popup").dataset.disKapat = "0";
   $("popOk").hidden = true; $("popOk").disabled = true;
   $("popT").innerHTML = `<span class="gz-ustbar"><span>İSTANBUL</span><span>${S.yil}</span><span>ACİL İLANLAR</span></span><span class="gz-logo">Ömür Postası</span><span class="gz-manset">Bankadaki Paran Bitti</span>`;
@@ -3589,9 +3829,11 @@ function son(kazandi, msg, ozelBaslik) {
   const gTop = gid.reduce((a, [, v]) => a - v, 0);
   const gidAdTemiz = k => k.replace(": faiz yok, enflasyonla erir", " (enflasyon)").replace(": enflasyonla erir", " (enflasyon)").replace(": kur − enflasyon", " (kur farkı)").replace(": değer − enflasyon", " (değer farkı)");
   const yiyen = gTop > 0 ? `<p class="sonMetin">En masraflı giderler: ${gid.slice(0, 3).map(([k, v]) => `${gidAdTemiz(k)} %${Math.round(-v / gTop * 100)}`).join(", ")}.</p>` : "";
-  // Durum sütununda kompakt final kartı: tek butonla Son Sayı açılır
-  const fk = kart("Gazeteye Çıktın!", `<div class="opts one"><button class="opt yenidenBtn" type="button">Son Sayıyı Oku</button></div>`, { cls: "q sonKart" });
+  // Durum sütununda kompakt final kartı: Son Sayı ve son yılın raporu buradan açılır
+  const sonRapor = Object.values(S.raporlar || {}).pop();   // son tamamlanan yıl; ilk yılda biten oyunda rapor yok
+  const fk = kart("Gazeteye Çıktın!", `<div class="opts one"><button class="opt yenidenBtn" type="button">Son Sayıyı Oku</button>${sonRapor ? `<button class="opt yenidenBtn raporOku" type="button">Yıl Sonu Raporunu Oku</button>` : ""}</div>`, { cls: "q sonKart" });
   fk.querySelector(".yenidenBtn").onclick = () => { if (S.sonSayiAc) S.sonSayiAc(); };
+  if (sonRapor) fk.querySelector(".raporOku").onclick = () => raporAc(sonRapor);
   S.sonuc = baslik;
   olay("oyun-bitti", { sonuc: baslik, puan: Math.round(puan), yas: S.yas, baslangic: S.bas, yil: S.yil, sure: sure() });
   const temizAd = (S.ad || "Mehmet").replace(/[<>&"]/g, "").trim().slice(0, ISIM_MAX);
@@ -3619,10 +3861,12 @@ function son(kazandi, msg, ozelBaslik) {
   const tahminYas = S.hedef, yil18 = S.yas - 18;
   const kicker = ozelBaslik ? ["erken", "Son Dakika:"] : kazandi ? ["", "Tahmin Tuttu:"] : ["erken", "Erken Bitti:"];
   const manset = ozelBaslik ? `${yil18} yıllık serüven köprüde bitti` : kazandi ? `Bir milyon dolar ${yil18} yıl yetti` : `Bir milyon dolar ancak ${yil18} yıl yetti`;
-  const ustYas = Math.max(60, Math.ceil(Math.max(tahminYas, S.yas, biterdi || 0) / 10) * 10), yer = y => ((y - 18) / (ustYas - 18) * 100).toFixed(2) + "%";
-  const cetvel = `<div class="bolum">Yaş Cetveli</div><div class="cetvel"><div class="ray"><i style="width:${yer(S.yas)}"></i></div>
-    <span class="im ust tahmin" style="left:${yer(tahminYas)}">tahmin ${tahminYas}</span>${biterdi && biterdi > S.yas ? `<span class="im ust biterdi" style="left:${yer(biterdi)}">biterdi ${biterdi}</span>` : ""}
-    <span class="im alt vardin" style="left:${yer(S.yas)}">vardığın ${S.yas}</span><span class="uc sol">18</span><span class="uc sag">${ustYas}</span></div>`;
+  const ustYas = Math.max(60, Math.ceil(Math.max(tahminYas, S.yas, biterdi || 0) / 10) * 10), yuzde = y => (y - 18) / (ustYas - 18) * 100, yer = y => yuzde(y).toFixed(2) + "%";
+  const im = (sinif, y, ad, kay = yer(y)) => `<span class="im ${sinif}" style="left:${yer(y)};--tx:${kay}">${ad} ${y}</span>`;   // --tx: etiket çentiğe göre kayar, kenardan taşmaz
+  const bitVar = biterdi && biterdi > S.yas, yakin = bitVar && yuzde(biterdi) - yuzde(tahminYas) < 20;   // yakınsa "biterdi" bir sıra yukarı
+  const cetvel = `<div class="bolum">Yaş Cetveli</div><div class="cetvel${yakin ? " iki" : ""}"><div class="ray"><i style="width:${yer(S.yas)}"></i></div>
+    ${im("ust tahmin", tahminYas, "tahmin", yakin ? "100%" : undefined)}${bitVar ? im("ust biterdi", biterdi, "biterdi") : ""}${im("alt vardin", S.yas, "vardığın")}
+    ${yuzde(S.yas) < 10 ? "" : `<span class="uc sol">18</span>`}${yuzde(S.yas) > 90 ? "" : `<span class="uc sag">${ustYas}</span>`}</div>`;
   const sayiYaz = v => Math.abs(v).toLocaleString("tr-TR");
   const satirAd = x => x[0] === "Tahmin isabeti" ? (fark === Infinity ? "Tahmin isabeti (para bitmiyor)" : `Tahmin isabeti (${fark} yıl fark)`) : x[0] === "Miras" ? "Biriktirdiğin servet" : x[0] === "Yaş" ? `Yaş (${S.yas} × ${D.puan.yas.toLocaleString("tr-TR")})` : x[0].startsWith("Konfor") ? `Konfor (ort. ${kf.toLocaleString("tr-TR", { maximumFractionDigits: 1 })})`
     : x[0].startsWith("Çocuk") || x[0].startsWith("Ot") || x[0].startsWith("Tutumlu") ? `${x[0].replace(" geçen", "")} (${x[1]})` : x[0] === "Borç" ? `Borç (${x[1].replace("asgari ücret", "asg. ücret")})` : x[0];
@@ -3645,14 +3889,17 @@ function son(kazandi, msg, ozelBaslik) {
     if (S.puanVeri && sira) S.puanVeri.sira = sira;
     return { id: r && r.id, sira };
   });
-  S.sonSayiAc = () => {
-    popup(baslik, sonSayi, "Final Videosunu İzle", videoAc);
+  S.sonSayiAc = (puandan = false) => {   // Puan Ekranı'ndan açılınca video düğmesi yok: video ve Bitiş Testi baştan başlamasın
+    const birak = () => { $("popup").classList.remove("open"); if (popGeri && popGeri.isConnected) popGeri.focus(); };
+    popup(baslik, sonSayi, puandan ? "Gazeteyi Kapat" : "Final Videosunu İzle", puandan ? birak : videoAc);
     const k = document.querySelector("#popup .card"); k.classList.remove("v5"); k.classList.add("son");
+    delete k.dataset.tema; k.querySelectorAll(".mkVida").forEach(v => v.remove());   // önceki pencerenin teması gazeteye geçmesin
     $("popT").innerHTML = `<span class="gz-ustbar"><span>İSTANBUL</span><span>${S.yil}</span><span>SON SAYI</span></span><span class="gz-logo">Ömür Postası</span><span class="kicker ${kicker[0]}">${kicker[1]}</span>${manset}<span class="deck">${baslik}</span>`;
-    const film = document.createElement("div"); film.className = "film";
+    const film = document.createElement("div"); film.className = puandan ? "film tek" : "film";
     $("popM").after(film); film.append($("popOk"));
+    if (puandan) { $("popup").dataset.disKapat = "1"; $("popOk").focus({ preventScroll: true }); return; }
     const kapat = document.createElement("button"); kapat.className = "opt ikinci"; kapat.textContent = "Gazeteyi kapat";   // final sahnesini görmek için
-    kapat.onclick = () => { $("popup").classList.remove("open"); kapat.remove(); fk.querySelector(".yenidenBtn").scrollIntoView({ block: "end" }); };
+    kapat.onclick = () => { $("popup").classList.remove("open"); kapat.remove(); document.querySelector('#tabs [data-t="notes"]').click();   /* telefonda kart Durum sekmesinde */ fk.querySelector(".yenidenBtn").scrollIntoView({ block: "end" }); };
     film.after(kapat);
   };
   S.sonSayiAc();
@@ -3788,6 +4035,8 @@ function puanEkraniAc() {
       + (S.yilPuan != null ? `<div class="puan-tahmin-satir"><span>Yıl Tahmini</span><b>${S.yilPuan}/100</b></div>` : "")
       + `</div>`
     : "";
+  const sonRapor = Object.values(S.raporlar || {}).pop();
+  const oku = (S.sonSayiAc ? `<button class="opt" id="puanGazete">Son Sayıyı Oku</button>` : "") + (sonRapor ? `<button class="opt" id="puanRapor">Yıl Sonu Raporunu Oku</button>` : "");
   k.innerHTML = `<div class="test"><div class="card v5 bt puan-ekran"><h1>Puan Ekranı</h1><div class="alt-bas">ömür ve tahmin puanların</div>
     <div class="puan-hero"><div class="puan-hero-etiket">Toplam Puan</div><div class="puan-hero-deger">${V.puan.toLocaleString("tr-TR")}</div>${V.sira ? `<div class="puan-hero-sira" id="puanSira">${V.sira}. sıra</div>` : `<div class="puan-hero-sira" id="puanSira" hidden></div>`}</div>
     <div class="puan-ozet">
@@ -3797,6 +4046,7 @@ function puanEkraniAc() {
     </div>
     <div class="kutu puan-bilesen-kutu"><div class="puan-bilesen-bas">Puan Bileşenleri</div><table class="puan-bilesen-tablo">${bilesenRows}</table></div>
     ${tahminBolum}
+    ${oku ? `<div class="puan-oku">${oku}</div>` : ""}
     <button class="opt" id="oneriPaylas"${S.oneriGitti ? " disabled" : ""}>${S.oneriGitti ? "Önerin İletildi ✓" : "Önerilerini Paylaş"}</button>
     <button class="opt" id="sonOyuncular">En İyi Oyuncular</button>
     <button class="opt yenidenBtn" id="yeniden">Yeniden Oyna</button></div></div>`;
@@ -3814,6 +4064,8 @@ function puanEkraniAc() {
   };
   $("yeniden").onclick = () => location.reload();
   $("oneriPaylas").onclick = oneriAc;
+  if ($("puanGazete")) $("puanGazete").onclick = () => S.sonSayiAc(true);
+  if ($("puanRapor")) $("puanRapor").onclick = () => raporAc(sonRapor);
   $("sonOyuncular").focus();
 }
 
@@ -3836,7 +4088,7 @@ document.addEventListener("keydown", e => {
   const ac = el => el.classList.contains("open");
   if (ac($("popup"))) {
     if (e.key === "Escape" && !S.bitti && !S.acil) { e.preventDefault(); ($("popIptal") || $("popOk")).click(); }
-    if (e.key === "Enter" && !$("popup").contains(document.activeElement)) { e.preventDefault(); $("popOk").click(); }   // odak pencerede değilse Enter pencereyi onaylar
+    if (e.key === "Enter" && !$("popup").contains(document.activeElement)) { e.preventDefault(); $("popOk").click(); return; }   // odak pencerede değilse Enter pencereyi onaylar; aynı basış sıradaki soruyu yanıtlamaz
     // seçimli pencerede Enter, ana ekrandaki gibi tek basışta: seçeneği seçer ve onaylar (fareyle seçip TAMAM'a basmak da çalışır)
     const sec = document.activeElement;
     if (e.key === "Enter" && sec && sec.matches("#popM .opts .opt") && !sec.closest(".yat, .karar1c") && popIs && !S.bitti) {
@@ -3940,7 +4192,7 @@ $("notes").classList.add("hide"); $("control").classList.add("hide");   // .hide
   };
   const ikon = (ad, cls) => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${IK[ad]}"/></svg>`;
   const TEMA = [[/^Kaza kurşunu/i, "aile"], [/^(Aşk|Düğün|Eşin|Çocuğun|Kaza)|öldü$/, "aile"], [/^(Okul|Üniversite|Burslu)/, "egitim"],
-    [/^(SGK|Merkez Bankası|Veraset|EYT)|emekli/i, "devlet"], [/^(Ev Çok|Emlakçı|Galeri|Gayrimenkul)/, "ev"], [/^Karar Vermedin/, "uyari"], [/İKRAMİYE|Loto/i, "sans"], [/^Önerilerini Paylaş/, "oneri"]];
+    [/^(SGK|Merkez Bankası|EYT)|emekli/i, "devlet"], [/^(Ev Çok|Emlakçı|Galeri|Gayrimenkul)/, "ev"], [/^Karar Vermedin/, "uyari"], [/İKRAMİYE|Loto/i, "sans"], [/^Önerilerini Paylaş/, "oneri"]];
   const SECENEK = [[/düşünmüyor|sorma|şimdilik hayır/i, "sessiz"], [/evlen/i, "yuzuk"], [/^hayır/i, "carpi"], [/^sade/i, "cicek"], [/^normal/i, "kadeh"],
     [/görkemli/i, "tac"], [/sanayi/i, "cark"], [/dershane/i, "kitap"], [/vakıf|üni/i, "kep"], [/yurt ?dış/i, "ucak"], [/(^|\s)(başla|evet|isteriz)/i, "tik"], [/cömert|katkı/i, "hediye"]];
   const YASAL = /^\s*\(?\s*(Kaynak|Yasaya göre|Yasal|Kanun|Yıllık reel maliyet)/i;
